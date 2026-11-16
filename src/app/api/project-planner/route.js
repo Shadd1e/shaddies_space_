@@ -13,6 +13,18 @@ const SYSTEM_PROMPT =
 
 const fail = (error, status) => NextResponse.json({ error }, { status });
 
+// Friendly failures for the explorer. "unavailable" = account/config problem
+// (retrying won't help); "busy" = temporary, worth another try.
+const UNAVAILABLE = "The idea explorer is taking a break. Send your answers below and Shaddie will reply personally.";
+const BUSY = "The idea explorer is busy. Try again in a minute, or send your answers below.";
+const unavailable = () => NextResponse.json({ error: UNAVAILABLE, reason: "unavailable" }, { status: 503 });
+const busy = () => NextResponse.json({ error: BUSY, reason: "busy" }, { status: 503 });
+
+// DeepSeek status → friendly response (https://api-docs.deepseek.com/quick_start/error_codes).
+// 401 wrong key, 402 no balance, 400/422 bad model or parameters: needs the owner.
+// 429 rate limit, 500/503/504 DeepSeek side: temporary.
+const fromDeepSeekStatus = (status) => ([429, 500, 502, 503, 504].includes(status) ? busy() : unavailable());
+
 export async function POST(request) {
   let body;
   try {
@@ -32,9 +44,9 @@ export async function POST(request) {
   const apiKey = (process.env.DEEPSEEK_API_KEY || "").trim();
   if (!apiKey) {
     console.error(`${LOG} DEEPSEEK_API_KEY is not set`);
-    return fail("The project-planning assistant is not connected yet. Please use the project enquiry form or email us while it is being configured.", 503);
+    return unavailable();
   }
-  const model = (process.env.DEEPSEEK_MODEL || "deepseek-chat").trim();
+  const model = (process.env.DEEPSEEK_MODEL || "deepseek-flash").trim();
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
@@ -66,7 +78,7 @@ export async function POST(request) {
     } else {
       console.error(`${LOG} DeepSeek network error:`, error?.name, error?.message);
     }
-    return fail("The planning assistant could not complete that request. Please try again or contact us.", 502);
+    return busy();
   }
   clearTimeout(timer);
   const elapsed = Date.now() - started;
@@ -76,7 +88,7 @@ export async function POST(request) {
     data = await response.json();
   } catch {
     console.error(`${LOG} DeepSeek returned non-JSON`, { status: response.status, elapsedMs: elapsed });
-    return fail("The planning assistant could not complete that request. Please try again or contact us.", 502);
+    return response.ok ? busy() : fromDeepSeekStatus(response.status);
   }
 
   if (!response.ok) {
@@ -89,13 +101,13 @@ export async function POST(request) {
       model,
       elapsedMs: elapsed,
     });
-    return fail("The planning assistant could not complete that request. Please try again or contact us.", 502);
+    return fromDeepSeekStatus(response.status);
   }
 
   const result = data?.choices?.[0]?.message?.content;
   if (!result) {
     console.error(`${LOG} DeepSeek empty content`, { finish: data?.choices?.[0]?.finish_reason, model, elapsedMs: elapsed });
-    return fail("The planning assistant returned an empty response. Please try again.", 502);
+    return busy();
   }
   return NextResponse.json({ result });
 }

@@ -1,9 +1,14 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowLeft, ArrowRight, LoaderCircle, RotateCcw, Send, Sparkles } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight, Info, LoaderCircle, RotateCcw, Send, Sparkles } from "lucide-react";
 import { Button, Eyebrow } from "@/components/ui";
-import { errorClass, fieldClass, labelClass } from "./fields";
+import { fieldClass, labelClass } from "./fields";
+
+// Shown when the response isn't the JSON we expect (e.g. a platform timeout page).
+const FALLBACK = "The idea explorer couldn't finish that one. Try again in a minute, or send your answers below.";
+const OFFLINE = "We couldn't reach the idea explorer. Check your connection, or send your answers below.";
+const SLOW_AFTER_MS = 10_000;
 
 export const PLANNER_STEPS = [
   { key: "idea", label: "Idea", title: "Start with the idea", prompt: "What are you thinking of building?", placeholder: "Describe the idea in your own words. It does not need to be fully formed.", type: "textarea" },
@@ -25,26 +30,45 @@ export default function ProjectPlanner({ onUse }) {
   const [result, setResult] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [slow, setSlow] = useState(false);
   const current = PLANNER_STEPS[step];
   const last = step === PLANNER_STEPS.length - 1;
   const update = (value) => setAnswers((prev) => ({ ...prev, [current.key]: value }));
   const canContinue = current.optional || answers[current.key].trim().length >= 8;
 
+  // STATES.md: after 10 s, say it's taking longer than usual.
+  useEffect(() => {
+    if (!loading) {
+      setSlow(false);
+      return;
+    }
+    const t = setTimeout(() => setSlow(true), SLOW_AFTER_MS);
+    return () => clearTimeout(t);
+  }, [loading]);
+
   async function generate() {
     setLoading(true);
     setError("");
     setResult("");
+    // Answers are never cleared on failure, so the user can send them as an enquiry.
     try {
-      const response = await fetch("/api/project-planner", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(answers),
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "The project outline could not be generated. Please try again.");
+      let response;
+      try {
+        response = await fetch("/api/project-planner", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(answers),
+        });
+      } catch {
+        setError(OFFLINE);
+        return;
+      }
+      const data = await response.json().catch(() => null);
+      if (!response.ok || !data?.result) {
+        setError(data?.error || FALLBACK);
+        return;
+      }
       setResult(data.result);
-    } catch (e) {
-      setError(e.message);
     } finally {
       setLoading(false);
     }
@@ -134,10 +158,18 @@ export default function ProjectPlanner({ onUse }) {
       <p className="mt-3 text-xs text-muted">
         {current.optional ? "You can leave this blank." : "A few honest sentences are enough. You can refine the idea later."}
       </p>
-      {error && (
-        <p role="alert" className={`mt-4 ${errorClass}`}>
-          {error} You can still send your answers below.
+      {loading && slow && (
+        <p role="status" className="mt-4 text-sm text-soft">
+          This is taking longer than usual. Hang on, or send your answers as an enquiry.
         </p>
+      )}
+      {error && (
+        <div role="status" className="mt-4 flex gap-3 rounded-xl border border-line bg-bg-2 p-4 text-sm text-soft">
+          <Info size={18} className="mt-0.5 shrink-0 text-muted" aria-hidden="true" />
+          <p>
+            {error} <span className="text-ink">Your answers are kept.</span>
+          </p>
+        </div>
       )}
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
@@ -150,10 +182,11 @@ export default function ProjectPlanner({ onUse }) {
           </Button>
         ) : (
           <div className="flex flex-wrap gap-3">
-            <Button variant="outline" disabled={!canContinue} onClick={() => onUse(answers, "")}>
+            {/* After a failure, sending the answers becomes the main action. */}
+            <Button variant={error ? "primary" : "outline"} disabled={!canContinue} onClick={() => onUse(answers, "")}>
               <Send size={16} aria-hidden="true" /> Send as my enquiry
             </Button>
-            <Button disabled={!canContinue || loading} onClick={generate}>
+            <Button variant={error ? "outline" : "primary"} disabled={!canContinue || loading} onClick={generate}>
               {loading ? (
                 <>
                   <LoaderCircle size={16} className="animate-spin" aria-hidden="true" /> Thinking…
