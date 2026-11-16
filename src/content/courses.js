@@ -77,6 +77,87 @@ export const automationPlaybook = {
 
 export const learn = {
   videoUrl: null, // [PLACEHOLDER: LEARN_VIDEO_URL]
+
+  // Learning path (plan §7.4). Each card: format, length, price, who it's for, button.
+  path: [
+    {
+      step: "STEP 1",
+      name: automateX.name,
+      summary: automateX.summary,
+      format: "Self-paced, online",
+      length: "8 short modules",
+      price: automateX.priceLabel,
+      forWho: "Complete beginners curious about automation and AI agents",
+      cta: automateX.cta,
+    },
+    {
+      step: "STEP 2",
+      name: automationPlaybook.name,
+      summary: "Build real automations with n8n, live with me and a small cohort. The Blueprint is included as a bonus.",
+      format: "Live cohort on Google Meet",
+      length: "8 live modules, every session recorded",
+      price: automationPlaybook.priceLabel,
+      forWho: "People ready to build real workflows and sell them as a service",
+      cta: { label: "See the Playbook", href: "/learn/automation-playbook" },
+      featured: true,
+    },
+    {
+      step: "STEP 3",
+      name: "Get featured, start earning",
+      summary: "Your capstone build is reviewed live, and the best builds are featured on Shaddies.Space.",
+      format: "Capstone build",
+      length: "Built during the Playbook",
+      price: "Included with the Playbook",
+      forWho: "Playbook graduates",
+      cta: { label: "See the projects", href: "/projects" },
+    },
+  ],
+
+  faq: [
+    {
+      q: "Do I need to know how to code?",
+      a: "No. Automate-X is written for complete beginners, and the Playbook uses n8n, which is visual: if you can think through a process step by step, you can automate it.",
+    },
+    {
+      q: "Is Automate-X really free?",
+      a: "Yes. Automate-X is free and self-paced. It has quick checks, module tests and a final exam, and you get a certificate anyone can verify online.",
+    },
+    {
+      q: "What's the difference between Automate-X and the Playbook?",
+      a: "Automate-X teaches the fundamentals at your own pace. The Automation Playbook is a live cohort where you build real automations with n8n, have your capstone reviewed live, and learn to sell automation as a service.",
+    },
+    {
+      q: "Should I do Automate-X first?",
+      a: "It's the best place to start if automation is new to you, and graduates get a discount on the Playbook. If you already know the basics, you can join the Playbook directly.",
+    },
+    {
+      q: "When does the next cohort start?",
+      a: `The next cohort starts ${automationPlaybook.cohort.date}, with ${automationPlaybook.cohort.seats} seats.`,
+    },
+  ],
 };
+
+export const playbookFaq = [
+  {
+    q: "How do the live sessions work?",
+    a: "Every session is live on Google Meet, so you can ask questions and get answers in real time. Each one is recorded, so you can catch up if you miss it.",
+  },
+  {
+    q: "Do I need any experience?",
+    a: "No coding is needed. n8n is visual, and the course starts from the basics. Doing Automate-X first helps, and graduates get a discount.",
+  },
+  {
+    q: "What is the Blueprint?",
+    a: "A bonus included with the Playbook: 100 done-for-you automation tools, how and where to find clients, a pricing and income playbook, and proposal and outreach templates.",
+  },
+  {
+    q: "How much does it cost?",
+    a: `${automationPlaybook.priceLabel} for the cohort, with the Blueprint included.`,
+  },
+  {
+    q: "When does the next cohort start?",
+    a: `The next cohort starts ${automationPlaybook.cohort.date}, with ${automationPlaybook.cohort.seats} seats.`,
+  },
+];
 
 export const courses = [automateX, automationPlaybook];

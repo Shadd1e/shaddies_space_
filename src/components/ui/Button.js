@@ -29,7 +29,8 @@ export default function Button({ href, variant = "primary", className, children,
     );
   }
   if (isExternal(href)) {
-    const newTab = href.startsWith("http");
+    // Other sites open in a new tab; our own subdomains (e.g. Automate-X) do not.
+    const newTab = href.startsWith("http") && !/^https?:\/\/([a-z0-9-]+\.)*shaddies\.space/i.test(href);
     return (
       <a
         href={href}

@@ -1,60 +1,106 @@
-import Link from "next/link";
+import { Button, Container, Eyebrow, Section, cx } from "@/components/ui";
+import { Reveal } from "@/components/motion";
+import CtaSection from "@/components/sections/CtaSection";
+import Faq from "@/components/sections/Faq";
+import SectionHeading from "@/components/sections/SectionHeading";
+import VideoEmbed from "@/components/sections/VideoEmbed";
+import { learn } from "@/content/courses";
 
-const photos = {
-  close: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1100&q=88",
-  work: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1100&q=88",
+export const metadata = {
+  title: "Learn",
+  description:
+    "Learn to make technology work for you: start free with Automate-X, then build real automations live in the Automation Playbook.",
+  openGraph: { title: "Learn | Shaddies.Space", url: "/learn" },
 };
 
+const Fact = ({ label, value }) => (
+  <div className="flex flex-col gap-1">
+    <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">{label}</dt>
+    <dd className="text-[15px] leading-snug text-ink">{value}</dd>
+  </div>
+);
+
+// Plan §7.4
 export default function LearnPage() {
-  return <>
-    <div className="page-shell learn-page">
-      <section className="learn-intro px-5 sm:px-6 pt-16 md:pt-24 pb-16">
-        <div className="max-w-6xl mx-auto grid lg:grid-cols-[1fr_.9fr] gap-10 lg:gap-16 items-center">
+  return (
+    <>
+      <header className="bg-bg bg-stars">
+        <Container className="grid items-center gap-12 pb-20 pt-20 md:pt-[104px] lg:grid-cols-[1fr_1.05fr]">
           <div>
-            <p className="eyebrow mb-5">THE LEARNING SPACE</p>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold leading-[1.02] tracking-[-.045em] mb-6" style={{color:"var(--text)"}}>
-              Understand it.<br/><span style={{color:"var(--neon)"}}>Then put it to work.</span>
+            <Eyebrow className="mb-5">Learn</Eyebrow>
+            <h1 className="mb-6 text-[clamp(38px,5vw,64px)] font-bold leading-[1.05] tracking-[-0.035em]">
+              Learn to make technology work for you.
             </h1>
-            <p className="text-base md:text-lg max-w-lg leading-relaxed mb-8" style={{color:"var(--muted)"}}>
-              Clear, practical lessons for people who want to understand AI and automation — without needing a technical background.
+            <p className="mb-9 max-w-[520px] text-lg leading-relaxed text-soft">
+              Start free with the fundamentals, then build real automations live with me, and leave with the tools to
+              earn from them.
             </p>
-            <Link href="/automatex" className="btn btn-primary">Explore the first class <span aria-hidden="true" className="ml-2">↗</span></Link>
-          </div>
-          <div className="learn-editorial-image">
-            <img src={photos.close} alt="An intimate editorial portrait" />
-            <span className="learn-image-caption">A good place to begin is with a better question.</span>
-          </div>
-        </div>
-      </section>
-
-      <section className="learn-method px-5 sm:px-6 py-16 md:py-20">
-        <div className="max-w-6xl mx-auto">
-          <div className="learn-method-heading">
-            <p className="eyebrow mb-4">HOW THE CLASSES WORK</p>
-            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight" style={{color:"var(--text)"}}>Learn by understanding, not memorising.</h2>
-          </div>
-          <div className="learn-method-grid">
-            <article><span className="learn-method-number">01</span><h3>Get the idea</h3><p>Plain explanations, grounded in examples you recognise.</p></article>
-            <article><span className="learn-method-number">02</span><h3>See it in use</h3><p>Follow how the idea works in a real situation.</p></article>
-            <article><span className="learn-method-number">03</span><h3>Try it yourself</h3><p>Short questions help you check what you have understood.</p></article>
-          </div>
-        </div>
-      </section>
-
-      <section className="learn-course px-5 sm:px-6 py-16 md:py-20">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-[.92fr_1.08fr] gap-10 md:gap-16 items-center">
-          <div className="learn-course-image"><img src={photos.work} alt="A small team working through an idea together" /></div>
-          <div>
-            <p className="eyebrow mb-4">START HERE · AUTOMATE X</p>
-            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight mb-5" style={{color:"var(--text)"}}>AI and automation, explained.</h2>
-            <p className="leading-relaxed max-w-xl mb-7" style={{color:"var(--muted)"}}>An introductory class that makes the fundamentals clear, shows where the two meet and helps you recognise useful ways to apply them.</p>
-            <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm mb-8" style={{color:"var(--muted)"}}>
-              <span>Beginner friendly</span><span>Practical examples</span><span>Free to start</span>
+            <div className="flex flex-wrap gap-3.5">
+              <Button href={learn.path[0].cta.href}>{learn.path[0].cta.label}</Button>
+              <Button href="#path" variant="outline">
+                See the learning path
+              </Button>
             </div>
-            <Link href="/automatex" className="btn btn-primary">Start the introduction <span aria-hidden="true" className="ml-2">↗</span></Link>
           </div>
-        </div>
-      </section>
-    </div>
-  </>;
+          <VideoEmbed url={learn.videoUrl} title="Learn with Shaddie: introduction" caption="Watch the intro" />
+        </Container>
+      </header>
+
+      <Section id="path" bordered labelledBy="path-h">
+        <SectionHeading
+          id="path-h"
+          eyebrow="The learning path"
+          title="Start free. Then go all the way."
+          intro="Three steps, from your first automation to building them for clients."
+        />
+        <Reveal as="ol" className="relative grid gap-6 lg:grid-cols-3">
+          {/* Connecting line: vertical on mobile, horizontal on desktop */}
+          <span aria-hidden="true" className="absolute bottom-8 left-[27px] top-8 w-px bg-line-strong lg:left-8 lg:right-8 lg:top-[27px] lg:h-px lg:w-auto lg:bottom-auto" />
+          {learn.path.map((s, i) => (
+            <li key={s.step} className="relative flex gap-5 lg:flex-col">
+              <span
+                aria-hidden="true"
+                className={cx(
+                  "relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border font-mono text-sm font-bold",
+                  s.featured ? "border-neon bg-neon text-bg" : "border-line-strong bg-bg text-neon",
+                )}
+              >
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <article
+                className={cx(
+                  "flex flex-1 flex-col gap-4 rounded-card border bg-surface p-7 transition duration-300 hover:-translate-y-1 hover:shadow-glow motion-reduce:hover:translate-y-0",
+                  s.featured ? "border-line-strong" : "border-line hover:border-line-strong",
+                )}
+              >
+                <span className="font-mono text-xs tracking-[0.16em] text-neon">{s.step}</span>
+                <h3 className="text-2xl font-bold tracking-[-0.01em]">{s.name}</h3>
+                <p className="text-[15px] leading-relaxed text-body">{s.summary}</p>
+                <dl className="grid gap-3 border-t border-line pt-4">
+                  <Fact label="Format" value={s.format} />
+                  <Fact label="Length" value={s.length} />
+                  <Fact label="Price" value={s.price} />
+                  <Fact label="Who it's for" value={s.forWho} />
+                </dl>
+                <Button href={s.cta.href} variant={s.featured ? "primary" : "outline"} className="mt-auto w-full">
+                  {s.cta.label}
+                </Button>
+              </article>
+            </li>
+          ))}
+        </Reveal>
+      </Section>
+
+      <Faq items={learn.faq} />
+
+      <CtaSection
+        title="Ready to build your first automation?"
+        text="Start free with Automate-X today. When you're ready to go further, the Playbook is waiting."
+        actions={[
+          { label: learn.path[0].cta.label, href: learn.path[0].cta.href },
+          { label: "See the Playbook", href: "/learn/automation-playbook", variant: "outline" },
+        ]}
+      />
+    </>
+  );
 }
