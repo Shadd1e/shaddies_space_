@@ -1,5 +1,5 @@
 import Navbar from "@/components/Navbar";
-import HomeClient from "@/components/HomeClient";
+import Hero from "@/components/Hero";
 import Footer from "@/components/Footer";
 
 export default function HomePage() {
@@ -7,7 +7,7 @@ export default function HomePage() {
     <>
       <Navbar />
       <main>
-        <HomeClient />
+        <Hero />
       </main>
       <Footer />
     </>

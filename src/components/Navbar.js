@@ -52,7 +52,6 @@ export default function Navbar() {
         <Link href="/" className="asimovian text-sm tracking-widest flicker shrink-0" style={{ color: "var(--neon)" }}>SHADDIES.SPACE</Link>
         <div className="hidden md:flex items-center gap-7">
           {navItems.map((item) => <Link key={item.href} href={item.href} className="text-sm font-medium transition-colors hover:text-[var(--neon)]" style={{ color: "var(--muted)" }}>{item.label}</Link>)}
-          <Link href="/contact" className="text-sm font-medium" style={{ color: "var(--muted)" }}>Contact</Link>
           <button onClick={cycleTheme} title={`Theme: ${theme}. Click to change.`} aria-label={`Theme preference: ${theme}`} className="theme-control">{theme === "system" ? "◐" : theme === "dark" ? "☀" : "☾"}</button>
         </div>
         <div className="flex md:hidden items-center gap-2">
@@ -61,7 +60,7 @@ export default function Navbar() {
         </div>
       </div>
       {menuOpen && <div className="md:hidden px-5 pb-5 pt-2 flex flex-col gap-4" style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }}>
-        {[...navItems, { href: "/contact", label: "Contact" }].map(item => <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)} className="text-sm py-1" style={{ color: "var(--text)" }}>{item.label}</Link>)}
+        {navItems.map(item => <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)} className="text-sm py-1" style={{ color: "var(--text)" }}>{item.label}</Link>)}
       </div>}
     </nav>
   );

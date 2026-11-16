@@ -21,8 +21,8 @@ export async function POST(){
  // Guarantee representation from all eight modules. Prefer questions not seen in a voided attempt;
  // only reuse previously seen questions where the remaining unseen pool cannot fill the 30 slots.
  const selected=[];const used=new Set();
- for(let module=1;module<=8;module++){
-  const group=pool.filter(q=>q.source_module===module);const fresh=shuffle(group.filter(q=>!seenIds.has(q.id)));const old=shuffle(group.filter(q=>seenIds.has(q.id)));const picks=[...fresh,...old].slice(0,3);
+ for(let moduleNo=1;moduleNo<=8;moduleNo++){
+  const group=pool.filter(q=>q.source_module===moduleNo);const fresh=shuffle(group.filter(q=>!seenIds.has(q.id)));const old=shuffle(group.filter(q=>seenIds.has(q.id)));const picks=[...fresh,...old].slice(0,3);
   if(picks.length!==3)return jsonError('The exam bank is missing questions for one or more modules. Contact support.',503);
   for(const q of picks){selected.push(q);used.add(q.id);}
  }

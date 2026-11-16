@@ -43,7 +43,7 @@ export default function AutomateXLanding() {
 
       <section className="automatex-next px-5 sm:px-6 pb-16">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
-          <div><p className="eyebrow mb-2">WHEN YOU'RE READY</p><h2 className="text-2xl font-semibold" style={{color:"var(--text)"}}>Keep learning at your own pace.</h2><p className="text-sm mt-2" style={{color:"var(--muted)"}}>Create an account when you want to save your progress and continue through the full course.</p></div>
+          <div><p className="eyebrow mb-2">WHEN YOU’RE READY</p><h2 className="text-2xl font-semibold" style={{color:"var(--text)"}}>Keep learning at your own pace.</h2><p className="text-sm mt-2" style={{color:"var(--muted)"}}>Create an account when you want to save your progress and continue through the full course.</p></div>
           <Link href="/sign-in?next=%2Fautomatex%2Fcourse" className="btn btn-primary shrink-0">Save my progress <span aria-hidden="true" className="ml-2">↗</span></Link>
         </div>
       </section>

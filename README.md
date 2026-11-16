@@ -1,40 +1,57 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Shaddies.Space
 
-## Automate-X course
+Personal site for Shaddie: learn automation, or have a system built. Next.js 14 (App Router), JavaScript, Tailwind CSS, Supabase, Brevo.
 
-The integrated Automate-X course routes, Supabase migrations, DOCX bank extractor and trusted loader are included. Follow [`AUTOMATEX_SETUP.md`](./AUTOMATEX_SETUP.md) before applying the course migrations or importing the bank.
+The site is being reworked. The plan is in [`docs/REDESIGN_PLAN.md`](./docs/REDESIGN_PLAN.md) and the working rules are in [`CLAUDE.md`](./CLAUDE.md).
 
-## Getting Started
-
-First, run the development server:
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # then fill in the values
+npm run dev                  # http://localhost:3000
+npm run build && npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment variables
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Set these in `.env.local` locally and in the hosting provider's server environment. Never commit `.env.local`, and never put a server-only key in a `NEXT_PUBLIC_` variable.
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+| Variable | Notes |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | `https://sgimgcpmijutzlgbbwkp.supabase.co` |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | The project's publishable key (name kept for compatibility) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server only |
+| `EMAIL_VERIFICATION_SECRET` | Server only, at least 32 random characters |
+| `BREVO_API_KEY` | Server only |
+| `BREVO_SENDER_EMAIL` | An address/domain verified in Brevo |
+| `BREVO_SENDER_NAME` | e.g. `Shaddies.Space` |
+| `PROJECT_ENQUIRY_TO` | Optional, defaults to `support@shaddies.space` |
+| `DEEPSEEK_API_KEY` / `DEEPSEEK_MODEL` | Server only; project planner (`/api/project-planner`). Model defaults to `deepseek-chat` |
+| `NEXT_PUBLIC_CALENDLY_URL` | Optional |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Optional; international digits only, no `+` |
+| `NEXT_PUBLIC_SITE_URL` | e.g. `https://shaddies.space` |
 
-## Learn More
+Automate-X needs extra variables; see [`AUTOMATEX_SETUP.md`](./AUTOMATEX_SETUP.md).
 
-To learn more about Next.js, take a look at the following resources:
+## Supabase
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Project `sgimgcpmijutzlgbbwkp` (EU Central). Main-site migrations in `supabase/migrations/` are already applied: **do not re-run them.**
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+- `public.profiles`: linked to `auth.users`.
+- `public.project_inquiries`: private enquiry submissions, written by the server-only admin client with an atomic 5-per-IP-per-hour limit (IPs stored hashed).
+- `public.email_verification_challenges`: HMAC-hashed, single-use, 10-minute registration codes. Direct access denied to `anon`/`authenticated`.
+- `ax_*` tables: Automate-X course. Apply only by following `AUTOMATEX_SETUP.md`.
 
-## Deploy on Vercel
+## Main flows
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `/build-with-me`: project planner (`/api/project-planner`, DeepSeek on the server; shows an honest "not connected" state without a key) and enquiry form (`/api/project-inquiries` → Supabase + Brevo notification and acknowledgement).
+- `/sign-in`: email/password sign-in; registration uses a custom 6-digit code sent with Brevo (`/api/auth/register/*`), then creates a confirmed Supabase user.
+- `/automatex/*`, `/verify/*`, `/api/automatex/*`: Automate-X course (moving to its own app in Phase 3 of the plan).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+## Before launch (owner)
+
+- Configure Brevo (API key, verified sender/domain and its DNS records) and test enquiry and registration emails end to end.
+- Have the privacy page reviewed (legal identity, jurisdiction, retention, providers).
+- Confirm business name and certificate branding.
+- `scripts/Automate-X-Course-Bank-v2.docx` and the generated `scripts/automatex-course-bank.json` hold answer keys. They are git-ignored; keep it that way.

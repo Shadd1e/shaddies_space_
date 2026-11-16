@@ -35,7 +35,7 @@ export default function Hero() {
         </motion.p>
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 3.3, duration: .6 }} className="flex flex-col sm:flex-row gap-4 max-w-xl">
           <Link href="/learn" className="btn btn-primary">I want to learn.</Link>
-          <Link href="/build-with-me" className="btn btn-secondary">Let's build for you</Link>
+          <Link href="/build-with-me" className="btn btn-secondary">Let’s build for you</Link>
         </motion.div>
       </div>
     </motion.section>
