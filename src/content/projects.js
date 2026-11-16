@@ -9,6 +9,7 @@ export const projects = [
     caseStudy: true,
     role: "Co-founder & CTO",
     company: "Rachwin Technologies Ltd",
+    companyShort: "Rachwin Technologies",
     oneLiner: "WhatsApp commerce that sells, takes payment and arranges delivery on its own.",
     summary:
       "A multi-tenant platform that turns any business's WhatsApp number into a 24/7 shop: catalogue, cart, payment link, delivery and a live dashboard. Growing steadily across Southern Nigeria since Q3 2026.",
@@ -45,6 +46,7 @@ export const projects = [
     links: [{ label: "Visit shopprhq.com", href: "https://www.shopprhq.com" }],
     visual: "shoppr",
     tags: ["Python", "FastAPI", "Next.js"],
+    cardTags: ["Python", "FastAPI", "Next.js", "React", "Multi-tenant"],
     testimonial: null,
   },
   {
@@ -54,6 +56,7 @@ export const projects = [
     caseStudy: true,
     role: "Co-founder & CTO",
     company: "Rachwin Technologies Ltd",
+    companyShort: "Rachwin Technologies",
     oneLiner: "An AI booking agent that turns hotel chats into paid reservations.",
     summary:
       "It talks to guests on WhatsApp, Instagram and Messenger in the hotel's own voice, understands voice notes, checks real availability, holds the room, takes payment and drops every booking into one dashboard.",
@@ -94,6 +97,7 @@ export const projects = [
     links: [],
     visual: "kipp",
     tags: ["AI agent", "FastAPI", "React Native"],
+    cardTags: ["AI agent", "FastAPI", "PostgreSQL", "React Native", "Meta APIs"],
     testimonial: null,
   },
   {
@@ -104,6 +108,7 @@ export const projects = [
     role: "Lead engineer & shareholder",
     // [CONFIRM: public site says "Sun Jade Nigeria Limited"; use the correct legal name]
     company: "Aether Jade Innovations Limited",
+    companyShort: "Aether Jade",
     oneLiner: "Everyday payments, bills and transfers in one secure app.",
     summary:
       "One codebase for iPhone and Android: a SunCredits wallet, transfers, bills, a tap-to-pay card, biometric login, tiered verification and a fraud check on every payment. Now in early access.",
@@ -132,6 +137,7 @@ export const projects = [
     links: [{ label: "Visit SunPay", href: "https://www.sunpaynigeria.online" }],
     visual: "sunpay",
     tags: ["React Native", "Expo", "Fintech"],
+    cardTags: ["React Native", "Expo SDK 58", "Python", "Java"],
     testimonial: null,
   },
   {

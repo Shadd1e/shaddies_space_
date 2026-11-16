@@ -6,3 +6,4 @@ export { default as Pill } from "./Pill";
 export { default as Section } from "./Section";
 export { default as Tag } from "./Tag";
 export { cx } from "./cx";
+export { default as TextLink } from "./TextLink";
