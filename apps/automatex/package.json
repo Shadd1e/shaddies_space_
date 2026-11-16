@@ -1,0 +1,26 @@
+{
+  "name": "automatex",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3001",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "automatex:extract": "python scripts/extract-course-bank.py scripts/Automate-X-Course-Bank-v2.docx -o scripts/automatex-course-bank.json",
+    "automatex:load": "node scripts/load-course-bank.mjs scripts/automatex-course-bank.json"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.6.1",
+    "@supabase/supabase-js": "^2.49.4",
+    "next": "14.2.35",
+    "react": "^18",
+    "react-dom": "^18"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^14.2.35",
+    "postcss": "^8",
+    "tailwindcss": "^3.4.1"
+  }
+}

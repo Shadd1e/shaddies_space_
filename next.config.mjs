@@ -10,6 +10,11 @@ const nextConfig = {
       { source: "/courses", destination: "/learn", permanent: true },
       { source: "/contact", destination: "/build-with-me", permanent: true },
       { source: "/success", destination: "/payment/success", permanent: true },
+      // Automate-X now lives in its own app (apps/automatex).
+      { source: "/automatex", destination: "https://automatex.shaddies.space", permanent: true },
+      { source: "/automatex/:path*", destination: "https://automatex.shaddies.space/:path*", permanent: true },
+      { source: "/sign-in", destination: "https://automatex.shaddies.space/sign-in", permanent: true },
+      { source: "/verify/:path*", destination: "https://automatex.shaddies.space/verify/:path*", permanent: true },
     ];
   },
   async headers() {

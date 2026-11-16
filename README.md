@@ -2,6 +2,11 @@
 
 Personal site for Shaddie: learn automation, or have a system built. Next.js 14 (App Router), JavaScript, Tailwind CSS, Supabase, Brevo.
 
+This repo holds two apps:
+
+- **Main site** (repo root) → `shaddies.space`
+- **Automate-X course** (`apps/automatex`) → `automatex.shaddies.space`. Setup: [`apps/automatex/README.md`](./apps/automatex/README.md)
+
 The site is being reworked. The plan is in [`docs/REDESIGN_PLAN.md`](./docs/REDESIGN_PLAN.md) and the working rules are in [`CLAUDE.md`](./CLAUDE.md).
 
 ## Run locally
@@ -20,9 +25,8 @@ Set these in `.env.local` locally and in the hosting provider's server environme
 | Variable | Notes |
 |---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` | `https://sgimgcpmijutzlgbbwkp.supabase.co` |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | The project's publishable key (name kept for compatibility) |
 | `SUPABASE_SERVICE_ROLE_KEY` | Server only |
-| `EMAIL_VERIFICATION_SECRET` | Server only, at least 32 random characters |
+| `EMAIL_VERIFICATION_SECRET` | Server only, at least 32 random characters (hashes enquiry IPs) |
 | `BREVO_API_KEY` | Server only |
 | `BREVO_SENDER_EMAIL` | An address/domain verified in Brevo |
 | `BREVO_SENDER_NAME` | e.g. `Shaddies.Space` |
@@ -32,7 +36,7 @@ Set these in `.env.local` locally and in the hosting provider's server environme
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Optional; international digits only, no `+` |
 | `NEXT_PUBLIC_SITE_URL` | e.g. `https://shaddies.space` |
 
-Automate-X needs extra variables; see [`AUTOMATEX_SETUP.md`](./AUTOMATEX_SETUP.md).
+Automate-X has its own variables in `apps/automatex/.env.example`.
 
 ## Supabase
 
@@ -41,17 +45,16 @@ Project `sgimgcpmijutzlgbbwkp` (EU Central). Main-site migrations in `supabase/m
 - `public.profiles`: linked to `auth.users`.
 - `public.project_inquiries`: private enquiry submissions, written by the server-only admin client with an atomic 5-per-IP-per-hour limit (IPs stored hashed).
 - `public.email_verification_challenges`: HMAC-hashed, single-use, 10-minute registration codes. Direct access denied to `anon`/`authenticated`.
-- `ax_*` tables: Automate-X course. Apply only by following `AUTOMATEX_SETUP.md`.
+- `ax_*` tables: Automate-X course. Migrations live in `apps/automatex/supabase/migrations/`; apply only by following its README.
 
 ## Main flows
 
 - `/build-with-me`: project planner (`/api/project-planner`, DeepSeek on the server; shows an honest "not connected" state without a key) and enquiry form (`/api/project-inquiries` → Supabase + Brevo notification and acknowledgement).
-- `/sign-in`: email/password sign-in; registration uses a custom 6-digit code sent with Brevo (`/api/auth/register/*`), then creates a confirmed Supabase user.
-- `/automatex/*`, `/verify/*`, `/api/automatex/*`: Automate-X course (moving to its own app in Phase 3 of the plan).
+- `/automatex/*`, `/sign-in`, `/verify/*`: permanently redirect to `automatex.shaddies.space` (sign-in, registration and the course all live there now).
 
 ## Before launch (owner)
 
 - Configure Brevo (API key, verified sender/domain and its DNS records) and test enquiry and registration emails end to end.
 - Have the privacy page reviewed (legal identity, jurisdiction, retention, providers).
 - Confirm business name and certificate branding.
-- `scripts/Automate-X-Course-Bank-v2.docx` and the generated `scripts/automatex-course-bank.json` hold answer keys. They are git-ignored; keep it that way.
+- `apps/automatex/scripts/Automate-X-Course-Bank-v2.docx` and the generated `automatex-course-bank.json` hold answer keys. They are git-ignored; keep it that way.
