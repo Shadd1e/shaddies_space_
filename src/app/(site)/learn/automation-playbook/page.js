@@ -7,6 +7,7 @@ import Faq from "@/components/sections/Faq";
 import SectionHeading from "@/components/sections/SectionHeading";
 import VideoEmbed from "@/components/sections/VideoEmbed";
 import BlueprintTabs from "@/components/sections/playbook/BlueprintTabs";
+import CheckoutForm from "@/components/sections/playbook/CheckoutForm";
 import { siteConfig } from "@/config/site";
 import { blueprint } from "@/content/blueprint";
 import { automationPlaybook as pb, playbookFaq } from "@/content/courses";
@@ -17,11 +18,6 @@ export const metadata = {
   description: pb.summary,
   openGraph: { title: "The Automation Playbook | Shaddies.Space", description: pb.summary, url: "/learn/automation-playbook" },
 };
-
-// Until checkout is set up (Phase 6), joining happens by email.
-const joinHref =
-  pb.checkoutUrl ||
-  `mailto:${siteConfig.email}?subject=${encodeURIComponent("Join the next Automation Playbook cohort")}`;
 
 const Check = ({ children }) => (
   <li className="flex gap-3">
@@ -147,14 +143,10 @@ export default function AutomationPlaybookPage() {
             Live cohort, every session recorded, and {blueprint.name} included as a bonus.
           </p>
           <p className="font-mono text-xs text-muted">{cohortLine()}</p>
-          <Button href={joinHref} className="min-h-[52px] w-full max-w-[360px] px-7 text-base">
-            {pb.cta.label}
-          </Button>
-          {!pb.checkoutUrl && (
-            <p className="text-sm text-muted">
-              Email <span className="text-ink">{siteConfig.email}</span> to reserve your seat.
-            </p>
-          )}
+          <CheckoutForm product={pb.slug} label={`${pb.cta.label} · ${pb.priceLabel}`} />
+          <p className="text-sm text-muted">
+            Prefer to pay another way? Email <span className="text-ink">{siteConfig.email}</span>.
+          </p>
         </article>
       </Section>
 

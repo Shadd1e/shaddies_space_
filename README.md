@@ -35,6 +35,10 @@ Set these in `.env.local` locally and in the hosting provider's server environme
 | `NEXT_PUBLIC_CALENDLY_URL` | Optional |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Optional; international digits only, no `+` |
 | `NEXT_PUBLIC_SITE_URL` | e.g. `https://shaddies.space` |
+| `NEXT_PUBLIC_AUTOMATEX_URL` | Optional, defaults to `https://automatex.shaddies.space` |
+| `FLW_SECRET_KEY` | Server only. Flutterwave secret key |
+| `FLW_WEBHOOK_HASH` | Server only. Same value as the webhook "Secret hash" in Flutterwave |
+| `PLAYBOOK_WHATSAPP_GROUP_URL` / `BLUEPRINT_DOWNLOAD_URL` | Server only. Shown after a verified Playbook payment |
 
 Automate-X has its own variables in `apps/automatex/.env.example`.
 
@@ -51,6 +55,15 @@ Project `sgimgcpmijutzlgbbwkp` (EU Central). Main-site migrations in `supabase/m
 
 - `/build-with-me`: project planner (`/api/project-planner`, DeepSeek on the server; shows an honest "not connected" state without a key) and enquiry form (`/api/project-inquiries` → Supabase + Brevo notification and acknowledgement).
 - `/automatex/*`, `/sign-in`, `/verify/*`: permanently redirect to `automatex.shaddies.space` (sign-in, registration and the course all live there now).
+
+## Payments (Flutterwave)
+
+1. Playbook "Join the next cohort" → `POST /api/checkout` creates a Flutterwave Standard payment link (price from `src/content/courses.js`, never from the browser).
+2. Flutterwave redirects to `/payment/success`, which verifies the transaction with Flutterwave's API on the server (status, our `tx_ref`, currency, amount) before showing anything.
+3. Flutterwave also calls `POST /api/payments/flutterwave/webhook` (checked with the `verif-hash` header, then re-verified via the API).
+4. Each verified payment is saved once in `public.payments` (migration `supabase/migrations/20261116120000_payments.sql`); the first save sends the confirmation email via Brevo.
+
+Setup: apply the payments migration, set the env vars above, and in the Flutterwave dashboard set the webhook URL to `https://shaddies.space/api/payments/flutterwave/webhook` with the same secret hash.
 
 ## Before launch (owner)
 
