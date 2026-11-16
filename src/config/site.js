@@ -10,7 +10,7 @@ export const siteConfig = {
 
   email: "support@shaddies.space",
   // International digits only, no "+". [PLACEHOLDER: owner to supply]
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || null,
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") || null,
   // [PLACEHOLDER: owner to supply]
   calendly: process.env.NEXT_PUBLIC_CALENDLY_URL || null,
 
