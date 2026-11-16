@@ -50,7 +50,7 @@ export default function CourseCards() {
         </Button>
       </Card>
 
-      <article className="flex flex-[1.35_1_460px] flex-col gap-[18px] rounded-card border-[1.5px] border-transparent p-7 [background:linear-gradient(#0d1526,#0d1526)_padding-box,linear-gradient(135deg,#4d79ff,rgba(77,121,255,0.2))_border-box] md:p-9">
+      <article className="flex flex-[1.35_1_460px] flex-col gap-[18px] rounded-card border-[1.5px] border-transparent p-7 [background:linear-gradient(rgb(var(--c-surface)),rgb(var(--c-surface)))_padding-box,linear-gradient(135deg,rgb(var(--c-neon)),rgb(var(--c-neon)/0.2))_border-box] md:p-9">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="font-mono text-xs tracking-[0.16em] text-neon">{pb.step}</span>
           <Pill variant="solid">{pb.priceLabel}</Pill>

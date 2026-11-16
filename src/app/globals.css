@@ -5,9 +5,72 @@
 /* Fonts are loaded with next/font in src/app/layout.js. Colours, type and
    keyframes are Tailwind tokens in tailwind.config.js (plan §4–§5). */
 
+/* Theme colours (plan §4). Dark is the default; light applies when the visitor
+   chooses it, or when their device prefers light and they haven't chosen.
+   Values are "r g b" so Tailwind opacity modifiers work. */
+@layer base {
+  :root,
+  [data-theme="dark"] {
+    --c-bg: 5 8 16;
+    --c-bg-2: 8 13 26;
+    --c-surface: 13 21 38;
+    --c-neon: 77 121 255;
+    --c-neon-soft: 138 166 255;
+    --c-ink: 232 234 240;
+    --c-body: 196 200 212;
+    --c-soft: 180 185 199;
+    --c-muted: 139 145 163;
+    --c-danger: 255 138 138;
+    --c-line: rgba(77, 121, 255, 0.14);
+    --c-line-strong: rgba(77, 121, 255, 0.45);
+    --star-a: rgba(77, 121, 255, 0.55);
+    --star-b: rgba(232, 234, 240, 0.25);
+    --orbit-soft: rgba(232, 234, 240, 0.16);
+    color-scheme: dark;
+  }
+  [data-theme="light"] {
+    --c-bg: 246 247 251;
+    --c-bg-2: 236 239 247;
+    --c-surface: 255 255 255;
+    --c-neon: 35 80 224;
+    --c-neon-soft: 26 63 184;
+    --c-ink: 12 18 40;
+    --c-body: 43 50 69;
+    --c-soft: 60 67 87;
+    --c-muted: 89 96 117;
+    --c-danger: 180 35 24;
+    --c-line: rgba(35, 80, 224, 0.14);
+    --c-line-strong: rgba(35, 80, 224, 0.40);
+    --star-a: rgba(35, 80, 224, 0.30);
+    --star-b: rgba(12, 18, 40, 0.14);
+    --orbit-soft: rgba(12, 18, 40, 0.14);
+    color-scheme: light;
+  }
+  /* No JavaScript: follow the device setting. */
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme]) {
+      --c-bg: 246 247 251;
+      --c-bg-2: 236 239 247;
+      --c-surface: 255 255 255;
+      --c-neon: 35 80 224;
+      --c-neon-soft: 26 63 184;
+      --c-ink: 12 18 40;
+      --c-body: 43 50 69;
+      --c-soft: 60 67 87;
+      --c-muted: 89 96 117;
+      --c-danger: 180 35 24;
+      --c-line: rgba(35, 80, 224, 0.14);
+      --c-line-strong: rgba(35, 80, 224, 0.40);
+      --star-a: rgba(35, 80, 224, 0.30);
+      --star-b: rgba(12, 18, 40, 0.14);
+      --orbit-soft: rgba(12, 18, 40, 0.14);
+      color-scheme: light;
+    }
+  }
+}
+
 @layer base {
   html {
-    color-scheme: dark;
     -webkit-text-size-adjust: 100%;
   }
   body {
@@ -32,8 +95,8 @@
   /* Starfield: two radial-gradient dot layers (from the design mockups) */
   .bg-stars {
     background-image:
-      radial-gradient(rgba(77,121,255,.55) 1px, transparent 1.4px),
-      radial-gradient(rgba(232,234,240,.25) 1px, transparent 1.2px);
+      radial-gradient(var(--star-a) 1px, transparent 1.4px),
+      radial-gradient(var(--star-b) 1px, transparent 1.2px);
     background-size: 140px 140px, 90px 90px;
     background-position: 0 0, 45px 60px;
   }

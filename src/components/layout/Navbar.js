@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { nav, site } from "@/content/site";
 import { Button, Container, cx } from "@/components/ui";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -35,6 +36,7 @@ export default function Navbar() {
           {site.wordmark}
         </Link>
 
+        <div className="flex items-center gap-3 md:gap-7">
         <div className="hidden items-center gap-7 md:flex">
           {nav.links.map((link) => (
             <Link
@@ -49,10 +51,11 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
-          <Button href={nav.cta.href} className="px-5 text-sm">
+        </div>
+          <ThemeToggle />
+          <Button href={nav.cta.href} className="hidden px-5 text-sm md:inline-flex">
             {nav.cta.label}
           </Button>
-        </div>
 
         <button
           type="button"
@@ -64,6 +67,7 @@ export default function Navbar() {
         >
           {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
         </button>
+        </div>
       </Container>
 
       {open && (

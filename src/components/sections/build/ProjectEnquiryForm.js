@@ -106,7 +106,7 @@ const ProjectEnquiryForm = forwardRef(function ProjectEnquiryForm(_props, ref) {
         ref: (el) => (fieldRefs.current[key] = el),
         "aria-invalid": errors[key] ? true : undefined,
         "aria-describedby": errors[key] ? `project-${key}-error` : undefined,
-        className: `${fieldClass} ${errors[key] ? "border-[#ff8a8a]" : ""}`,
+        className: `${fieldClass} ${errors[key] ? "border-danger" : ""}`,
       })}
       {errors[key] && (
         <p id={`project-${key}-error`} className={`mt-2 ${errorClass}`}>

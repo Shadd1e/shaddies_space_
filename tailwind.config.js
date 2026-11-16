@@ -1,5 +1,11 @@
 /** @type {import('tailwindcss').Config} */
-// Design tokens: docs/REDESIGN_PLAN.md §4. Dark only.
+const plugin = require("tailwindcss/plugin");
+
+// Design tokens: docs/REDESIGN_PLAN.md §4. Site colours are CSS variables
+// (defined in globals.css for dark and light), so opacity modifiers such as
+// bg-neon/15 keep working in both themes.
+const v = (name) => `rgb(var(--c-${name}) / <alpha-value>)`;
+
 module.exports = {
   content: [
     "./src/app/**/*.{js,jsx,mdx}",
@@ -9,17 +15,18 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        bg: "#050810", // page background
-        "bg-2": "#080d1a", // alternate sections, footer
-        surface: "#0d1526", // cards
-        line: "rgba(77,121,255,0.14)", // borders, dividers
-        "line-strong": "rgba(77,121,255,0.45)", // hover borders, outline buttons
-        neon: "#4d79ff", // accent, links, primary button
-        "neon-soft": "#8aa6ff", // link hover
-        ink: "#e8eaf0", // headings, main text
-        body: "#c4c8d4", // body text
-        soft: "#b4b9c7", // secondary paragraphs
-        muted: "#8b91a3", // labels, captions (4.5:1 on bg)
+        bg: v("bg"), // page background
+        "bg-2": v("bg-2"), // alternate sections, footer
+        surface: v("surface"), // cards
+        line: "var(--c-line)", // borders, dividers
+        "line-strong": "var(--c-line-strong)", // hover borders, outline buttons
+        neon: v("neon"), // accent, links, primary button
+        "neon-soft": v("neon-soft"), // link hover
+        ink: v("ink"), // headings, main text
+        body: v("body"), // body text
+        soft: v("soft"), // secondary paragraphs
+        muted: v("muted"), // labels, captions (4.5:1 on bg)
+        danger: v("danger"), // form errors
         // Product brand colours: only inside product visuals and case-study headers
         shoppr: { green: "#25D366", chat: "#0b141a", panel: "#1f2c34", bubble: "#005c4b" },
         sunpay: { gold: "#F5A623", black: "#070709", brown: "#17100A" },
@@ -66,5 +73,8 @@ module.exports = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // light:… styles apply when the light theme is active (html[data-theme="light"]).
+    plugin(({ addVariant }) => addVariant("light", '[data-theme="light"] &')),
+  ],
 };

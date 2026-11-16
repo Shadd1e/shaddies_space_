@@ -9,7 +9,6 @@ export default function Hero() {
     <header className="relative flex min-h-[640px] items-center overflow-hidden bg-bg bg-stars md:min-h-[760px]">
       <HeroOrbits />
       <Container className="relative py-24">
-        <p className="mb-7 font-mono text-xs uppercase tracking-[0.22em] text-neon">Builder · Founder · Teacher</p>
         <TypingHeadline
           lineA="Make technology work for you."
           lineB="Learn it. Build it. Put it to work."
@@ -26,9 +25,6 @@ export default function Hero() {
             Build something with me
           </Button>
         </div>
-        <p className="mt-12 font-mono text-xs leading-loose text-muted">
-          Co-founder &amp; CTO, Rachwin Technologies &nbsp;·&nbsp; Lead engineer, Aether Jade Innovations
-        </p>
       </Container>
     </header>
   );

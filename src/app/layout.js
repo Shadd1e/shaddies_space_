@@ -31,13 +31,23 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#050810",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f7fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#050810" },
+  ],
+  colorScheme: "dark light",
 };
+
+// Runs before first paint so there's no flash of the wrong theme:
+// the visitor's saved choice, otherwise their device setting.
+const themeScript = `(function(){try{var t=localStorage.getItem("ss-theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.dataset.theme=t}catch(e){}})();`;
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={fontVariables}>
+    <html lang="en" className={fontVariables} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <FlowBackground />
         <ServiceWorker />

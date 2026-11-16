@@ -135,7 +135,7 @@ export default function AutomationPlaybookPage() {
       </Section>
 
       <Section id="join" bordered labelledBy="join-h">
-        <article className="mx-auto flex max-w-[720px] flex-col items-center gap-5 rounded-card border-[1.5px] border-transparent p-8 text-center [background:linear-gradient(#0d1526,#0d1526)_padding-box,linear-gradient(135deg,#4d79ff,rgba(77,121,255,0.2))_border-box] md:p-12">
+        <article className="mx-auto flex max-w-[720px] flex-col items-center gap-5 rounded-card border-[1.5px] border-transparent p-8 text-center [background:linear-gradient(rgb(var(--c-surface)),rgb(var(--c-surface)))_padding-box,linear-gradient(135deg,rgb(var(--c-neon)),rgb(var(--c-neon)/0.2))_border-box] md:p-12">
           <Eyebrow className="mb-0">Join the next cohort</Eyebrow>
           <h2 id="join-h" className="text-h2 font-bold">
             {pb.priceLabel}

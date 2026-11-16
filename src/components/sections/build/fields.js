@@ -5,5 +5,5 @@ export const fieldClass =
 
 export const labelClass = "mb-2 block text-[13px] font-semibold text-ink";
 
-// Readable red on the dark surface (≥ 4.5:1).
-export const errorClass = "text-sm text-[#ff8a8a]";
+// Readable red in both themes (≥ 4.5:1, see the danger token).
+export const errorClass = "text-sm text-danger";

@@ -66,7 +66,7 @@ Delete these (they are dead or no longer part of the brand):
 
 ## 4. Design system
 
-Dark only (the light/dark toggle is removed unless the owner asks to keep it) **[confirm]**.
+**Light and dark** (owner decision, 16 Nov 2026): the site follows the device setting until the visitor uses the toggle in the navbar; the choice is remembered. First-time visitors see a one-time hint pointing to the toggle. Colours are CSS variables (`--c-*` in `globals.css`); every text colour passes 4.5:1 in both themes.
 
 ### Colours (`tailwind.config.js` → `theme.extend.colors`)
 
@@ -154,7 +154,7 @@ All copy below is final unless marked **[PLACEHOLDER]** or **[CONFIRM]**.
 ### 7.1 Home (`/`): match `docs/design/Main.dc.html`
 
 Sections in order:
-1. **Hero**: eyebrow "Builder · Founder · Teacher". Typing headline (§5.1). Sub: "I build systems for businesses, and run a few of my own. Learn how I do it, or let me build yours." Buttons: "I want to learn" (primary, → `/learn`), "Build something with me" (outline, → `/build-with-me`). Small line: "Co-founder & CTO, Rachwin Technologies · Lead engineer, Aether Jade Innovations". Line art right side.
+1. **Hero**: typing headline (§5.1). (Owner removed the eyebrow and the credit line under the buttons.) Sub: "I build systems for businesses, and run a few of my own. Learn how I do it, or let me build yours." Buttons: "I want to learn" (primary, → `/learn`), "Build something with me" (outline, → `/build-with-me`). Line art right side.
 2. **Two doors**: eyebrow "Two ways in", h2 "Learn it yourself, or have it built." Two cards:
    - DOOR 01 · LEARN: "Learn to build with automation." → Start free with the Automate-X course / Go deeper, live, in the Automation Playbook / Build real workflows, not just notes. Link "See the courses →" (`/learn`).
    - DOOR 02 · BUILD: "Bring the problem. I'll build the system." → WhatsApp, booking and payment systems / Automations that take manual work off your team / From a rough idea to a working product. Link "Start a project →" (`/build-with-me`).
@@ -263,7 +263,7 @@ Generic for every product. Reads `?reference=` (and provider), **verifies the pa
 - [x] Tailwind tokens (§4), fonts via `next/font`, global CSS trimmed to base styles + starfield + keyframes.
 - [x] `src/config/site.js`, `src/content/*` (§6).
 - [x] UI components: Container, Section, Eyebrow, Button (primary/outline, renders `Link` or `a`), Card, Tag, Pill.
-- [x] Layout: `app/(site)/layout.js` with Navbar (mobile menu) + Footer (Now playing). **Decided:** dark only, theme toggle removed.
+- [x] Layout: `app/(site)/layout.js` with Navbar (mobile menu) + Footer (Now playing). **Decided (updated):** light and dark, following the device until the visitor chooses (toggle in the navbar).
 - [x] Motion helpers: `Reveal`, reduced-motion checks. **Changed in Phase 7:** `Reveal` is a small IntersectionObserver + CSS component and framer-motion was removed (largest script on the page); `usePrefersReducedMotion` is hydration-safe.
 - [x] Build passes. Commit.
 
@@ -293,6 +293,6 @@ Photo at the grand piano · logos 1–13 (+ names and permission) · city · Wha
 
 Still to do in the Automate-X app (its own plan): password reset ("Forgot password" in STATES §3 and §0.4 does not exist yet).
 
-Settled: payment provider (Flutterwave) · Automate-X domain (`automatex.shaddies.space`) · monorepo · dark only · Web3 pages removed · no "coming soon" cards or coding classes.
+Settled: payment provider (Flutterwave) · Automate-X domain (`automatex.shaddies.space`) · monorepo · light and dark (follows device, toggle in navbar) · Web3 pages removed · no "coming soon" cards or coding classes.
 
 Server-only env vars still to set: `FLW_SECRET_KEY`, `FLW_WEBHOOK_HASH`, `PLAYBOOK_WHATSAPP_GROUP_URL`, `BLUEPRINT_DOWNLOAD_URL`. Apply `supabase/migrations/20261116120000_payments.sql`.

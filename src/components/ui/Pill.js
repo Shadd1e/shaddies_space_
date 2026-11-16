@@ -2,7 +2,7 @@ import { cx } from "./cx";
 
 const variants = {
   // e.g. "Free", status badges
-  soft: "bg-neon/15 text-[#b9c9ff]",
+  soft: "bg-neon/15 text-neon-soft",
   // e.g. a price on a featured card
   solid: "bg-neon text-bg",
 };
