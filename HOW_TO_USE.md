@@ -72,3 +72,34 @@ All placeholders are listed at the end of docs/REDESIGN_PLAN.md (§10).
 - If Claude Code drifts from the design, say: "Compare your result with docs/design/Main.dc.html and fix the differences."
 - If a phase gets messy: `git reset --hard` back to the last commit and run the phase again.
 - Keep secrets (Supabase service key, Brevo, Paystack) in `.env.local` and Vercel settings only, never in chat or code.
+
+
+---
+
+# Part 2: the Automate-X course app
+
+After Phase 3 above, Automate-X lives in its own app. Its plan, lesson format, Module 1 content and course designs are in `docs/automatex/`.
+
+1. Phase 3 copies `docs/automatex/` into the new app, and `docs/automatex/CLAUDE.md` to that app's root as `CLAUDE.md`.
+2. Open Claude Code in the **Automate-X app** folder and run one phase at a time:
+
+> Read CLAUDE.md, docs/automatex/AUTOMATEX_PLAN.md and docs/automatex/BANK_FORMAT.md fully. Then do Phase A1 (content pipeline) only. Stop and summarise.
+
+> Do Phase A2 (rules) of the plan. Stop and summarise.
+
+> Do Phase A3 (design foundation), matching docs/automatex/design/. Stop and summarise.
+
+> Do Phase A4 for the Dashboard and Lesson screens, desktop and phone. Stop and summarise.
+
+> Now the Module test, Exam room, Result and Try-it screens.
+
+> Do Phase A5 (Coda), following section 7 exactly, including the red-team and accuracy test suites. Show me the test results.
+
+> Do Phase A6 (voice tutors). I've added AZURE_SPEECH_KEY and AZURE_SPEECH_REGION to .env.local.
+
+> Do Phases A7 and A8, and show me the results of every check.
+
+## Updating course content later
+
+- **Lessons:** edit or add `content/lessons/M2.md` … `M8.md`, then run `npm run content:build` and `npm run audio:build`. Only changed lessons get new audio.
+- **Questions:** update the private Word bank (v3 format), then run `npm run automatex:extract` and `npm run automatex:load`. Never commit the Word file or the generated JSON.

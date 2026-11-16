@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Automate-X — result on a phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}
+@keyframes ax-breathe{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.06);opacity:1}}
+.ax-sky{background-image:radial-gradient(rgba(127,157,255,.6) 1px,transparent 1.4px),radial-gradient(rgba(232,234,240,.28) 1px,transparent 1.2px);background-size:70px 70px,46px 46px;background-position:0 0,23px 30px}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+</helmet>
+<div class="ax-sky" style="width: 390px; height: 844px; box-sizing: border-box; background-color: #070b16; color: #e8eaf0; font-family: 'Inter', system-ui, sans-serif; overflow: hidden; display: flex; flex-direction: column; padding: 28px 18px 18px; gap: 16px">
+  <div style="display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center">
+    <span style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #7f9dff">FINAL EXAM</span>
+    <span style="font-family: 'Syne', sans-serif; font-size: 72px; font-weight: 800; line-height: 1; letter-spacing: -0.04em">82%</span>
+    <h1 style="margin: 0; font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700">You passed, Tolu.</h1>
+    <span style="font-size: 13px; color: #c9cdd8">All 8 stars in your sky are lit.</span>
+  </div>
+  <div aria-label="All eight module constellations" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; justify-items: center; padding: 14px; border-radius: 18px; background: rgba(11,18,34,0.8); border: 1px solid rgba(77,121,255,0.16)">
+    <dc-import name="Constellation" module="{{ 1 }}" mode="lit" size="{{ 48 }}" hint-size="48px,48px"></dc-import>
+    <dc-import name="Constellation" module="{{ 2 }}" mode="lit" size="{{ 48 }}" hint-size="48px,48px"></dc-import>
+    <dc-import name="Constellation" module="{{ 3 }}" mode="lit" size="{{ 48 }}" hint-size="48px,48px"></dc-import>
+    <dc-import name="Constellation" module="{{ 4 }}" mode="lit" size="{{ 48 }}" hint-size="48px,48px"></dc-import>
+    <dc-import name="Constellation" module="{{ 5 }}" mode="lit" size="{{ 48 }}" hint-size="48px,48px"></dc-import>
+    <dc-import name="Constellation" module="{{ 6 }}" mode="lit" size="{{ 48 }}" hint-size="48px,48px"></dc-import>
+    <dc-import name="Constellation" module="{{ 7 }}" mode="lit" size="{{ 48 }}" hint-size="48px,48px"></dc-import>
+    <dc-import name="Constellation" module="{{ 8 }}" mode="lit" size="{{ 48 }}" hint-size="48px,48px"></dc-import>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+    <a href="#" style="text-decoration: none; background: #0a66c2; color: #fff; font-weight: 700; font-size: 13px; border-radius: 999px; min-height: 44px; display: flex; align-items: center; justify-content: center">LinkedIn</a>
+    <a href="#" style="text-decoration: none; background: #e8eaf0; color: #070b16; font-weight: 700; font-size: 13px; border-radius: 999px; min-height: 44px; display: flex; align-items: center; justify-content: center">X</a>
+    <a href="#" style="text-decoration: none; background: #25D366; color: #07140d; font-weight: 700; font-size: 13px; border-radius: 999px; min-height: 44px; display: flex; align-items: center; justify-content: center">WhatsApp</a>
+  </div>
+  <a href="#" style="text-decoration: none; text-align: center; font-size: 14px; color: #a9bdff; min-height: 40px; display: flex; align-items: center; justify-content: center">View and download your certificate</a>
+  <section aria-labelledby="pr-h" style="margin-top: auto; background: #0f1830; border: 1px solid rgba(77,121,255,0.4); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+    <span style="font-family: 'Space Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; color: #7f9dff">YOUR REWARD</span>
+    <h2 id="pr-h" style="margin: 0; font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700">30% off the Automation Playbook</h2>
+    <span style="font-size: 14px; color: #c9cdd8"><span style="text-decoration: line-through; color: #8f95a8">₦15,000</span> <strong style="color: #e8eaf0; font-size: 18px">₦10,500</strong> · <span style="color: #f5c46b">13 days left</span></span>
+    <a href="#" style="text-decoration: none; background: #4d79ff; color: #070b16; font-weight: 700; font-size: 15px; border-radius: 999px; min-height: 50px; display: flex; align-items: center; justify-content: center; margin-top: 4px">Join the next cohort</a>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

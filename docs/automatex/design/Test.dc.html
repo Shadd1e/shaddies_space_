@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Automate-X — Module 1 test</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+@keyframes ax-spin{to{transform:rotate(360deg)}}
+@keyframes ax-breathe{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.06);opacity:1}}
+@keyframes ax-ripple{from{transform:scale(.85);opacity:.75}to{transform:scale(1.9);opacity:0}}
+@keyframes ax-pulse-ring{from{transform:scale(1);opacity:.85}to{transform:scale(2.1);opacity:0}}
+@keyframes ax-draw{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}
+@keyframes ax-burst{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.5);opacity:0}}
+@keyframes ax-fall{0%{transform:translateY(-30px);opacity:0}12%{opacity:1}100%{transform:translateY(520px);opacity:0}}
+@keyframes ax-wave{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.ax-sky{background-image:radial-gradient(rgba(127,157,255,.55) 1px,transparent 1.4px),radial-gradient(rgba(232,234,240,.22) 1px,transparent 1.2px);background-size:160px 160px,110px 110px;background-position:0 0,55px 70px}
+.ax-draw path,.ax-draw ellipse,.ax-draw rect,.ax-draw circle{stroke-dasharray:400;animation:ax-draw 2.4s ease-out both}
+@supports (animation-timeline: view()){.ax-draw path,.ax-draw ellipse,.ax-draw rect,.ax-draw circle{animation-timeline:view();animation-range:entry 10% cover 40%}}
+.ax-wave span{display:inline-block;width:3px;height:16px;background:#7f9dff;border-radius:2px;transform-origin:center;animation:ax-wave .9s ease-in-out infinite}
+.ax-wave span:nth-child(2){animation-delay:.15s}.ax-wave span:nth-child(3){animation-delay:.3s}.ax-wave span:nth-child(4){animation-delay:.45s}.ax-wave span:nth-child(5){animation-delay:.6s}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+body{margin:0;background:#070b16}a{color:#7f9dff;text-decoration:none}</style>
+</helmet>
+<div style="background: #070b16; color: #e8eaf0; font-family: 'Inter', system-ui, sans-serif; min-height: 100vh; width: 100%">
+  <header style="border-bottom: 1px solid rgba(77,121,255,0.14); background: #0b1222">
+    <div style="max-width: 900px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+      <span style="font-family: 'Space Mono', monospace; font-weight: 700; letter-spacing: 0.22em; color: #4d79ff; font-size: 14px">AUTOMATE-X</span>
+      <span style="font-size: 13px; color: #8f95a8">Module 1 test · Ask is paused during tests</span>
+      <a href="Lesson.dc.html" style="font-size: 14px; min-height: 44px; display: inline-flex; align-items: center">Save and exit</a>
+    </div>
+  </header>
+
+  <main style="max-width: 760px; margin: 0 auto; padding: 48px 24px 64px">
+    <sc-if value="{{inProgress}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 28px">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+          <span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #7f9dff">QUESTION {{num}} OF 8 · {{kind}}</span>
+          <div aria-hidden="true" style="display: flex; gap: 6px">
+            <sc-for list="{{dots}}" as="d" hint-placeholder-count="8"><span style="width: 22px; height: 6px; border-radius: 999px; background: {{d.c}}"></span></sc-for>
+          </div>
+        </div>
+        <h1 style="margin: 0; font-family: 'Syne', sans-serif; font-size: 30px; line-height: 1.25; font-weight: 700; letter-spacing: -0.015em">{{q.p}}</h1>
+        <div role="radiogroup" aria-label="Answer options" style="display: flex; flex-direction: column; gap: 10px">
+          <sc-for list="{{opts}}" as="o" hint-placeholder-count="4">
+            <button type="button" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="font-family: 'Inter', sans-serif; min-height: 60px; padding: 14px 18px; border-radius: 16px; border: 1.5px solid {{o.border}}; background: {{o.bg}}; color: #e8eaf0; font-size: 16px; text-align: left; cursor: pointer; display: flex; gap: 14px; align-items: center"><span style="width: 32px; height: 32px; flex: none; border-radius: 10px; background: {{o.keyBg}}; display: flex; align-items: center; justify-content: center; font-family: 'Space Mono', monospace; font-size: 13px; color: {{o.keyColor}}">{{o.key}}</span>{{o.label}}</button>
+          </sc-for>
+        </div>
+        <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+          <button type="button" onClick="{{prev}}" style="font-family: 'Inter', sans-serif; min-height: 48px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(232,234,240,0.2); background: transparent; color: #c9cdd8; font-size: 15px; cursor: pointer">← Back</button>
+          <button type="button" onClick="{{next}}" style="font-family: 'Inter', sans-serif; min-height: 48px; padding: 0 26px; border-radius: 999px; border: 0; background: {{nextBg}}; color: #070b16; font-weight: 700; font-size: 15px; cursor: pointer">{{nextLabel}}</button>
+        </div>
+        <p style="margin: 0; font-size: 12.5px; color: #8f95a8">Tip: on a keyboard, press A, B, C or D. Retake as often as you like; each attempt draws new questions.</p>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 24px">
+        <div style="position: relative; overflow: hidden; background: #0f1830; border: 1px solid rgba(77,121,255,0.2); border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
+          <sc-if value="{{passed}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none"><sc-for list="{{shower}}" as="st" hint-placeholder-count="14"><span style="position: absolute; top: 0; left: {{st.x}}%; width: {{st.s}}px; height: {{st.s}}px; border-radius: 50%; background: {{st.c}}; box-shadow: 0 0 8px rgba(127,157,255,0.9); animation: ax-fall {{st.d}}s ease-in {{st.delay}}s both"></span></sc-for></div><div style="position: absolute; right: 32px; top: 28px; display: flex; flex-direction: column; align-items: center; gap: 6px"><dc-import name="Constellation" module="{{ 1 }}" mode="lit" size="{{ 110 }}" hint-size="110px,110px"></dc-import><span style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #7f9dff">BADGE · SHIPPER</span></div></sc-if>
+          <span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #7f9dff">MODULE 1 TEST RESULT</span>
+          <h1 style="margin: 0; font-family: 'Syne', sans-serif; font-size: 44px; font-weight: 700">{{score}} / 8</h1>
+          <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #c9cdd8">{{resultMsg}}</p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px">
+            <a href="Main.dc.html" style="background: #4d79ff; color: #070b16; font-weight: 700; padding: 0 22px; border-radius: 999px; min-height: 48px; display: inline-flex; align-items: center">Continue to Module 2</a>
+            <button type="button" onClick="{{restart}}" style="font-family: 'Inter', sans-serif; min-height: 48px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(232,234,240,0.2); background: transparent; color: #e8eaf0; font-size: 15px; cursor: pointer">Retake with new questions</button>
+          </div>
+        </div>
+        <h2 style="margin: 8px 0 0; font-size: 18px; font-weight: 700">Review your answers</h2>
+        <sc-for list="{{review}}" as="r" hint-placeholder-count="8">
+          <div style="border: 1px solid rgba(77,121,255,0.14); border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; background: #0b1222">
+            <span style="font-weight: 600; font-size: 15px"><span style="color: {{r.color}}">{{r.mark}}</span> {{r.p}}</span>
+            <span style="font-size: 14px; color: #c9cdd8">Correct answer: {{r.correct}}</span>
+            <span style="font-size: 13.5px; color: #8f95a8">{{r.e}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { i: 0, answers: [null, null, null, null, null, null, null, null], done: false };
+    this.qs = [
+      { p: 'Why is an idea alone worth little today?', o: ['It is hard to think of ideas', 'Ideas cannot be sold', 'Customers dislike ideas', 'Others can copy it quickly with the same tools'], c: 3, e: 'Shared tools make copying fast.', k: 'STANDARD' },
+      { p: 'A customer is most likely to pay for…', o: ['A clever pitch', 'A colourful logo', 'A long document', 'A working, secure, supported solution'], c: 3, e: 'Dependable solutions are what get paid for.', k: 'STANDARD' },
+      { p: 'A school bell ringing at set times is an example of…', o: ['A website', 'An AI agent', 'Automation', 'A database'], c: 2, e: 'Set once, repeated without a person each time.', k: 'STANDARD' },
+      { p: 'An AI agent differs from basic automation because it…', o: ['Chooses its own steps toward a goal', 'Costs nothing', 'Is always faster', 'Never fails'], c: 0, e: 'It decides what to do next.', k: 'STANDARD' },
+      { p: 'A demo is best described as…', o: ['A guarantee of quality', 'Proof that something is possible', 'A contract', 'A finished product'], c: 1, e: 'A demo shows possibility, not dependability.', k: 'STANDARD' },
+      { p: 'A friend builds a food-order bot in a weekend and tells local vendors it is ready to sell. Vendors ask who will fix it if it stops during lunch hour. What does this reveal?', o: ['The bot needs a better name', 'Food vendors do not need bots', 'Customers pay for dependability and support, not just the first version', 'The vendors are being difficult'], c: 2, e: 'Support and reliability are part of what is being bought.', k: 'SCENARIO' },
+      { p: 'A school wants to send the same fee-reminder SMS every month. Which approach fits best?', o: ['An AI agent deciding wording each time', 'A person sending each SMS', 'Ordinary automation with a fixed schedule and message', 'A new website'], c: 2, e: 'The steps are known, so predictable automation fits.', k: 'SCENARIO' },
+      { p: 'A shop owner spends two hours every evening copying orders from WhatsApp into a notebook. Why is this a good automation opportunity?', o: ['It is repeated, boring and predictable', 'It is already automated', 'It is rare', 'It needs creativity'], c: 0, e: 'Repeated, predictable work is where automation pays off.', k: 'SCENARIO' }
+    ];
+  }
+  renderVals() {
+    var self = this, s = this.state, q = this.qs[s.i];
+    var picked = s.answers[s.i];
+    var opts = q.o.map(function (label, j) {
+      var on = picked === j;
+      return { key: 'ABCD'.charAt(j), label: label, on: on, border: on ? '#4d79ff' : 'rgba(77,121,255,0.18)', bg: on ? 'rgba(77,121,255,0.14)' : '#0b1222', keyBg: on ? '#4d79ff' : 'rgba(255,255,255,0.06)', keyColor: on ? '#070b16' : '#c9cdd8',
+        pick: function () { var a = s.answers.slice(); a[s.i] = j; self.setState({ answers: a }); } };
+    });
+    var dots = this.qs.map(function (_, j) { return { c: j === s.i ? '#4d79ff' : (s.answers[j] !== null ? 'rgba(77,121,255,0.45)' : 'rgba(255,255,255,0.1)') }; });
+    var last = s.i === this.qs.length - 1;
+    var score = 0;
+    var review = this.qs.map(function (qq, j) { var ok = s.answers[j] === qq.c; if (ok) score++; return { p: qq.p, correct: qq.o[qq.c], e: qq.e, mark: ok ? '✓' : '✗', color: ok ? '#3ecf8e' : '#f08a5d' }; });
+    return {
+      inProgress: !s.done, done: s.done, num: s.i + 1, kind: q.k, q: q, opts: opts, dots: dots,
+      nextLabel: last ? 'Submit test' : 'Next question →',
+      nextBg: picked === null ? 'rgba(77,121,255,0.45)' : '#4d79ff',
+      next: function () { if (picked === null) return; if (last) self.setState({ done: true }); else self.setState({ i: s.i + 1 }); },
+      prev: function () { if (s.i > 0) self.setState({ i: s.i - 1 }); },
+      score: score, review: review, passed: score >= 6, shower: [0,1,2,3,4,5,6,7,8,9,10,11,12,13].map(function (k) { return { x: (k * 37) % 100, s: 3 + (k % 3), c: k % 4 === 0 ? '#e8eaf0' : '#9fb6ff', d: 2.4 + (k % 5) * 0.35, delay: (k % 7) * 0.18 }; }),
+      resultMsg: score >= 6 ? 'Module 1 done. You now see the difference between having an idea and delivering a solution, and that is the whole game. Badge earned: Shipper. (Piano chord: turn it on in Settings.)' : 'Not there yet, and that’s fine. Read the explanations below, revisit the lessons, then try again when you’re ready.',
+      restart: function () { self.setState({ i: 0, answers: [null, null, null, null, null, null, null, null], done: false }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

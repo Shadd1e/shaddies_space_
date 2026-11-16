@@ -8,6 +8,21 @@ Work through the phases in §9 in order. Each phase ends with a passing `npm run
 
 ---
 
+## 0. Don't break what exists (read before every phase)
+
+This rework builds on the current site. These must keep working:
+
+1. **Old links redirect, never 404.** Besides the redirects in §2, add permanent redirects for removed pages: `/cybersecurity`, `/web3/:path*` → `/learn`; `/signl/:path*` → `/` **unless the owner confirms Signl's privacy/terms pages must stay live** (an app store listing may point to them) (**Decided:** Signl pages do not need to stay live; redirect to `/`.).
+2. **Payment return URLs.** Before removing `/success`, check where Flutterwave (and Selar, if used) send buyers after payment. Keep `/success` redirecting to `/payment/success` **with its query string**, and update the return URL in the provider dashboard once the new page is live.
+3. **Automate-X links already sent by email or printed** must keep working after the split: redirect `/automatex/:path*`, `/verify/:path*` and `/api/automatex/unsubscribe` (with query strings) to the Automate-X domain. Issued certificate verification links must work forever.
+4. **Logged-in learners.** Moving Automate-X to a subdomain logs people out once. Set the Supabase auth cookie domain to `.shaddies.space` so one login works on both. Test sign-in, password reset and email links on both domains.
+5. **Database changes are additive only.** New migrations add columns and tables, with defaults. Never drop, rename or edit applied migrations. Existing discount codes (30% and 50%) stay valid under the new `percent_off` check.
+6. **Course bank imports stay upserts** (the current loader updates by ID and never deletes). Never delete questions: past attempts reference them. Retire a question with a flag instead.
+7. **Environment variables** are copied to the new Automate-X Vercel project before switching DNS. The Vercel cron moves with the app.
+8. **Fonts:** download Asimovian and load it locally with `next/font/local` (the current CSS import from cdnfonts can disappear).
+9. **Every screen handles its fallback, error, loading and empty states** as listed in `docs/STATES.md` (404, error, offline, slow, maintenance, form and payment states).
+10. Switch traffic only when the new version builds, passes the checks in Phase 7, and the redirects have been tested.
+
 ## 1. What the site is
 
 Shaddies.Space is a personal brand with two doors:
@@ -185,10 +200,10 @@ Generate statically from `projects.js` (`generateStaticParams`). Sections: back 
 
 Purpose: the single entrance to everything Shaddie teaches.
 1. Hero: eyebrow "Learn", h1 "Learn to make technology work for you.", short sub, **intro video** (YouTube/Vimeo embed, lazy-loaded with a poster image; URL `[LEARN_VIDEO_URL]`, show a styled placeholder until set).
-2. **Learning path** (horizontal on desktop, vertical on mobile, connected by a line): Step 1 Automate-X (Free, self-paced) → Step 2 Automation Playbook (₦15,000, live cohort, Blueprint bonus) → Step 3 "Get featured / start earning" (capstone builds shown on `/projects`). Each card: format, length, price, who it's for, button.
+2. **Learning path** (horizontal on desktop, vertical on mobile, connected by a line): Step 1 Automate-X (Free, self-paced, no meetings) → Step 2 Automation Playbook (₦15,000, live cohort, Blueprint bonus) → Step 3 "Get featured / start earning" (capstone builds shown on `/projects`). Each card: format, length, price, who it's for, button.
 3. FAQ (accordion), CTA.
 
-No "coming soon" cards or coding/Python classes anywhere on the site (owner decision, 16 Nov 2026).
+Only these two courses are offered. Do not add or mention any other course, "coming soon" card or waitlist.
 
 Remove: stock photos, the tilted caption card, the generic "how classes work" filler, duplicate buttons.
 
@@ -242,6 +257,7 @@ Generic for every product. Reads `?reference=` (and provider), **verifies the pa
 - [x] Same Supabase project. One login across both domains: set `NEXT_PUBLIC_AUTH_COOKIE_DOMAIN=.shaddies.space` in production (off by default).
 - [x] The main site keeps only what it needs for `/api/project-inquiries` (server Supabase admin client + Brevo).
 - [x] Add the `/automatex/*` redirect. Both apps build. Commit.
+- [x] Copy `docs/automatex/` into the new app's `docs/automatex/`, and `docs/automatex/CLAUDE.md` to the new app's root as `CLAUDE.md`. All further Automate-X work follows `docs/automatex/AUTOMATEX_PLAN.md`.
 
 ### Phase 4: Foundation
 - [x] Tailwind tokens (§4), fonts via `next/font`, global CSS trimmed to base styles + starfield + keyframes.
@@ -269,6 +285,7 @@ Generic for every product. Reads `?reference=` (and provider), **verifies the pa
 - [ ] Lighthouse performance ≥ 90: best local runs 88–94, medians 78–85 on a loaded dev machine (CLS 0, TBT ~200 ms, 107 KB shared JS). Re-check with PageSpeed Insights after deploy.
 - [x] Mobile check at 390px: no horizontal scroll, menus stack, tap targets ≥ 44px.
 - [x] Reduced-motion check: all animation stops.
+- [ ] All main-site states in `docs/STATES.md` §1, §5 and §6, with the tests in §7.
 
 ## 10. Placeholders the owner will supply
 

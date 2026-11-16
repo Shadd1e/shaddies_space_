@@ -15,5 +15,6 @@ This repo is being reworked. The full plan lives in `docs/REDESIGN_PLAN.md`. Rea
 - Accessibility: real `<button>`/`<a>`, labels on inputs, alt text, 4.5:1 text contrast, 44px touch targets.
 - Never invent numbers, testimonials, team members or client names. Missing facts stay as clearly marked `[PLACEHOLDER]` values in `src/content/`.
 - The files in `docs/design/` are **design references** (HTML mockups). Match their layout, copy, colours and motion. Do not copy their runtime (`support.js`, `x-dc`, `sc-if`, `DCLogic`) into the app.
+- Every page handles its states from `docs/STATES.md` (404, error, loading, offline, form and payment states).
 - Run `npm run build` and `npm run lint` at the end of every phase; fix what breaks before moving on.
 - Commit at the end of each phase with a clear message.

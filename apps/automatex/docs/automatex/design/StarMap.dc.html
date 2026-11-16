@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Course star map</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div role="img" aria-label="{{aria}}" style="position: relative; width: 100%; height: {{h}}; font-family: 'Inter', system-ui, sans-serif; color: #e8eaf0">
+  <svg aria-hidden="true" viewBox="{{vb}}" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
+    <path d="{{doneD}}" fill="none" stroke="#7f9dff" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="filter: drop-shadow(0 0 4px rgba(77,121,255,0.8))"></path>
+    <path d="{{todoD}}" fill="none" stroke="rgba(232,234,240,0.2)" stroke-width="1.5" stroke-dasharray="4 6" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+  </svg>
+  <sc-for list="{{nodes}}" as="s" hint-placeholder-count="8">
+    <div style="position: absolute; left: {{s.x}}%; top: {{s.y}}%; transform: translate(-50%, -50%); display: flex; flex-direction: {{s.dir}}; align-items: center; gap: 8px; width: {{s.w}}">
+      <div style="position: relative; width: {{s.d}}px; height: {{s.d}}px; flex: none">
+        <sc-if value="{{s.current}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; border-radius: 50%; border: 2px solid #7f9dff; animation: ax-pulse-ring 2.2s ease-out infinite"></span></sc-if>
+        <span style="position: absolute; inset: 0; border-radius: 50%; background: {{s.fill}}; box-shadow: {{s.shadow}}; display: flex; align-items: center; justify-content: center; font-family: 'Space Mono', monospace; font-size: 12px; font-weight: 700; color: {{s.numColor}}">{{s.n}}</span>
+      </div>
+      <span style="font-size: 12px; line-height: 1.3; text-align: {{s.align}}; color: {{s.labelColor}}; font-weight: {{s.weight}}">{{s.title}}</span>
+    </div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"orient":{"editor":"enum","options":["horizontal","vertical"],"default":"horizontal"},"done":{"editor":"int","default":2,"min":0,"max":8},"$preview":{"width":1000,"height":420}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var vertical = (this.props.orient ?? 'horizontal') === 'vertical';
+    var done = this.props.done ?? 2;
+    var titles = ['Ideas vs shipping','Anatomy of a system','AI agents','AI coding tools','Architecture','Security','Shipping','Selling (capstone)'];
+    var H = [[6,62],[19,30],[33,58],[46,24],[59,54],[72,22],[84,52],[95,26]];
+    var V = [[30,6],[68,17],[34,29],[70,41],[32,53],[68,65],[34,77],[64,90]];
+    var pts = vertical ? V : H;
+    var d = function (a, b) { var s = ''; for (var i = a; i < b; i++) { s += (i === a ? 'M' : 'L') + pts[i][0] + ' ' + pts[i][1]; } return s; };
+    var nodes = pts.map(function (p, i) {
+      var isDone = i < done, cur = i === done;
+      return { x: p[0], y: p[1], n: i + 1, title: titles[i], current: cur,
+        d: cur ? 34 : 28,
+        fill: isDone ? '#4d79ff' : cur ? '#0f1830' : 'rgba(232,234,240,0.08)',
+        shadow: isDone ? '0 0 18px rgba(77,121,255,0.75)' : cur ? '0 0 0 2px #7f9dff, 0 0 22px rgba(77,121,255,0.5)' : 'none',
+        numColor: isDone ? '#070b16' : cur ? '#e8eaf0' : '#8f95a8',
+        labelColor: isDone ? '#c9cdd8' : cur ? '#e8eaf0' : '#8f95a8', weight: cur ? 700 : 500,
+        dir: vertical ? (i % 2 === 0 ? 'row' : 'row-reverse') : 'column',
+        align: vertical ? (i % 2 === 0 ? 'left' : 'right') : 'center',
+        w: vertical ? '170px' : '120px' };
+    });
+    return {
+      vb: '0 0 100 100', h: vertical ? '520px' : '360px',
+      doneD: done > 0 ? d(0, Math.min(done + 1, 8)) : '', todoD: d(Math.min(done, 7), 8),
+      nodes: nodes,
+      aria: 'Course star map: ' + done + ' of 8 modules complete, Module ' + Math.min(done + 1, 8) + ' in progress'
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Automate-X — your result</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+<style>
+@keyframes ax-spin{to{transform:rotate(360deg)}}
+@keyframes ax-breathe{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.06);opacity:1}}
+@keyframes ax-ripple{from{transform:scale(.85);opacity:.75}to{transform:scale(1.9);opacity:0}}
+@keyframes ax-pulse-ring{from{transform:scale(1);opacity:.85}to{transform:scale(2.1);opacity:0}}
+@keyframes ax-draw{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}
+@keyframes ax-burst{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.5);opacity:0}}
+@keyframes ax-fall{0%{transform:translateY(-30px);opacity:0}12%{opacity:1}100%{transform:translateY(520px);opacity:0}}
+@keyframes ax-wave{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.ax-sky{background-image:radial-gradient(rgba(127,157,255,.55) 1px,transparent 1.4px),radial-gradient(rgba(232,234,240,.22) 1px,transparent 1.2px);background-size:160px 160px,110px 110px;background-position:0 0,55px 70px}
+.ax-draw path,.ax-draw ellipse,.ax-draw rect,.ax-draw circle{stroke-dasharray:400;animation:ax-draw 2.4s ease-out both}
+@supports (animation-timeline: view()){.ax-draw path,.ax-draw ellipse,.ax-draw rect,.ax-draw circle{animation-timeline:view();animation-range:entry 10% cover 40%}}
+.ax-wave span{display:inline-block;width:3px;height:16px;background:#7f9dff;border-radius:2px;transform-origin:center;animation:ax-wave .9s ease-in-out infinite}
+.ax-wave span:nth-child(2){animation-delay:.15s}.ax-wave span:nth-child(3){animation-delay:.3s}.ax-wave span:nth-child(4){animation-delay:.45s}.ax-wave span:nth-child(5){animation-delay:.6s}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+body{margin:0;background:#070b16}a{color:#7f9dff;text-decoration:none}
+.ax-stars{background-image:radial-gradient(rgba(77,121,255,.5) 1px,transparent 1.4px),radial-gradient(rgba(232,234,240,.22) 1px,transparent 1.2px);background-size:140px 140px,90px 90px;background-position:0 0,45px 60px}</style>
+</helmet>
+<div style="background: #070b16; color: #e8eaf0; font-family: 'Inter', system-ui, sans-serif; min-height: 100vh; width: 100%">
+  <header style="border-bottom: 1px solid rgba(77,121,255,0.14); background: #0b1222">
+    <div style="max-width: 1100px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+      <span style="font-family: 'Space Mono', monospace; font-weight: 700; letter-spacing: 0.22em; color: #4d79ff; font-size: 14px">AUTOMATE-X</span>
+      <a href="Main.dc.html" style="font-size: 14px; min-height: 44px; display: inline-flex; align-items: center">Back to dashboard</a>
+    </div>
+  </header>
+
+  <sc-if value="{{passed}}" hint-placeholder-val="{{ true }}">
+  <main>
+    <section class="ax-stars" aria-labelledby="res-h" style="text-align: center; padding: 72px 24px 56px; display: flex; flex-direction: column; align-items: center; gap: 14px">
+      <span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: #7f9dff">FINAL EXAM RESULT</span>
+      <p aria-live="polite" style="margin: 0; font-family: 'Syne', sans-serif; font-size: 112px; font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: #e8eaf0">{{shown}}%</p>
+      <h1 id="res-h" style="margin: 0; font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 700">You passed, Tolu.</h1>
+      <p style="margin: 0; max-width: 520px; color: #c9cdd8; font-size: 17px; line-height: 1.6">You can now explain how real products are built, secured, shipped and sold. That's more than most people who use AI tools every day.</p>
+    </section>
+
+    <div style="max-width: 1100px; margin: 0 auto; padding: 0 24px 72px; display: flex; flex-direction: column; gap: 32px">
+
+      <!-- CERTIFICATE -->
+      <section aria-label="Your certificate" style="background: #f7f3ea; color: #141a2b; border-radius: 20px; padding: 14px">
+        <div style="border: 1.5px solid #c9b98f; border-radius: 12px; padding: 48px 190px 48px 40px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; position: relative">
+          <div role="img" aria-label="Seal made of all eight module constellations" style="position: absolute; right: 22px; top: 22px; width: 150px; height: 150px; border-radius: 50%; background: #141a2b; box-shadow: 0 0 0 4px #c9b98f"><div style="position: absolute; left: 75px; top: 10px; transform: translate(-50%, -50%)"><dc-import name="Constellation" module="{{ 1 }}" mode="lit" size="{{ 26 }}" hint-size="26px,26px"></dc-import></div><div style="position: absolute; left: 118px; top: 28px; transform: translate(-50%, -50%)"><dc-import name="Constellation" module="{{ 2 }}" mode="lit" size="{{ 26 }}" hint-size="26px,26px"></dc-import></div><div style="position: absolute; left: 136px; top: 75px; transform: translate(-50%, -50%)"><dc-import name="Constellation" module="{{ 3 }}" mode="lit" size="{{ 26 }}" hint-size="26px,26px"></dc-import></div><div style="position: absolute; left: 118px; top: 122px; transform: translate(-50%, -50%)"><dc-import name="Constellation" module="{{ 4 }}" mode="lit" size="{{ 26 }}" hint-size="26px,26px"></dc-import></div><div style="position: absolute; left: 75px; top: 140px; transform: translate(-50%, -50%)"><dc-import name="Constellation" module="{{ 5 }}" mode="lit" size="{{ 26 }}" hint-size="26px,26px"></dc-import></div><div style="position: absolute; left: 32px; top: 122px; transform: translate(-50%, -50%)"><dc-import name="Constellation" module="{{ 6 }}" mode="lit" size="{{ 26 }}" hint-size="26px,26px"></dc-import></div><div style="position: absolute; left: 14px; top: 75px; transform: translate(-50%, -50%)"><dc-import name="Constellation" module="{{ 7 }}" mode="lit" size="{{ 26 }}" hint-size="26px,26px"></dc-import></div><div style="position: absolute; left: 32px; top: 28px; transform: translate(-50%, -50%)"><dc-import name="Constellation" module="{{ 8 }}" mode="lit" size="{{ 26 }}" hint-size="26px,26px"></dc-import></div><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: #c9b98f">AX · 26</span></div>
+          <span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.32em; color: #2f55d4; font-weight: 700">SHADDIES.SPACE · AUTOMATE-X</span>
+          <span style="font-family: 'Cormorant Garamond', serif; font-size: 22px; font-style: italic; color: #5a5446">Certificate of completion</span>
+          <span style="font-size: 14px; color: #5a5446">This certifies that</span>
+          <span style="font-family: 'Cormorant Garamond', serif; font-size: 56px; font-weight: 600; line-height: 1.05; color: #141a2b">Tolu Adeyemi</span>
+          <span style="max-width: 560px; font-size: 15px; line-height: 1.6; color: #3c3a33">has completed <strong>Automate-X: How to build and sell real products with AI</strong>, passing eight module tests, a capstone proposal and the final examination.</span>
+          <div style="display: flex; gap: 48px; flex-wrap: wrap; justify-content: center; margin-top: 18px; font-size: 13px; color: #5a5446">
+            <div style="display: flex; flex-direction: column; gap: 4px; align-items: center"><span style="font-family: 'Cormorant Garamond', serif; font-size: 22px; font-style: italic; color: #141a2b">Shaddie</span><span style="border-top: 1px solid #c9b98f; padding-top: 4px">Founder, Shaddies.Space</span></div>
+            <div style="display: flex; flex-direction: column; gap: 4px; align-items: center"><span style="font-family: 'Space Mono', monospace; font-size: 14px; color: #141a2b">AX-2026-4F7K2Q</span><span style="border-top: 1px solid #c9b98f; padding-top: 4px">Verify at shaddies.space/verify</span></div>
+            <div style="display: flex; flex-direction: column; gap: 4px; align-items: center"><span style="font-size: 15px; color: #141a2b">[ISSUE DATE]</span><span style="border-top: 1px solid #c9b98f; padding-top: 4px">Issued</span></div>
+          </div>
+        </div>
+      </section>
+
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center">
+        <a href="#" style="background: #0a66c2; color: #ffffff; font-weight: 700; font-size: 15px; padding: 0 22px; border-radius: 999px; min-height: 48px; display: inline-flex; align-items: center">Add to LinkedIn</a>
+        <a href="#" style="background: #e8eaf0; color: #070b16; font-weight: 700; font-size: 15px; padding: 0 22px; border-radius: 999px; min-height: 48px; display: inline-flex; align-items: center">Share on X</a>
+        <a href="#" style="background: #25D366; color: #07140d; font-weight: 700; font-size: 15px; padding: 0 22px; border-radius: 999px; min-height: 48px; display: inline-flex; align-items: center">Share on WhatsApp</a>
+        <a href="#" style="border: 1px solid rgba(232,234,240,0.25); color: #e8eaf0; font-weight: 600; font-size: 15px; padding: 0 22px; border-radius: 999px; min-height: 48px; display: inline-flex; align-items: center">Download PDF</a>
+      </div>
+
+      <!-- WHAT'S NEXT -->
+      <section aria-labelledby="next-h" style="background: linear-gradient(#0f1830, #0f1830) padding-box, linear-gradient(135deg, #4d79ff, rgba(77,121,255,0.2)) border-box; border: 1.5px solid transparent; border-radius: 22px; padding: 32px; display: flex; gap: 32px; flex-wrap: wrap; align-items: center">
+        <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 12px">
+          <span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #7f9dff">WHAT'S NEXT</span>
+          <h2 id="next-h" style="margin: 0; font-family: 'Syne', sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -0.02em">Now build it, live, in the Automation Playbook.</h2>
+          <p style="margin: 0; color: #c9cdd8; font-size: 16px; line-height: 1.6">8 Thursday evenings with Shaddie and a small cohort. You'll build real automations with n8n, finish a capstone for a real business, and get the Blueprint as a bonus.</p>
+        </div>
+        <div style="flex: 0 1 320px; background: #070b16; border: 1px dashed rgba(77,121,255,0.5); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 13px; color: #8f95a8">Your reward for scoring 82%</span>
+          <span style="font-family: 'Syne', sans-serif; font-size: 30px; font-weight: 700">30% off</span>
+          <span style="font-size: 15px; color: #c9cdd8"><span style="text-decoration: line-through; color: #8f95a8">₦15,000</span> <strong style="color: #e8eaf0; font-size: 20px">₦10,500</strong></span>
+          <span style="font-family: 'Space Mono', monospace; font-size: 14px; padding: 8px 12px; border-radius: 10px; background: rgba(77,121,255,0.14); text-align: center; letter-spacing: 0.1em">PLAYBOOK-TOLU-30</span>
+          <span style="font-size: 13px; color: #f5c46b">Expires in 13 days</span>
+          <a href="#" style="background: #4d79ff; color: #070b16; font-weight: 700; font-size: 15px; border-radius: 999px; min-height: 48px; display: inline-flex; align-items: center; justify-content: center">Join the next cohort</a>
+        </div>
+      </section>
+    </div>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{failed}}" hint-placeholder-val="{{ false }}">
+  <main style="max-width: 760px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 24px">
+    <span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: #7f9dff">FINAL EXAM RESULT</span>
+    <p style="margin: 0; font-family: 'Syne', sans-serif; font-size: 88px; font-weight: 800; line-height: 1">54%</p>
+    <h1 style="margin: 0; font-family: 'Syne', sans-serif; font-size: 30px; font-weight: 700">Close. You need 60% to pass.</h1>
+    <p style="margin: 0; color: #c9cdd8; font-size: 17px; line-height: 1.6">Nothing is lost. Your lessons, module results and Try-it work are all still here. Review these topics, then take the exam again with a fresh set of questions.</p>
+    <section aria-labelledby="rev-h" style="background: #0f1830; border: 1px solid rgba(77,121,255,0.16); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+      <h2 id="rev-h" style="margin: 0; font-size: 17px; font-weight: 700">Topics to review</h2>
+      <a href="Lesson.dc.html" style="display: flex; justify-content: space-between; min-height: 44px; align-items: center; color: #c9cdd8"><span>Module 5 · Where decisions belong</span><span style="color: #7f9dff">Review →</span></a>
+      <a href="Lesson.dc.html" style="display: flex; justify-content: space-between; min-height: 44px; align-items: center; color: #c9cdd8"><span>Module 6 · Secrets and keys</span><span style="color: #7f9dff">Review →</span></a>
+      <a href="Lesson.dc.html" style="display: flex; justify-content: space-between; min-height: 44px; align-items: center; color: #c9cdd8"><span>Module 7 · When it breaks</span><span style="color: #7f9dff">Review →</span></a>
+    </section>
+    <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center">
+      <span style="font-family: 'Space Mono', monospace; font-size: 14px; padding: 12px 16px; border-radius: 12px; background: rgba(255,255,255,0.05)">Retake available in 47:59:12</span>
+      <span style="font-size: 13px; color: #8f95a8">Attempt 1 of 3 this month</span>
+    </div>
+  </main>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"outcome":{"editor":"enum","options":["passed","not passed"],"default":"passed"},"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { n: 82 }; }
+  componentDidMount() {
+    var self = this, reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    if (reduce) return;
+    this.setState({ n: 0 });
+    this.timer = setInterval(function () {
+      var n = self.state.n + 2;
+      if (n >= 82) { n = 82; clearInterval(self.timer); }
+      self.setState({ n: n });
+    }, 30);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    var passed = (this.props.outcome ?? 'passed') === 'passed';
+    return { passed: passed, failed: !passed, shown: this.state.n };
+  }
+}
+</script>
+</body>
+</html>

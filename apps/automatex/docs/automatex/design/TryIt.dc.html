@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Automate-X — Try it: problem statement</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#070b16}a{color:#7f9dff;text-decoration:none}
+textarea:focus,input:focus{outline:2px solid #4d79ff;outline-offset:1px}</style>
+</helmet>
+<div style="background: #070b16; color: #e8eaf0; font-family: 'Inter', system-ui, sans-serif; min-height: 100vh; width: 100%">
+  <header style="border-bottom: 1px solid rgba(77,121,255,0.14); background: #0b1222">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+      <span style="font-family: 'Space Mono', monospace; font-weight: 700; letter-spacing: 0.22em; color: #4d79ff; font-size: 14px">AUTOMATE-X</span>
+      <span style="font-size: 13px; color: #9be7c4">✓ Saved 2 seconds ago</span>
+    </div>
+  </header>
+  <main style="max-width: 1240px; margin: 0 auto; padding: 40px 24px 64px; display: flex; gap: 32px; flex-wrap: wrap; align-items: flex-start">
+    <section aria-labelledby="task-h" style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 16px">
+      <span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.16em; color: #7f9dff">TRY IT · MODULE 1</span>
+      <h1 id="task-h" style="margin: 0; font-family: 'Syne', sans-serif; font-size: 34px; line-height: 1.15; font-weight: 700">Write a problem statement for a real business</h1>
+      <span style="font-size: 14px; color: #8f95a8">About 20 minutes · optional · no tools needed</span>
+      <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #c9cdd8">Pick a real business you know: a shop on your street, a relative's business, a salon you visit. Talk to the owner for five minutes if you can, or just observe. Then fill in the form.</p>
+      <div style="background: #0f1830; border: 1px solid rgba(77,121,255,0.16); border-radius: 16px; padding: 18px; font-size: 14px; line-height: 1.6; color: #c9cdd8">
+        <strong style="color: #e8eaf0">Why this matters:</strong> you'll come back to this business in Module 8, when you write your one-page proposal. Specific beats clever.
+      </div>
+    </section>
+
+    <section aria-label="Your answers" style="flex: 1.4 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+      <form style="background: #0f1830; border: 1px solid rgba(77,121,255,0.16); border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 18px">
+        <sc-for list="{{fields}}" as="f" hint-placeholder-count="7">
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <label for="{{f.id}}" style="font-weight: 600; font-size: 14px">{{f.n}}. {{f.label}}</label>
+            <textarea id="{{f.id}}" rows="2" placeholder="{{f.hint}}" style="font-family: 'Inter', sans-serif; resize: vertical; min-height: 56px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(232,234,240,0.16); background: #070b16; color: #e8eaf0; font-size: 15px; line-height: 1.5">{{f.value}}</textarea>
+          </div>
+        </sc-for>
+        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+          <button type="button" onClick="{{submit}}" style="font-family: 'Inter', sans-serif; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 0; background: #4d79ff; color: #070b16; font-weight: 700; font-size: 15px; cursor: pointer">{{submitLabel}}</button>
+          <span style="font-size: 13px; color: #8f95a8">Feedback comes from the AI tutor, using this module's lessons only.</span>
+        </div>
+      </form>
+
+      <sc-if value="{{submitted}}" hint-placeholder-val="{{ false }}">
+        <section role="status" aria-labelledby="fb-h" style="background: linear-gradient(135deg, #13204a, #0f1830); border: 1px solid rgba(77,121,255,0.35); border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
+          <span style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.16em; color: #7f9dff">AI TUTOR FEEDBACK</span>
+          <h2 id="fb-h" style="margin: 0; font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700">A clear, real problem. Two things to sharpen.</h2>
+          <div style="display: flex; gap: 16px; flex-wrap: wrap">
+            <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 8px">
+              <span style="font-weight: 700; font-size: 14px; color: #9be7c4">What's strong</span>
+              <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.6; color: #c9cdd8"><li>You picked a task that happens every day, which makes it a strong automation candidate (Lesson 1.3).</li><li>You measured the time: 2 hours a day is specific.</li></ul>
+            </div>
+            <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 8px">
+              <span style="font-weight: 700; font-size: 14px; color: #f5c46b">To sharpen</span>
+              <ul style="margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.6; color: #c9cdd8"><li>What does the lost time cost her? Missed orders, wrong totals, late nights? Name one.</li><li>Your "fixed" answer describes a tool. Describe the owner's busy Saturday instead (Lesson 1.2).</li></ul>
+            </div>
+          </div>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap">
+            <a href="Lesson.dc.html" style="font-size: 12px; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(77,121,255,0.35); color: #a9bdff">Lesson 1.2 · What customers actually pay for</a>
+            <a href="Lesson.dc.html" style="font-size: 12px; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(77,121,255,0.35); color: #a9bdff">Lesson 1.3 · Automation in plain words</a>
+          </div>
+        </section>
+      </sc-if>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { submitted: false }; }
+  renderVals() {
+    var self = this;
+    var f = [
+      ['The business', 'What is it, and who runs it?', 'Mama Bisi’s food spot in Surulere, run by Mrs Adebisi'],
+      ['The repeated task', 'One task someone does again and again', 'Copying WhatsApp orders into a notebook every evening'],
+      ['How often', 'How many times a day or week?', 'Every day, about 40 orders'],
+      ['How long', 'Roughly how long each time?', 'About 2 hours a day'],
+      ['What it costs them', 'Time, mistakes, missed customers, stress?', 'She is tired and sometimes misses orders'],
+      ['What "fixed" looks like', 'What is different on a busy day?', 'A bot that records orders'],
+      ['Idea or delivery?', 'What matters most to this owner?', 'That it works every day, even when she is cooking']
+    ];
+    var fields = f.map(function (x, i) { return { id: 'f' + (i + 1), n: i + 1, label: x[0], hint: x[1], value: x[2] }; });
+    return { fields: fields, submitted: this.state.submitted, submitLabel: this.state.submitted ? 'Resubmit' : 'Submit for feedback',
+      submit: function () { self.setState({ submitted: true }); } };
+  }
+}
+</script>
+</body>
+</html>

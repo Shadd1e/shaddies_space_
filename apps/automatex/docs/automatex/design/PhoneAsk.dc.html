@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Automate-X — Ask Coda on a phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}
+@keyframes ax-spin{to{transform:rotate(360deg)}}
+@keyframes ax-breathe{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.06);opacity:1}}
+@keyframes ax-ripple{from{transform:scale(.85);opacity:.75}to{transform:scale(1.9);opacity:0}}
+@keyframes ax-dots{0%,100%{opacity:.3}50%{opacity:1}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #070b16; color: #e8eaf0; font-family: 'Inter', system-ui, sans-serif; position: relative; overflow: hidden">
+  <div aria-hidden="true" style="padding: 80px 18px; opacity: 0.35">
+    <p style="margin: 0 0 12px; font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 700">Agents versus automation</p>
+    <p style="margin: 0; font-size: 16px; line-height: 1.75; color: #c9cdd8">An ordinary automation follows a fixed path that you designed. It does exactly what you told it, every time.</p>
+  </div>
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(3,5,10,0.55)"></div>
+
+  <section role="dialog" aria-label="Ask Coda" style="position: absolute; left: 0; right: 0; bottom: 0; height: 640px; background: #0b1222; border-top: 1px solid rgba(127,157,255,0.35); border-radius: 24px 24px 0 0; display: flex; flex-direction: column">
+    <span aria-hidden="true" style="width: 40px; height: 4px; border-radius: 999px; background: rgba(232,234,240,0.25); margin: 10px auto 0"></span>
+    <div style="padding: 12px 18px 12px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(77,121,255,0.12)">
+      <dc-import name="CodaOrb" mode="thinking" size="{{ 46 }}" hint-size="46px,46px"></dc-import>
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 18px">Coda</span>
+        <span style="font-size: 11.5px; color: #8f95a8">AI tutor · answers only from Automate-X lessons</span>
+      </div>
+      <button type="button" aria-label="Close" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent; color: #8f95a8; font-size: 22px">×</button>
+    </div>
+
+    <div style="flex: 1; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.55; overflow: hidden">
+      <div style="align-self: flex-end; max-width: 85%; background: rgba(77,121,255,0.18); padding: 10px 14px; border-radius: 14px 14px 4px 14px">When should I use an agent instead of automation?</div>
+      <div style="align-self: flex-start; max-width: 92%; background: #0f1830; border: 1px solid rgba(77,121,255,0.14); padding: 12px 14px; border-radius: 14px 14px 14px 4px; display: flex; flex-direction: column; gap: 10px">
+        <span style="color: #c9cdd8">Use ordinary automation when you can write down every step in advance. Consider an agent when the task needs judgement across many situations, with limits and a human to hand over to.</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px"><a href="#" style="font-size: 11.5px; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(77,121,255,0.35); color: #a9bdff; text-decoration: none">Lesson 1.4</a><a href="#" style="font-size: 11.5px; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(77,121,255,0.35); color: #a9bdff; text-decoration: none">Lesson 3.5</a></div>
+      </div>
+      <div style="align-self: flex-end; max-width: 85%; background: rgba(77,121,255,0.18); padding: 10px 14px; border-radius: 14px 14px 4px 14px">What's the best laptop to buy for coding?</div>
+      <div style="align-self: flex-start; max-width: 92%; background: #0f1830; border: 1px solid rgba(77,121,255,0.14); padding: 12px 14px; border-radius: 14px 14px 14px 4px; color: #c9cdd8">That isn't covered in this course, so I won't guess. For anything outside the lessons, use Contact help.</div>
+      <div role="status" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; color: #8f95a8; font-size: 13px">Coda is checking the lessons<span aria-hidden="true" style="display: inline-flex; gap: 3px"><span style="width: 5px; height: 5px; border-radius: 50%; background: #7f9dff; animation: ax-dots 1s infinite"></span><span style="width: 5px; height: 5px; border-radius: 50%; background: #7f9dff; animation: ax-dots 1s .2s infinite"></span><span style="width: 5px; height: 5px; border-radius: 50%; background: #7f9dff; animation: ax-dots 1s .4s infinite"></span></span></div>
+    </div>
+
+    <div style="padding: 12px 18px 18px; border-top: 1px solid rgba(77,121,255,0.12); display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; gap: 6px; overflow: hidden">
+        <button type="button" style="font-family: 'Inter', sans-serif; flex: none; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(77,121,255,0.35); background: transparent; color: #c9cdd8; font-size: 12.5px">Explain differently</button>
+        <button type="button" style="font-family: 'Inter', sans-serif; flex: none; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(77,121,255,0.35); background: transparent; color: #c9cdd8; font-size: 12.5px">Nigerian example</button>
+        <button type="button" style="font-family: 'Inter', sans-serif; flex: none; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(77,121,255,0.35); background: transparent; color: #c9cdd8; font-size: 12.5px">Quiz me</button>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <label for="pask" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ask Coda about the course</label>
+        <input id="pask" type="text" maxlength="500" placeholder="Ask about the course…" style="font-family: 'Inter', sans-serif; flex: 1; min-width: 0; min-height: 48px; padding: 0 14px; border-radius: 14px; border: 1px solid rgba(232,234,240,0.18); background: #070b16; color: #e8eaf0; font-size: 15px">
+        <button type="button" aria-label="Send" style="width: 48px; height: 48px; border-radius: 14px; border: 0; background: #4d79ff; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#070b16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Module constellation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<svg role="img" aria-label="{{label}}" viewBox="-6 -6 112 112" width="{{size}}" height="{{size}}" style="display: block; overflow: visible; filter: {{glow}}; animation: {{anim}}">
+  <path d="{{linesD}}" fill="none" stroke="{{lineColor}}" stroke-width="{{lineW}}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="{{dash}}"></path>
+  <path d="{{starsD}}" fill="{{starColor}}"></path>
+</svg>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"module":{"editor":"int","default":1,"min":1,"max":8},"mode":{"editor":"enum","options":["lit","current","dim"],"default":"lit"},"size":{"editor":"int","default":120},"$preview":{"width":140,"height":140}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var P = {
+      1: { n: 'Ideas', s: [[50,8],[30,22],[25,46],[37,63],[63,63],[75,46],[70,22],[41,77],[59,77],[50,90]], l: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,0],[3,7],[4,8],[7,9],[8,9]] },
+      2: { n: 'Systems', s: [[50,50],[50,12],[88,50],[50,88],[12,50]], l: [[1,2],[2,3],[3,4],[4,1],[0,1],[0,2],[0,3],[0,4]] },
+      3: { n: 'Agents', s: [[50,14],[81,32],[81,68],[50,86],[19,68],[19,32],[50,50]], l: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[6,0],[6,2]] },
+      4: { n: 'Builder', s: [[16,86],[56,46],[50,22],[70,12],[88,26],[74,46]], l: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,1]] },
+      5: { n: 'Architect', s: [[18,22],[50,22],[82,22],[18,50],[50,50],[82,50],[18,78],[50,78],[82,78]], l: [[0,1],[1,2],[3,4],[4,5],[6,7],[7,8],[1,4],[4,7]] },
+      6: { n: 'Guardian', s: [[50,8],[82,20],[80,54],[50,90],[20,54],[18,20],[36,48],[47,60],[66,38]], l: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[6,7],[7,8]] },
+      7: { n: 'Launcher', s: [[50,6],[63,28],[63,62],[37,62],[37,28],[27,80],[73,80],[50,92]], l: [[0,1],[1,2],[2,3],[3,4],[4,0],[3,5],[2,6],[3,7],[2,7]] },
+      8: { n: 'Closer', s: [[12,82],[36,56],[54,66],[86,24],[70,22],[88,40]], l: [[0,1],[1,2],[2,3],[3,4],[3,5]] }
+    };
+    var m = Math.max(1, Math.min(8, this.props.module ?? 1));
+    var mode = this.props.mode ?? 'lit';
+    var p = P[m];
+    var linesD = p.l.map(function (e) { var a = p.s[e[0]], b = p.s[e[1]]; return 'M' + a[0] + ' ' + a[1] + 'L' + b[0] + ' ' + b[1]; }).join('');
+    var r = mode === 'dim' ? 3 : 4.2;
+    var starsD = p.s.map(function (s) { return 'M' + (s[0] - r) + ' ' + s[1] + 'a' + r + ' ' + r + ' 0 1 0 ' + (2 * r) + ' 0a' + r + ' ' + r + ' 0 1 0 ' + (-2 * r) + ' 0'; }).join('');
+    var lit = mode !== 'dim';
+    return {
+      label: 'Module ' + m + ' constellation: ' + p.n + (mode === 'dim' ? ' (locked)' : mode === 'current' ? ' (in progress)' : ''),
+      size: this.props.size ?? 120,
+      linesD: linesD, starsD: starsD,
+      lineColor: lit ? (mode === 'current' ? 'rgba(127,157,255,0.75)' : '#7f9dff') : 'rgba(232,234,240,0.16)',
+      lineW: lit ? 1.8 : 1.4,
+      dash: mode === 'current' ? '3 4' : 'none',
+      starColor: lit ? '#eef1ff' : 'rgba(232,234,240,0.32)',
+      glow: lit ? 'drop-shadow(0 0 5px rgba(77,121,255,0.85))' : 'none',
+      anim: mode === 'current' ? 'ax-breathe 3s ease-in-out infinite' : 'none'
+    };
+  }
+}
+</script>
+</body>
+</html>

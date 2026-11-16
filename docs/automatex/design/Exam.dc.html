@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Automate-X — final exam</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#05080f}@keyframes ax-blink{0%,100%{opacity:1}50%{opacity:.35}}</style>
+</helmet>
+<div style="background: #05080f; color: #e8eaf0; font-family: 'Inter', system-ui, sans-serif; min-height: 100vh; width: 100%">
+  <header style="border-bottom: 1px solid rgba(77,121,255,0.14); background: #0a101d">
+    <div style="max-width: 1180px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+      <span style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 18px">Final exam</span>
+      <div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap">
+        <sc-if value="{{online}}" hint-placeholder-val="{{ true }}"><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #9be7c4"><span style="width: 9px; height: 9px; border-radius: 50%; background: #3ecf8e"></span>Connected · answers saved</span></sc-if>
+        <sc-if value="{{offline}}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #f5c46b"><span style="width: 9px; height: 9px; border-radius: 50%; background: #f5b544; animation: ax-blink 1s infinite"></span>Reconnecting…</span></sc-if>
+        <span aria-label="Time remaining" style="font-family: 'Space Mono', monospace; font-size: 22px; font-weight: 700; padding: 6px 14px; border-radius: 12px; background: rgba(255,255,255,0.05)">{{timer}}</span>
+      </div>
+    </div>
+  </header>
+
+  <sc-if value="{{offline}}" hint-placeholder-val="{{ false }}">
+    <div role="alert" style="background: rgba(245,181,68,0.1); border-bottom: 1px solid rgba(245,181,68,0.35)">
+      <div style="max-width: 1180px; margin: 0 auto; padding: 14px 24px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; color: #f3dcae; font-size: 15px">
+        <strong style="font-weight: 700; color: #f5c46b">Your answers are safe.</strong>
+        <span>The clock is paused while we reconnect. You have <strong style="font-family: 'Space Mono', monospace">14:32</strong> to get back online before this attempt is saved and closed.</span>
+      </div>
+    </div>
+  </sc-if>
+
+  <main style="max-width: 1180px; margin: 0 auto; padding: 40px 24px 64px; display: flex; gap: 40px; flex-wrap: wrap; align-items: flex-start">
+    <section aria-labelledby="xq" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+      <span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #7f9dff">QUESTION 12 OF 30</span>
+      <h1 id="xq" style="margin: 0; font-family: 'Syne', sans-serif; font-size: 30px; line-height: 1.25; font-weight: 700">Which of these is hardest for a competitor to copy quickly?</h1>
+      <div role="radiogroup" aria-label="Answer options" style="display: flex; flex-direction: column; gap: 10px">
+        <button type="button" role="radio" aria-checked="false" style="font-family: 'Inter', sans-serif; min-height: 60px; padding: 14px 18px; border-radius: 16px; border: 1.5px solid rgba(77,121,255,0.18); background: #0a101d; color: #e8eaf0; font-size: 16px; text-align: left; display: flex; gap: 14px; align-items: center"><span style="font-family: 'Space Mono', monospace; color: #7f9dff">A</span>Your idea</button>
+        <button type="button" role="radio" aria-checked="false" style="font-family: 'Inter', sans-serif; min-height: 60px; padding: 14px 18px; border-radius: 16px; border: 1.5px solid rgba(77,121,255,0.18); background: #0a101d; color: #e8eaf0; font-size: 16px; text-align: left; display: flex; gap: 14px; align-items: center"><span style="font-family: 'Space Mono', monospace; color: #7f9dff">B</span>Your colour scheme</button>
+        <button type="button" role="radio" aria-checked="false" style="font-family: 'Inter', sans-serif; min-height: 60px; padding: 14px 18px; border-radius: 16px; border: 1.5px solid rgba(77,121,255,0.18); background: #0a101d; color: #e8eaf0; font-size: 16px; text-align: left; display: flex; gap: 14px; align-items: center"><span style="font-family: 'Space Mono', monospace; color: #7f9dff">C</span>Your slogan</button>
+        <button type="button" role="radio" aria-checked="true" style="font-family: 'Inter', sans-serif; min-height: 60px; padding: 14px 18px; border-radius: 16px; border: 1.5px solid #4d79ff; background: rgba(77,121,255,0.14); color: #e8eaf0; font-size: 16px; text-align: left; display: flex; gap: 14px; align-items: center"><span style="font-family: 'Space Mono', monospace; color: #7f9dff">D</span>Your reliable delivery and customer trust<span style="margin-left: auto; font-size: 12px; color: #9be7c4">✓ saved</span></button>
+      </div>
+      <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+        <button type="button" style="font-family: 'Inter', sans-serif; min-height: 48px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(232,234,240,0.2); background: transparent; color: #c9cdd8; font-size: 15px">← Previous</button>
+        <button type="button" style="font-family: 'Inter', sans-serif; min-height: 48px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(245,181,68,0.5); background: transparent; color: #f5c46b; font-size: 15px">Flag to review</button>
+        <button type="button" style="font-family: 'Inter', sans-serif; min-height: 48px; padding: 0 26px; border-radius: 999px; border: 0; background: #4d79ff; color: #05080f; font-weight: 700; font-size: 15px">Next →</button>
+      </div>
+    </section>
+
+    <aside aria-label="Question navigator" style="flex: 1 1 300px; background: #0a101d; border: 1px solid rgba(77,121,255,0.14); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-size: 15px; font-weight: 700">Questions</h2>
+      <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{grid}}" as="g" hint-placeholder-count="30">
+          <button type="button" aria-label="{{g.aria}}" style="font-family: 'Space Mono', monospace; height: 44px; border-radius: 10px; border: 1.5px solid {{g.border}}; background: {{g.bg}}; color: {{g.color}}; font-size: 13px">{{g.n}}</button>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: #8f95a8">
+        <span><span style="display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: rgba(77,121,255,0.45); margin-right: 8px"></span>Answered (11)</span>
+        <span><span style="display: inline-block; width: 10px; height: 10px; border-radius: 3px; border: 1.5px solid #f5b544; margin-right: 8px"></span>Flagged (2)</span>
+        <span><span style="display: inline-block; width: 10px; height: 10px; border-radius: 3px; border: 1.5px solid #4d79ff; margin-right: 8px"></span>Current</span>
+      </div>
+      <button type="button" style="font-family: 'Inter', sans-serif; min-height: 48px; border-radius: 999px; border: 1px solid rgba(232,234,240,0.2); background: transparent; color: #e8eaf0; font-size: 15px; font-weight: 600">Review and submit</button>
+      <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #8f95a8">Ask and the outline are hidden during the exam. If you lose power or network, your answers are kept and the clock pauses for up to 15 minutes.</p>
+    </aside>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"connection":{"editor":"enum","options":["connected","lost"],"default":"connected"},"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var lost = (this.props.connection ?? 'connected') === 'lost';
+    var flagged = { 4: true, 9: true };
+    var grid = [];
+    for (var n = 1; n <= 30; n++) {
+      var cur = n === 12, ans = n < 12, fl = flagged[n];
+      grid.push({ n: n, aria: 'Question ' + n + (cur ? ', current' : ans ? ', answered' : ', not answered') + (fl ? ', flagged' : ''),
+        border: cur ? '#4d79ff' : fl ? '#f5b544' : 'rgba(255,255,255,0.08)',
+        bg: ans ? 'rgba(77,121,255,0.45)' : 'transparent',
+        color: ans ? '#05080f' : '#c9cdd8' });
+    }
+    return { online: !lost, offline: lost, timer: lost ? '31:42 ⏸' : '31:42', grid: grid };
+  }
+}
+</script>
+</body>
+</html>

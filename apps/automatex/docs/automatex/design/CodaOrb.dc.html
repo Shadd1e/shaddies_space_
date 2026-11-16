@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Coda, the AI tutor</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div role="img" aria-label="{{aria}}" style="position: relative; width: {{px}}; height: {{px}}; flex: none">
+  <sc-if value="{{speaking}}" hint-placeholder-val="{{ false }}">
+    <span style="position: absolute; inset: 18%; border-radius: 50%; border: 1.5px solid rgba(127,157,255,0.7); animation: ax-ripple 1.6s ease-out infinite"></span>
+    <span style="position: absolute; inset: 18%; border-radius: 50%; border: 1.5px solid rgba(127,157,255,0.7); animation: ax-ripple 1.6s ease-out .8s infinite"></span>
+  </sc-if>
+  <svg aria-hidden="true" viewBox="0 0 100 100" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; animation: {{ringAnim}}">
+    <ellipse cx="50" cy="50" rx="46" ry="18" transform="rotate(-25 50 50)" fill="none" stroke="rgba(127,157,255,0.75)" stroke-width="1.6"></ellipse>
+    <ellipse cx="50" cy="50" rx="44" ry="15" transform="rotate(40 50 50)" fill="none" stroke="rgba(232,234,240,0.35)" stroke-width="1.2"></ellipse>
+  </svg>
+  <span style="position: absolute; inset: 27%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #c9d6ff 0%, #4d79ff 45%, #1d2f7a 100%); box-shadow: 0 0 22px rgba(77,121,255,0.75); animation: ax-breathe 3.2s ease-in-out infinite"></span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["idle","thinking","speaking"],"default":"idle"},"size":{"editor":"int","default":120},"$preview":{"width":160,"height":160}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var mode = this.props.mode ?? 'idle';
+    var size = this.props.size ?? 120;
+    return {
+      px: size + 'px',
+      speaking: mode === 'speaking',
+      ringAnim: mode === 'thinking' ? 'ax-spin 1.4s linear infinite' : 'ax-spin 18s linear infinite',
+      aria: 'Coda, the AI tutor' + (mode === 'thinking' ? ', thinking' : mode === 'speaking' ? ', speaking' : '')
+    };
+  }
+}
+</script>
+</body>
+</html>
