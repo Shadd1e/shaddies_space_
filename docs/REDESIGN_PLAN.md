@@ -1,0 +1,272 @@
+# Shaddies.Space — redesign and restructure plan
+
+Owner: Shaddie (Co-founder & CTO, Rachwin Technologies Ltd · Lead engineer & minority shareholder, Aether Jade Innovations Limited)
+Plan agreed: 16 November 2026
+Design references: `docs/design/` (open the `.dc.html` files to read layout, copy and styles)
+
+Work through the phases in §9 in order. Each phase ends with a passing `npm run build`, a commit and a short summary.
+
+---
+
+## 1. What the site is
+
+Shaddies.Space is a personal brand with two doors:
+
+- **Learn**: free Automate-X course → paid Automation Playbook (live n8n cohort, ₦15,000, Blueprint included as a bonus).
+- **Build**: Shaddie builds systems for businesses, backed by products he co-owns and runs (ShopprHQ, KippBooking, SunPay).
+
+Positioning line: *"I build systems for businesses, and run a few of my own."*
+
+## 2. Final site map
+
+| Route | Page | Notes |
+|---|---|---|
+| `/` | Home | Design: `docs/design/Main.dc.html` |
+| `/projects` | Projects (Ventures + Client work, filter) | Design: `docs/design/Projects.dc.html` |
+| `/projects/[slug]` | Case study | Template: `docs/design/ProjectKipp.dc.html`. Slugs: `kippbooking`, `shopprhq`, `sunpay` |
+| `/learn` | Learning hub + intro video | Spec §7.4 (not mocked yet, build in the same design language) |
+| `/learn/automation-playbook` | Sales page for the Playbook + video | Spec §7.5. Replaces `/n8n` **and** `/blueprint` |
+| `/build-with-me` | Project enquiry (planner + form, one flow) | Spec §7.6. `/contact` redirects here |
+| `/about` | About Shaddie | Spec §7.7 |
+| `/payment/success` | Generic payment confirmation | Spec §7.8. Replaces `/success` |
+| `/privacy` | Privacy | Keep, update wording |
+
+Redirects (in `next.config.mjs`, permanent): `/solutions → /projects`, `/n8n → /learn/automation-playbook`, `/blueprint → /learn/automation-playbook`, `/courses → /learn`, `/contact → /build-with-me`, `/success → /payment/success`, `/automatex/:path* → https://[AUTOMATEX_DOMAIN]/:path*` (after phase 3).
+
+Navbar: **Projects · Learn · About** + primary button **Build with me**. Footer: Projects, Learn, About, Privacy, Substack, X, plus the "Now playing" line (§5).
+
+## 3. Remove
+
+Delete these (they are dead or no longer part of the brand):
+
+- Cybersecurity: `src/app/cybersecurity/`, `src/components/HeaderBanner.js`
+- Signl: `src/app/signl/` (incl. privacy, terms, SignlContent), `src/components/SignlSection.js`, `public/signl-register.html`
+- Web3: `src/app/web3/` (all six pages), `src/components/Web3CoursePage.js` **[confirm with owner before deleting]**
+- Unused components: `AboutSection`, `AutomateX`, `BookSection`, `Bridge`, `ContactSection`, `ProjectsSection`, `SolutionsSection`, `Testimonials`, `Cohortpopup`, `Coursepopup`, `HomeClient`, `Automatexsignup` (uses placeholder Formspree + hardcoded links), `src/legacy/`
+- Old pages replaced by new ones: `src/app/solutions/`, `src/app/n8n/`, `src/app/blueprint/`, `src/app/courses/`, `src/app/contact/`, `src/app/success/` (keep redirects)
+- About page content: fully replaced (it currently shows a fictional team and unverified stats; remove all of it)
+- Unused packages: `@emailjs/browser`, `@react-three/fiber`, `@react-three/drei`, `@tsparticles/react`, `@tsparticles/slim`, `three-mesh-bvh`, `react-simple-typewriter`. Remove `three` too unless `FlowBackground`/`LineArt` still need it after phase 4.
+- Clutter: `supabase/migrations/20261109080018_shaddies_space_main_site_foundation.zip`, `CHANGED_FILES.md`, `DELIVERY_NOTES.md`, `INTEGRATION_GUIDE.md` (merge anything still useful into README), default create-next-app README text.
+- Check that `scripts/Automate-X-Course-Bank-v2.docx` is never committed (it holds answer keys; it is git-ignored, keep it that way).
+
+## 4. Design system
+
+Dark only (the light/dark toggle is removed unless the owner asks to keep it) **[confirm]**.
+
+### Colours (`tailwind.config.js` → `theme.extend.colors`)
+
+| Token | Value | Use |
+|---|---|---|
+| `bg` | `#050810` | page background |
+| `bg-2` | `#080d1a` | alternate section background, footer |
+| `surface` | `#0d1526` | cards |
+| `line` | `rgba(77,121,255,0.14)` | borders, dividers |
+| `line-strong` | `rgba(77,121,255,0.45)` | hover borders, outline buttons |
+| `neon` | `#4d79ff` | accent, links, primary button |
+| `ink` | `#e8eaf0` | headings, main text |
+| `body` | `#c4c8d4` | body text |
+| `soft` | `#b4b9c7` | secondary paragraphs |
+| `muted` | `#8b91a3` | labels, captions (passes 4.5:1 on bg) |
+
+Primary button: `bg-neon text-bg font-bold rounded-full` (dark text on blue; white on this blue fails contrast). Outline button: `border border-line-strong text-ink rounded-full`.
+
+Product brand colours (used only inside product visuals and case-study headers):
+- ShopprHQ: WhatsApp green `#25D366`, chat `#0b141a` / `#1f2c34` / `#005c4b`, font Plus Jakarta Sans
+- SunPay: gold `#F5A623`, near-black `#070709` / `#17100A`, font Inter
+- KippBooking: milk `#FAF7F0`, mint `#CFF2E3`, mint dark `#2f9e74`, text on mint `#1E6B4E`, ink `#1d2b25`, font DM Sans. No logo yet: wordmark `kipp.` + small `booking`
+
+### Type
+- Headings and body: **Syne** (already used). Labels/eyebrows/code: **Space Mono**, 11–12px, uppercase, letter-spacing 0.2em, colour `neon`.
+- Logo wordmark: **Asimovian** (existing), letter-spacing 0.3em, colour `neon`.
+- Load fonts with `next/font` (Google: Syne, Space Mono, Plus Jakarta Sans, Inter, DM Sans; local: Asimovian). Remove the CSS `@import` font loading.
+- Scale: h1 `clamp(40px, 6vw, 76px)` tracking −0.035em · h2 `clamp(30px, 3.6vw, 44px)` tracking −0.02em · body 16–18px, line-height 1.6–1.7.
+
+### Layout
+- Container: `max-w-[1200px] mx-auto px-6`. Section padding ~96–112px top/bottom on desktop.
+- Cards: `bg-surface border border-line rounded-[20px]`, padding 28–40px.
+- Background: keep the starfield (`.ss-stars` in the mockups: two radial-gradient dot layers) and the existing `FlowBackground` if it performs well; otherwise use the CSS starfield only.
+
+## 5. Motion (all must respect `prefers-reduced-motion`)
+
+1. **Hero typing headline**: types "Make technology work for you." then "Learn it. Build it. Put it to work." (45ms per character, blinking blue cursor). **The subtitle and both buttons are visible immediately**, never delayed. Reserve the headline's height so nothing jumps.
+2. **Hero line art**: two groups of ellipses rotating very slowly in opposite directions (140s and 190s per turn) and drifting up to ~24px away from the mouse (eased transition ~1.2s).
+3. **Scroll reveal**: sections and card groups fade up 28px as they enter the viewport (use `framer-motion` `whileInView`, once).
+4. **Card hover**: lift 4px, soft blue glow `0 18px 48px rgba(77,121,255,.18)`, border brightens.
+5. **Logo strip**: infinite horizontal marquee (40s loop, edges faded with a mask, pauses on hover).
+6. **Animated product visuals** (one client component each, loop forever, pause when off-screen):
+   - ShopprHQ: chat messages appear one by one (every ~1.1s): customer asks → bot sends menu → customer orders "2 jelo rice and chicken" → bot totals and upsells a drink → "Payment confirmed · Out for delivery" pill. Hold, then restart.
+   - KippBooking: voice note bubble with transcript appears → agent reply → the third booking row changes to the new guest and highlights → status flips "On hold" → "Confirmed". Restart.
+   - SunPay: balance counts up from ₦0 to ₦24,500.00 (ease-out), then the three activity rows fade in. Restart.
+7. **"Now playing" footer line**: tiny 4-bar equaliser animation + text from `src/content/site.js` (`nowPlaying`, default "Chopin, Nocturne in E-flat, Op. 9 No. 2"). Owner edits it whenever.
+
+## 6. Content files (`src/content/`)
+
+- `site.js`: name, tagline, nav, footer links, socials (Substack `https://shaddies.substack.com`, X `https://x.com/shaddiesspace`), email `support@shaddies.space`, WhatsApp `[NUMBER]`, Calendly `[URL]`, `nowPlaying`.
+- `projects.js`: array of projects (shape below). Ventures and client work both live here.
+- `testimonials.js`
+- `courses.js`: Automate-X and Automation Playbook (prices, features, bonus, cohort date, seats, video URLs).
+- `logos.js`: 13 entries `{ name: '[CLIENT n]', src: '/logos/logo-n.png' }`. Files go in `public/logos/logo-1.png` … `logo-13.png` (owner will supply; render a neutral placeholder box when a file is missing). Delete the old files in `public/logos/` after the owner confirms.
+
+Project shape:
+
+```js
+{
+  slug: 'kippbooking',
+  name: 'KippBooking',
+  kind: 'venture',            // 'venture' | 'client'
+  role: 'Co-founder & CTO',
+  company: 'Rachwin Technologies Ltd',
+  oneLiner: '…',
+  summary: '…',               // card paragraph
+  problem: ['…'],             // paragraphs
+  built: ['…'],
+  steps: [{ title, text }],   // how it works
+  features: [{ title, text }],
+  stack: ['Python', …],
+  platforms: '…',
+  status: '…',
+  links: [{ label, href }],
+  visual: 'kipp',             // 'shoppr' | 'kipp' | 'sunpay' | null
+  tags: ['AI agent', …],
+  testimonial: null,
+}
+```
+
+## 7. Page specs and copy
+
+All copy below is final unless marked **[PLACEHOLDER]** or **[CONFIRM]**.
+
+### 7.1 Home (`/`): match `docs/design/Main.dc.html`
+
+Sections in order:
+1. **Hero**: eyebrow "Builder · Founder · Teacher". Typing headline (§5.1). Sub: "I build systems for businesses, and run a few of my own. Learn how I do it, or let me build yours." Buttons: "I want to learn" (primary, → `/learn`), "Build something with me" (outline, → `/build-with-me`). Small line: "Co-founder & CTO, Rachwin Technologies · Lead engineer, Aether Jade Innovations". Line art right side.
+2. **Two doors**: eyebrow "Two ways in", h2 "Learn it yourself, or have it built." Two cards:
+   - DOOR 01 · LEARN: "Learn to build with automation." → Start free with the Automate-X course / Go deeper, live, in the Automation Playbook / Build real workflows, not just notes. Link "See the courses →" (`/learn`).
+   - DOOR 02 · BUILD: "Bring the problem. I'll build the system." → WhatsApp, booking and payment systems / Automations that take manual work off your team / From a rough idea to a working product. Link "Start a project →" (`/build-with-me`).
+3. **Systems I've built**: eyebrow "Systems I've built", h2 "Products I co-own, build and run.", link "All projects →". Three cards (ShopprHQ, KippBooking, SunPay) with animated visual, role line, name, one-liner, 3 tags, "Read the case study →".
+4. **Teams I've worked with**: logo marquee (13 logos).
+5. **Testimonials**: eyebrow "In their words", h2 "What working with me is like." Three quotes (§8). **No video on Home.**
+6. **Ways to learn** (`id="learn"`): eyebrow "Ways to learn", h2 "Start free. Then go all the way.", sub "Learn the fundamentals at your own pace, then build real automations live with me, and leave with the tools to earn from them." Two cards: Automate-X (Free) and The Automation Playbook (₦15,000, featured, Blueprint bonus box, "Next cohort: [DATE] · [SEATS] seats").
+7. **About teaser** (`id="about"`): photo placeholder "YOUR PHOTO — at the grand piano" **[PLACEHOLDER: owner photo]**. h2 "I'm Shaddie. I build systems, run companies, and teach what I use." Paragraph 1: "I co-founded Rachwin Technologies, where I'm CTO behind ShopprHQ and KippBooking. I'm also lead engineer at Aether Jade Innovations, the team behind SunPay. Based in [CITY], I've built systems for teams across fashion, logistics, hospitality and fintech." Paragraph 2: "When I'm not building, I'm at the piano. I have a genuine addiction to the grand piano, and when I'm not playing, there's usually some classical music on." Link "More about me →".
+8. **Final CTA**: "Got a process that eats your time?" / "Tell me about it. If a system can fix it, I'll build it, the same way I built ShopprHQ and KippBooking." Buttons "Start a project", "Or learn to build it".
+9. **Footer** with Now playing.
+
+### 7.2 Projects (`/projects`): match `docs/design/Projects.dc.html`
+
+Header: eyebrow "Work", h1 "Systems I've built, for my own companies and for clients.", sub "I don't just build for other people. I co-own and run the products below, so I build like the outcome is mine, because it is." Filter pills: All work / Ventures / Client work (client component, `aria-pressed`, filters `projects.js` by `kind`; reflect the filter in the URL `?filter=`).
+
+Ventures: large alternating cards (visual + text). Client work: grid of cards with quote. Then logo marquee and CTA "Your system could be next."
+
+### 7.3 Case studies (`/projects/[slug]`): template `docs/design/ProjectKipp.dc.html`
+
+Generate statically from `projects.js` (`generateStaticParams`). Sections: back link, product wordmark, h1 (one-liner), meta row (Role, Company, Platforms, Status), big visual, The problem, What I built, How it works (numbered steps), What's inside (features grid), Built with (stack pills), Previous/next project, CTA. Per-page metadata + Open Graph.
+
+**KippBooking**: copy is in the design file. Status **[CONFIRM: live / pilot]**. Promos & bonanzas feature: **[CONFIRM: not found in the backend code reviewed]**.
+
+**ShopprHQ**
+- Role: Co-founder & CTO · Rachwin Technologies Ltd · Platforms: WhatsApp + web dashboard · Status: Live · Link: https://www.shopprhq.com
+- One-liner: WhatsApp commerce that sells, takes payment and arranges delivery on its own.
+- Problem: Nigerian businesses sell through WhatsApp, but every order is manual. Someone answers "what do you have?", sends prices, checks payment screenshots and chases delivery. Owners become full-time typists, orders get lost when chats pile up, and sales stop the moment the phone goes quiet.
+- Built: A multi-tenant platform that turns any business's WhatsApp number into a 24/7 shop. One system serves many businesses at once, and each one gets its own catalogue, branches, orders, payments and assistant personality. The ShopprHQ team onboards each business onto WhatsApp, so owners never touch the technical setup.
+- Steps: Customer says hi → Bot sends the catalogue with prices → Builds the order, understands typos, suggests add-ons → Sends a payment link and confirms automatically → Arranges delivery by area and fee, owner sees it live.
+- Features: Catalogue and stock that sync to WhatsApp instantly · Store assistant personality (Friendly & Casual, Professional, Warm & Enthusiastic) · Order pipeline: pending payment → pending → awaiting pickup → out for delivery → fulfilled · Multi-branch: each branch its own number, catalogue and orders · Delivery radius and fees · Payout account and daily revenue snapshots · Bulk product import · Customer records for faster repeat orders · Admin panel for merchant applications · Pricing: no setup fee, no monthly fee, under 1% per transaction.
+- Results: Since launching in Q3 2026, ShopprHQ has grown steadily across Southern Nigeria, with high merchant adoption and outstanding feedback from users on the product itself.
+- Stack: Python · FastAPI · Next.js · React · multi-tenant architecture
+
+**SunPay**
+- Role: Lead engineer & shareholder · Aether Jade Innovations Limited **[CONFIRM: public site says "Sun Jade Nigeria Limited"; use the correct legal name]** · Platforms: iOS, Android · Status: Early access · Link: https://www.sunpaynigeria.online
+- One-liner: Everyday payments, bills and transfers in one secure app.
+- Problem: Nigerians juggle bank apps, USSD codes and vendors to pay for transfers, airtime, data, electricity and cable. Every payment happens somewhere different, and fraud is a constant worry.
+- Built: One codebase for iPhone and Android: a wallet funded in SunCredits (₦1 = 1 credit), transfers between users, bill payments, a tap-to-pay SunPay card, biometric login and PIN, and tiered verification (NIN/BVN) that unlocks higher limits. A fraud check marks every payment Safe, Review or Blocked before money moves. Merchants can accept SunPay too.
+- Features: SunCredits wallet · Transfers by SunPay ID · Airtime, data, electricity, cable · NFC SunPay card, tap to pay · Biometric login + PIN · Tier 1 / Tier 2 verification · SunPay Secure fraud screening · Refer & earn · Merchant side. **Do not list QR Pay (currently suspended in the app) or Sun AutoWash (coming soon) as live features.**
+- Stack: React Native · Expo SDK 58 · JavaScript · Python · Java
+
+### 7.4 Learn (`/learn`)
+
+Purpose: the single entrance to everything Shaddie teaches.
+1. Hero: eyebrow "Learn", h1 "Learn to make technology work for you.", short sub, **intro video** (YouTube/Vimeo embed, lazy-loaded with a poster image; URL `[LEARN_VIDEO_URL]`, show a styled placeholder until set).
+2. **Learning path** (horizontal on desktop, vertical on mobile, connected by a line): Step 1 Automate-X (Free, self-paced) → Step 2 Automation Playbook (₦15,000, live cohort, Blueprint bonus) → Step 3 "Get featured / start earning" (capstone builds shown on `/projects`). Each card: format, length, price, who it's for, button.
+3. Optional 4th card "Coding foundations: coming soon" **[CONFIRM]**.
+4. FAQ (accordion), CTA.
+
+Remove: stock photos, the tilted caption card, the generic "how classes work" filler, duplicate buttons.
+
+### 7.5 Automation Playbook (`/learn/automation-playbook`)
+
+Replaces `/n8n` and `/blueprint`. Same dark design, no cream sections.
+1. Hero: "The Automation Playbook", sub "Build real automations with n8n, live with me and a small cohort, then learn to sell them as a service.", price ₦15,000, "Next cohort: [DATE] · [SEATS] seats", buttons "Join the next cohort" / "See what's inside". **Sales video** right under the hero (`[PLAYBOOK_VIDEO_URL]`).
+2. Taught by: short block linking Shaddie's ventures ("Taught by the builder behind ShopprHQ, KippBooking and SunPay").
+3. Curriculum (8 modules, reuse current list from old `src/app/n8n/page.js`).
+4. What you get: live sessions on Google Meet + recordings · capstone build reviewed live · best builds featured on Shaddies.Space · weekly office hours · lifetime community access · template library **[CONFIRM which of these the owner offers]**.
+5. **Bonus: The Blueprint** (from old `src/app/blueprint/page.js`): 100 done-for-you tools (keep the category tabs), how and where to find clients, pricing and income playbook, proposal and outreach templates.
+6. Automate-X graduates' discount **[CONFIRM]** (codes already generated in `ax_discount_codes`).
+7. FAQ, final CTA. No fake urgency ("Easter bonus", permanent "90% off" are removed). Remove "American Automations Agency" **[CONFIRM]**.
+8. One checkout provider **[CONFIRM: Paystack or Flutterwave]**; payment returns to `/payment/success`.
+
+### 7.6 Build with me (`/build-with-me`)
+
+Keep the current structure (it's the best existing page) but:
+- Planner answers pre-fill the enquiry form → one flow, not two competing forms.
+- Calendly and WhatsApp cards render **only** when `site.js` has values (never show "will appear here once configured").
+- Add a short proof strip: "The same approach behind ShopprHQ and KippBooking" + 3 small project links.
+- `/contact` redirects here; add a small "Just want to say hi? Email me" line.
+- Keep the existing API route `/api/project-inquiries` and its Supabase/Brevo logic.
+
+### 7.7 About (`/about`)
+
+Replace entirely. Sections: hero with photo at the grand piano **[PLACEHOLDER]**, story (developer → builder-founder; Rachwin Technologies Ltd, Aether Jade Innovations Limited), what I do (build / run / teach), short timeline **[owner to supply dates]**, the piano paragraph (§7.1), testimonials, socials, CTA. No team grid, no stats unless the owner supplies real ones.
+
+### 7.8 Payment success (`/payment/success`)
+
+Generic for every product. Reads `?reference=` (and provider), **verifies the payment on the server** with the provider's verify API, then shows: what was bought, amount, next steps per product (Playbook: WhatsApp group link + cohort date + Blueprint download; future products as added). Failure/unknown reference → friendly message + contact link. Remove all affiliate/Signl content.
+
+## 8. Testimonials (wording pending each client's approval)
+
+- **Ella Damogo**, Founder, Domo Domo Delivery (automated delivery tracking system): "The tracking system solved problems I didn't even realise existed in our process. I loved our brainstorming sessions. He listened, never talked down any of my ideas even though I'm not very technical, and he delivered."
+- **Jade Crane**, Buzz (social marketing app): "What stood out was the response rate. He doesn't just do the work, he recommends better ideas and new directions for the app. It's like getting an extra pair of creative eyes, and I'm grateful for that."
+- **Julianna Adedayo Temiloluwa**, Founder, House of Rhema Clothing (automated social media marketing): "Easy to work with from start to finish."
+
+## 9. Phases (run one at a time)
+
+### Phase 1: Baseline
+- [ ] `npm install`, `npm run build` passes on the current code. Commit "Baseline before redesign".
+
+### Phase 2: Remove
+- [ ] Everything in §3. Remove dead imports. `npm uninstall` the unused packages.
+- [ ] Build passes. Commit.
+
+### Phase 3: Split out Automate-X
+- [ ] Create a separate Next.js app (new repo or `apps/automatex` if the owner prefers a monorepo **[CONFIRM]**) for `automatex.shaddies.space` **[CONFIRM domain]**.
+- [ ] Move: `src/app/automatex/**`, `src/app/verify/**`, `src/app/sign-in/**`, `src/app/api/automatex/**`, `src/app/api/auth/**`, `src/lib/automatex/`, `src/lib/supabase/*`, `src/lib/email/*`, `middleware.js`, `scripts/*` (course bank), `requirements-course.txt`, `.github/workflows/automatex-course-import.yml`, `vercel.json` cron, `src/data/automatex-preview.json`, `AUTOMATEX_SETUP.md`, the two `ax_` migrations.
+- [ ] Same Supabase project. If one login across both domains is wanted, set the auth cookie domain to `.shaddies.space`.
+- [ ] The main site keeps only what it needs for `/api/project-inquiries` (server Supabase admin client + Brevo).
+- [ ] Add the `/automatex/*` redirect. Both apps build. Commit.
+
+### Phase 4: Foundation
+- [ ] Tailwind tokens (§4), fonts via `next/font`, global CSS trimmed to base styles + starfield + keyframes.
+- [ ] `src/config/site.js`, `src/content/*` (§6).
+- [ ] UI components: Container, Section, Eyebrow, Button (primary/outline, renders `Link` or `a`), Card, Tag, Pill.
+- [ ] Layout: `app/(site)/layout.js` with Navbar (mobile menu) + Footer (Now playing). Remove the theme toggle **[CONFIRM]**.
+- [ ] Motion helpers: `Reveal` (whileInView), `useReducedMotion` checks.
+- [ ] Build passes. Commit.
+
+### Phase 5: Pages
+- [ ] Home (§7.1) incl. typing hero, line art, product visuals (§5.6).
+- [ ] Projects + case studies (§7.2, §7.3).
+- [ ] Learn (§7.4), Automation Playbook (§7.5).
+- [ ] Build with me (§7.6), About (§7.7).
+- [ ] Redirects (§2). Commit after each page.
+
+### Phase 6: Payments
+- [ ] One provider, server-side checkout init + webhook + verify. `/payment/success` (§7.8). Discount code validation for Automate-X graduates if confirmed.
+
+### Phase 7: Polish
+- [ ] Per-page `metadata` and Open Graph images; `sitemap.js`, `robots.js`.
+- [ ] Replace remote Unsplash images with local optimised images (`next/image`) or remove them.
+- [ ] Lighthouse: performance ≥ 90 and accessibility ≥ 95 on Home, Projects, Learn.
+- [ ] Mobile check at 390px: no horizontal scroll, menus stack, tap targets ≥ 44px.
+- [ ] Reduced-motion check: all animation stops.
+
+## 10. Placeholders the owner will supply
+
+Photo at the grand piano · logos 1–13 (+ names and permission) · city · WhatsApp number and Calendly link · next cohort date and seats · Learn and Playbook video URLs · payment provider · KippBooking status · SunPay company legal name · Automate-X domain · which Playbook extras are confirmed · client approval of testimonial wording.

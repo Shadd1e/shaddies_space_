@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shaddies.Space — Projects</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&amp;family=Space+Mono:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#050810}
+a{color:#4d79ff;text-decoration:none}a:hover{color:#8aa6ff}
+@keyframes ss-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes ss-spin{to{transform:rotate(360deg)}}
+@keyframes ss-spin-r{to{transform:rotate(-360deg)}}
+@keyframes ss-marquee{to{transform:translateX(-50%)}}
+@keyframes ss-up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes ss-eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.ss-orbit-a{transform-origin:350px 350px;animation:ss-spin 140s linear infinite}
+.ss-orbit-b{transform-origin:350px 350px;animation:ss-spin-r 190s linear infinite}
+.ss-card{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.ss-card:hover{transform:translateY(-4px);box-shadow:0 18px 48px rgba(77,121,255,.18);border-color:rgba(77,121,255,.45) !important}
+.ss-track{display:flex;gap:12px;width:max-content;animation:ss-marquee 40s linear infinite}
+.ss-marquee:hover .ss-track{animation-play-state:paused}
+.ss-eq span{display:inline-block;width:3px;height:12px;background:#4d79ff;border-radius:2px;transform-origin:bottom;animation:ss-eq 1s ease-in-out infinite}
+.ss-eq span:nth-child(2){animation-delay:.2s}.ss-eq span:nth-child(3){animation-delay:.4s}.ss-eq span:nth-child(4){animation-delay:.6s}
+@supports (animation-timeline: view()){.ss-reveal{animation:ss-up linear both;animation-timeline:view();animation-range:entry 0% cover 22%}}
+@media (prefers-reduced-motion: reduce){.ss-orbit-a,.ss-orbit-b,.ss-track,.ss-eq span,.ss-reveal{animation:none !important}.ss-card:hover{transform:none}}
+.ss-stars{background-image:radial-gradient(rgba(77,121,255,.55) 1px,transparent 1.4px),radial-gradient(rgba(232,234,240,.25) 1px,transparent 1.2px);background-size:140px 140px,90px 90px;background-position:0 0,45px 60px}
+</style>
+</helmet>
+<div style="background: #050810; color: #e8eaf0; font-family: 'Syne', system-ui, sans-serif; width: 100%; min-height: 100vh; overflow: hidden">
+
+  <nav aria-label="Main" style="border-bottom: 1px solid rgba(77,121,255,0.14); background: rgba(5,8,16,0.85)">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+      <a href="Main.dc.html" style="font-family: 'Space Mono', monospace; font-size: 14px; letter-spacing: 0.3em; color: #4d79ff; font-weight: 700">SHADDIES.SPACE</a>
+      <div style="display: flex; align-items: center; gap: 28px; flex-wrap: wrap">
+        <a href="Projects.dc.html" aria-current="page" style="color: #e8eaf0; font-size: 15px; font-weight: 700">Projects</a>
+        <a href="Main.dc.html#learn" style="color: #c4c8d4; font-size: 15px; font-weight: 500">Learn</a>
+        <a href="Main.dc.html#about" style="color: #c4c8d4; font-size: 15px; font-weight: 500">About</a>
+        <a href="#" style="background: #4d79ff; color: #050810; font-weight: 700; font-size: 14px; padding: 12px 20px; border-radius: 999px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Build with me</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="ss-stars">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 104px 24px 64px">
+      <p style="margin: 0 0 20px; font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #4d79ff">Work</p>
+      <h1 style="margin: 0 0 24px; font-size: clamp(38px, 5vw, 64px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 700; max-width: 900px">Systems I've built, for my own companies and for clients.</h1>
+      <p style="margin: 0 0 40px; max-width: 600px; font-size: 18px; line-height: 1.6; color: #b4b9c7">I don't just build for other people. I co-own and run the products below, so I build like the outcome is mine, because it is.</p>
+      <div role="group" aria-label="Filter projects" style="display: flex; gap: 10px; flex-wrap: wrap">
+        <sc-for list="{{pills}}" as="pill" hint-placeholder-count="3">
+          <sc-if value="{{pill.active}}" hint-placeholder-val="{{ false }}">
+            <button type="button" aria-pressed="true" onClick="{{pill.pick}}" style="font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; padding: 12px 20px; min-height: 44px; border-radius: 999px; border: 1px solid #4d79ff; background: #4d79ff; color: #050810; cursor: pointer">{{pill.label}}</button>
+          </sc-if>
+          <sc-if value="{{pill.idle}}" hint-placeholder-val="{{ true }}">
+            <button type="button" aria-pressed="false" onClick="{{pill.pick}}" style="font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 600; padding: 12px 20px; min-height: 44px; border-radius: 999px; border: 1px solid rgba(77,121,255,0.4); background: transparent; color: #e8eaf0; cursor: pointer">{{pill.label}}</button>
+          </sc-if>
+        </sc-for>
+      </div>
+    </div>
+  </header>
+
+  <!-- VENTURES -->
+  <sc-if value="{{showVentures}}" hint-placeholder-val="{{ true }}">
+  <section aria-labelledby="ven-h" style="border-top: 1px solid rgba(77,121,255,0.12)">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 40px">
+      <div style="display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 48px">
+        <h2 id="ven-h" style="margin: 0; font-size: clamp(28px, 3.2vw, 40px); letter-spacing: -0.02em; font-weight: 700">Ventures</h2>
+        <span style="color: #8b91a3; font-size: 16px">Products I co-own, build and run</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 32px">
+
+        <article class="ss-card ss-reveal" style="display: flex; gap: 40px; flex-wrap: wrap; align-items: center; background: #0d1526; border: 1px solid rgba(77,121,255,0.16); border-radius: 24px; padding: 24px">
+          <div style="flex: 1 1 460px; border-radius: 16px; overflow: hidden"><dc-import name="ShopprArt" hint-size="100%,380px"></dc-import></div>
+          <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 16px; padding: 12px">
+            <span style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #8b91a3; text-transform: uppercase">Co-founder &amp; CTO · Rachwin Technologies Ltd</span>
+            <h3 style="margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.02em">ShopprHQ</h3>
+            <p style="margin: 0; font-size: 19px; line-height: 1.5; color: #e8eaf0">WhatsApp commerce that sells, takes payment and arranges delivery on its own.</p>
+            <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #b4b9c7">A multi-tenant platform that turns any business's WhatsApp number into a 24/7 shop: catalogue, cart, payment link, delivery and a live dashboard. Growing steadily across Southern Nigeria since Q3 2026.</p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap">
+              <span style="font-size: 12px; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(77,121,255,0.25); color: #b4b9c7">Python</span>
+              <span style="font-size: 12px; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(77,121,255,0.25); color: #b4b9c7">FastAPI</span>
+              <span style="font-size: 12px; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(77,121,255,0.25); color: #b4b9c7">Next.js</span>
+              <span style="font-size: 12px; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(77,121,255,0.25); color: #b4b9c7">React</span>
+              <span style="font-size: 12px; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(77,121,255,0.25); color: #b4b9c7">Multi-tenant</span>
+            </div>
+            <div style="display: flex; gap: 20px; flex-wrap: wrap">
+              <a href="#" style="color: #4d79ff; font-weight: 700; font-size: 16px; min-height: 44px; display: inline-flex; align-items: center">Read the case study →</a>
+              <a href="https://www.shopprhq.com" style="color: #c4c8d4; font-weight: 600; font-size: 16px; min-height: 44px; display: inline-flex; align-items: center">Visit shopprhq.com ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="ss-card ss-reveal" style="display: flex; flex-direction: row-reverse; gap: 40px; flex-wrap: wrap; align-items: center; background: #0d1526; border: 1px solid rgba(77,121,255,0.16); border-radius: 24px; padding: 24px">
+          <div style="flex: 1 1 460px; border-radius: 16px; overflow: hidden"><dc-import name="KippArt" hint-size="100%,380px"></dc-import></div>
+          <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 16px; padding: 12px">
+            <span style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #8b91a3; text-transform: uppercase">Co-founder &amp; CTO · Rachwin Technologies Ltd</span>
+            <h3 style="margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.02em">KippBooking</h3>
+            <p style="margin: 0; font-size: 19px; line-height: 1.5; color: #e8eaf0">An AI booking agent that turns hotel chats into paid reservations.</p>
+            <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #b4b9c7">It talks to guests on WhatsApp, Instagram and Messenger in the hotel's own voice, understands voice notes, checks real availability, holds the room, takes payment and drops every booking into one dashboard.</p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap">
+              <span style="font-size: 12px; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(77,121,255,0.25); color: #b4b9c7">AI agent</span>
+              <span style="font-size: 12px; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(77,121,255,0.25); color: #b4b9c7">FastAPI</span>
+              <span style="font-size: 12px; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(77,121,255,0.25); color: #b4b9c7">PostgreSQL</span>
+              <span style="font-size: 12px; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(77,121,255,0.25); color: #b4b9c7">React Native</span>
+              <span style="font-size: 12px; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(77,121,255,0.25); color: #b4b9c7">Meta APIs</span>
+            </div>
+            <a href="ProjectKipp.dc.html" style="color: #4d79ff; font-weight: 700; font-size: 16px; min-height: 44px; display: inline-flex; align-items: center">Read the case study →</a>
+          </div>
+        </article>
+
+        <article class="ss-card ss-reveal" style="display: flex; gap: 40px; flex-wrap: wrap; align-items: center; background: #0d1526; border: 1px solid rgba(77,121,255,0.16); border-radius: 24px; padding: 24px">
+          <div style="flex: 1 1 460px; border-radius: 16px; overflow: hidden"><dc-import name="SunpayArt" hint-size="100%,380px"></dc-import></div>
+          <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 16px; padding: 12px">
+            <span style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #8b91a3; text-transform: uppercase">Lead engineer &amp; shareholder · Aether Jade Innovations</span>
+            <h3 style="margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.02em">SunPay</h3>
+            <p style="margin: 0; font-size: 19px; line-height: 1.5; color: #e8eaf0">Everyday payments, bills and transfers in one secure app.</p>
+            <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #b4b9c7">One codebase for iPhone and Android: a SunCredits wallet, transfers, bills, a tap-to-pay card, biometric login, tiered verification and a fraud check on every payment. Now in early access.</p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap">
+              <span style="font-size: 12px; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(77,121,255,0.25); color: #b4b9c7">React Native</span>
+              <span style="font-size: 12px; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(77,121,255,0.25); color: #b4b9c7">Expo SDK 58</span>
+              <span style="font-size: 12px; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(77,121,255,0.25); color: #b4b9c7">Python</span>
+              <span style="font-size: 12px; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(77,121,255,0.25); color: #b4b9c7">Java</span>
+            </div>
+            <div style="display: flex; gap: 20px; flex-wrap: wrap">
+              <a href="#" style="color: #4d79ff; font-weight: 700; font-size: 16px; min-height: 44px; display: inline-flex; align-items: center">Read the case study →</a>
+              <a href="https://www.sunpaynigeria.online" style="color: #c4c8d4; font-weight: 600; font-size: 16px; min-height: 44px; display: inline-flex; align-items: center">Visit SunPay ↗</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+  </sc-if>
+
+  <!-- CLIENT WORK -->
+  <sc-if value="{{showClient}}" hint-placeholder-val="{{ true }}">
+  <section aria-labelledby="cli-h">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 96px">
+      <div style="display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 48px">
+        <h2 id="cli-h" style="margin: 0; font-size: clamp(28px, 3.2vw, 40px); letter-spacing: -0.02em; font-weight: 700">Client work</h2>
+        <span style="color: #8b91a3; font-size: 16px">Systems built for other teams</span>
+      </div>
+      <div class="ss-reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px">
+
+        <article class="ss-card" style="background: #0d1526; border: 1px solid rgba(77,121,255,0.16); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+          <span style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #4d79ff; text-transform: uppercase">Logistics · Automation</span>
+          <h3 style="margin: 0; font-size: 24px; font-weight: 700">Domo Domo Delivery</h3>
+          <p style="margin: 0; color: #c4c8d4; font-size: 16px; line-height: 1.55">An automated delivery tracking system that replaced manual updates.</p>
+          <blockquote style="margin: 8px 0 0; padding: 18px 0 0; border-top: 1px solid rgba(77,121,255,0.14); color: #e8eaf0; font-size: 16px; line-height: 1.6">"It solved problems I didn't even realise existed in our process. He listened, never talked down any of my ideas, and he delivered."</blockquote>
+          <span style="margin-top: auto; color: #8b91a3; font-size: 14px"><strong style="color: #e8eaf0; font-weight: 700">Ella Damogo</strong>, Founder</span>
+        </article>
+
+        <article class="ss-card" style="background: #0d1526; border: 1px solid rgba(77,121,255,0.16); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+          <span style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #4d79ff; text-transform: uppercase">Fashion · Marketing automation</span>
+          <h3 style="margin: 0; font-size: 24px; font-weight: 700">House of Rhema Clothing</h3>
+          <p style="margin: 0; color: #c4c8d4; font-size: 16px; line-height: 1.55">Automated social media marketing, so the brand posts and promotes without daily manual work.</p>
+          <blockquote style="margin: 8px 0 0; padding: 18px 0 0; border-top: 1px solid rgba(77,121,255,0.14); color: #e8eaf0; font-size: 16px; line-height: 1.6">"Easy to work with from start to finish."</blockquote>
+          <span style="margin-top: auto; color: #8b91a3; font-size: 14px"><strong style="color: #e8eaf0; font-weight: 700">Julianna Adedayo Temiloluwa</strong>, Founder</span>
+        </article>
+
+        <article class="ss-card" style="background: #0d1526; border: 1px solid rgba(77,121,255,0.16); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+          <span style="font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #4d79ff; text-transform: uppercase">Social · App build</span>
+          <h3 style="margin: 0; font-size: 24px; font-weight: 700">Buzz</h3>
+          <p style="margin: 0; color: #c4c8d4; font-size: 16px; line-height: 1.55">A social marketing app.</p>
+          <blockquote style="margin: 8px 0 0; padding: 18px 0 0; border-top: 1px solid rgba(77,121,255,0.14); color: #e8eaf0; font-size: 16px; line-height: 1.6">"He doesn't just do the work, he recommends better ideas and new directions. It's like getting an extra pair of creative eyes."</blockquote>
+          <span style="margin-top: auto; color: #8b91a3; font-size: 14px"><strong style="color: #e8eaf0; font-weight: 700">Jade Crane</strong></span>
+        </article>
+
+      </div>
+    </div>
+  </section>
+  </sc-if>
+
+  <!-- TEAMS -->
+  <section aria-labelledby="teams-h" style="border-top: 1px solid rgba(77,121,255,0.12); border-bottom: 1px solid rgba(77,121,255,0.12); background: #080d1a">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 56px 24px">
+      <h2 id="teams-h" style="margin: 0 0 28px; font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #8b91a3; font-weight: 400; text-align: center">Teams I've worked with</h2>
+      <div class="ss-marquee" style="overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent)">
+          <div class="ss-track">
+          <sc-for list="{{logos}}" as="logo" hint-placeholder-count="26">
+          <div style="width: 140px; height: 56px; border: 1px dashed rgba(232,234,240,0.22); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: 'Space Mono', monospace; font-size: 11px; color: #8b91a3; letter-spacing: 0.1em">{{logo.label}}</div>
+        </sc-for>
+          </div>
+        </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="pcta-h" class="ss-stars">
+    <div style="max-width: 880px; margin: 0 auto; padding: 112px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 24px">
+      <h2 id="pcta-h" style="margin: 0; font-size: clamp(32px, 4.4vw, 52px); letter-spacing: -0.03em; font-weight: 700; line-height: 1.08">Your system could be next.</h2>
+      <p style="margin: 0; max-width: 540px; color: #b4b9c7; font-size: 18px; line-height: 1.6">Tell me what you're trying to fix. We'll work out what to build together.</p>
+      <a href="#" style="background: #4d79ff; color: #050810; font-weight: 700; font-size: 16px; padding: 16px 28px; border-radius: 999px; min-height: 52px; box-sizing: border-box; display: inline-flex; align-items: center">Start a project</a>
+    </div>
+  </section>
+
+  <footer style="background: #080d1a; border-top: 1px solid rgba(77,121,255,0.12)">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 40px 24px; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-family: 'Space Mono', monospace; font-size: 13px; letter-spacing: 0.3em; color: #4d79ff; font-weight: 700">SHADDIES.SPACE</span>
+        <span style="color: #8b91a3; font-size: 14px">Make technology work for you. © 2026</span>
+        <div style="display: flex; align-items: center; gap: 10px; font-family: 'Space Mono', monospace; font-size: 12px; color: #8b91a3"><span class="ss-eq" aria-hidden="true" style="display: inline-flex; gap: 2px; align-items: flex-end; height: 12px"><span></span><span></span><span></span><span></span></span><span>Now playing: Chopin, Nocturne in E-flat, Op. 9 No. 2</span></div>
+      </div>
+      <div style="display: flex; gap: 24px; flex-wrap: wrap; font-size: 14px">
+        <a href="Projects.dc.html" style="color: #c4c8d4">Projects</a>
+        <a href="Main.dc.html#learn" style="color: #c4c8d4">Learn</a>
+        <a href="Main.dc.html#about" style="color: #c4c8d4">About</a>
+        <a href="https://shaddies.substack.com" style="color: #4d79ff">Substack</a>
+        <a href="https://x.com/shaddiesspace" style="color: #4d79ff">X</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4100}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { filter: 'all' };
+  }
+  renderVals() {
+    var self = this;
+    var f = this.state.filter;
+    var defs = [
+      { id: 'all', label: 'All work' },
+      { id: 'ventures', label: 'Ventures' },
+      { id: 'client', label: 'Client work' }
+    ];
+    var pills = defs.map(function (d) {
+      return {
+        label: d.label,
+        active: f === d.id,
+        idle: f !== d.id,
+        pick: function () { self.setState({ filter: d.id }); }
+      };
+    });
+    var logos = [];
+    for (var r = 0; r < 2; r++) for (var i = 1; i <= 13; i++) logos.push({ label: 'LOGO ' + i });
+    return {
+      pills: pills,
+      showVentures: f === 'all' || f === 'ventures',
+      showClient: f === 'all' || f === 'client',
+      logos: logos
+    };
+  }
+}
+</script>
+</body>
+</html>

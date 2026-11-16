@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SunPay product visual</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div role="img" aria-label="SunPay: the app home screen with a Sun Balance, quick actions for Add Money, Transfer, Airtime and Data, and recent activity" style="width: 100%; height: 380px; box-sizing: border-box; background: radial-gradient(110% 90% at 50% 0%, #3a2606 0%, #0b0806 70%); font-family: 'Inter', system-ui, sans-serif; display: flex; align-items: center; justify-content: center; padding: 20px; overflow: hidden; position: relative">
+  <div style="position: absolute; top: 16px; left: 18px; display: flex; align-items: center; gap: 8px; color: #fff7e8; font-weight: 700; font-size: 14px">
+    <span style="width: 12px; height: 12px; border-radius: 50%; background: #F5A623; box-shadow: 0 0 0 3px rgba(245,166,35,0.25)"></span>SunPay
+  </div>
+  <div style="width: 236px; height: 330px; margin-top: 30px; background: #070709; border-radius: 30px; border: 1px solid rgba(245,166,35,0.3); padding: 18px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 20px 40px rgba(0,0,0,0.5)">
+    <div style="background: linear-gradient(140deg, #F5A623, #c97d0b); border-radius: 18px; padding: 14px; color: #17100A; display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 11px; font-weight: 600; opacity: 0.85">Sun Balance</span>
+      <span style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em">₦{{balance}}</span>
+      <span style="font-size: 11px; font-weight: 600">24,500 SunCredits</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; text-align: center; font-size: 10px; color: #d6d0c4">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 5px"><span style="width: 36px; height: 36px; border-radius: 12px; background: #17100A; border: 1px solid rgba(245,166,35,0.3); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span>Add Money</div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 5px"><span style="width: 36px; height: 36px; border-radius: 12px; background: #17100A; border: 1px solid rgba(245,166,35,0.3); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"></path></svg></span>Transfer</div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 5px"><span style="width: 36px; height: 36px; border-radius: 12px; background: #17100A; border: 1px solid rgba(245,166,35,0.3); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"></rect><path d="M11 18h2"></path></svg></span>Airtime</div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 5px"><span style="width: 36px; height: 36px; border-radius: 12px; background: #17100A; border: 1px solid rgba(245,166,35,0.3); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="2" stroke-linecap="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"></path><circle cx="12" cy="19.5" r="0.8" fill="#F5A623"></circle></svg></span>Data</div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 11px; font-weight: 600; color: #fff7e8">Recent Activity</span>
+      <div style="display: flex; justify-content: space-between; font-size: 11px; color: #d6d0c4; padding: 8px 10px; background: #120e0a; border-radius: 10px; opacity: {{v1}}; transform: translateY({{y1}}px); transition: opacity .45s ease, transform .45s ease"><span>Electricity</span><span style="color: #fff7e8; font-weight: 600">−₦5,000</span></div>
+      <div style="display: flex; justify-content: space-between; font-size: 11px; color: #d6d0c4; padding: 8px 10px; background: #120e0a; border-radius: 10px; opacity: {{v2}}; transform: translateY({{y2}}px); transition: opacity .45s ease, transform .45s ease"><span>Airtime</span><span style="color: #fff7e8; font-weight: 600">−₦2,000</span></div>
+      <div style="display: flex; justify-content: space-between; font-size: 11px; color: #d6d0c4; padding: 8px 10px; background: #120e0a; border-radius: 10px; opacity: {{v3}}; transform: translateY({{y3}}px); transition: opacity .45s ease, transform .45s ease"><span>Transfer received</span><span style="color: #F5A623; font-weight: 600">+₦5,000</span></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":420,"height":400}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { t: 40 }; }
+  componentDidMount() {
+    var self = this;
+    var reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    if (reduce) return;
+    this.setState({ t: 0 });
+    this.timer = setInterval(function () {
+      var n = self.state.t + 1;
+      self.setState({ t: n > 90 ? 0 : n });
+    }, 80);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    var t = this.state.t;
+    var k = Math.min(t, 20) / 20;
+    var eased = 1 - Math.pow(1 - k, 3);
+    var amount = Math.round(24500 * eased);
+    var out = { balance: amount.toLocaleString('en-NG') + '.00' };
+    for (var i = 1; i <= 3; i++) {
+      var on = t >= 20 + i * 6;
+      out['v' + i] = on ? 1 : 0;
+      out['y' + i] = on ? 0 : 8;
+    }
+    return out;
+  }
+}
+</script>
+</body>
+</html>
