@@ -15,10 +15,21 @@ const nextConfig = {
       { source: "/automatex/:path*", destination: "https://automatex.shaddies.space/:path*", permanent: true },
       { source: "/sign-in", destination: "https://automatex.shaddies.space/sign-in", permanent: true },
       { source: "/verify/:path*", destination: "https://automatex.shaddies.space/verify/:path*", permanent: true },
+      // Unsubscribe links already sent by email (query string is kept).
+      { source: "/api/automatex/unsubscribe", destination: "https://automatex.shaddies.space/api/automatex/unsubscribe", permanent: true },
+      // Pages removed in Phase 2 (plan §0.1). Signl does not need to stay live.
+      { source: "/cybersecurity/:path*", destination: "/learn", permanent: true },
+      { source: "/web3/:path*", destination: "/learn", permanent: true },
+      { source: "/signl/:path*", destination: "/", permanent: true },
+      { source: "/signl-register.html", destination: "/", permanent: true },
     ];
   },
   async headers() {
     return [{
+      // The service worker must always be re-checked so updates roll out.
+      source: "/sw.js",
+      headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }],
+    }, {
       source: "/:path*",
       headers: [
         { key: "X-Content-Type-Options", value: "nosniff" },

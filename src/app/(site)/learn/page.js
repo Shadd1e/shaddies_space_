@@ -43,7 +43,7 @@ export default function LearnPage() {
               </Button>
             </div>
           </div>
-          <VideoEmbed url={learn.videoUrl} title="Learn with Shaddie: introduction" caption="Watch the intro" />
+          <VideoEmbed url={learn.videoUrl} title="Learn with Shaddie: introduction" caption="Watch the intro" summary={learn.videoSummary} />
         </Container>
       </header>
 

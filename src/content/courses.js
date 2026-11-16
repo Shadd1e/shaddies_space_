@@ -72,11 +72,13 @@ export const automationPlaybook = {
   // Automate-X graduates' discount. [CONFIRM] Codes exist in ax_discount_codes.
   graduateDiscount: null,
   videoUrl: null, // [PLACEHOLDER: PLAYBOOK_VIDEO_URL]
+  videoSummary: "In short: build real n8n automations live with a small cohort, get your capstone reviewed, and learn to sell automation as a service.",
   cta: { label: "Join the next cohort", href: "/learn/automation-playbook" },
 };
 
 export const learn = {
   videoUrl: null, // [PLACEHOLDER: LEARN_VIDEO_URL]
+  videoSummary: "In short: start free with Automate-X at your own pace, then build real automations live in the Automation Playbook.",
 
   // Learning path (plan §7.4). Each card: format, length, price, who it's for, button.
   path: [

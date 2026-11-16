@@ -1,6 +1,7 @@
 import { DM_Sans, Inter, Plus_Jakarta_Sans, Space_Mono, Syne } from "next/font/google";
 import localFont from "next/font/local";
 import FlowBackground from "@/components/layout/FlowBackground";
+import ServiceWorker from "@/components/layout/ServiceWorker";
 import { ogImages, site } from "@/content/site";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
@@ -39,6 +40,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className={fontVariables}>
       <body>
         <FlowBackground />
+        <ServiceWorker />
         <div className="relative z-10">{children}</div>
       </body>
     </html>

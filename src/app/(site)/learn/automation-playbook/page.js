@@ -57,7 +57,7 @@ export default function AutomationPlaybookPage() {
       </header>
 
       <Container className="pb-4">
-        <VideoEmbed url={pb.videoUrl} title="The Automation Playbook" caption="Watch: what you'll build" className="max-w-[960px]" />
+        <VideoEmbed url={pb.videoUrl} title="The Automation Playbook" caption="Watch: what you'll build" summary={pb.videoSummary} className="max-w-[960px]" />
       </Container>
 
       <Section labelledBy="teacher-h">

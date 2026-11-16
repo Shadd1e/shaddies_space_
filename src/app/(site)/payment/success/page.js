@@ -4,6 +4,7 @@ import { siteConfig } from "@/config/site";
 import { fetchTransaction, flutterwaveConfigured, isValidPayment } from "@/lib/payments/flutterwave";
 import { productFromTxRef } from "@/lib/payments/products";
 import { formatAmount, recordVerifiedPayment } from "@/lib/payments/record";
+import { simulated } from "@/lib/simulate";
 
 export const dynamic = "force-dynamic";
 
@@ -14,7 +15,10 @@ export const metadata = {
 
 const param = (v) => (Array.isArray(v) ? v[0] : v) || "";
 
-/** Verifies the payment with Flutterwave on the server. Never trusts the URL's status. */
+/**
+ * Verifies the payment with Flutterwave on the server. Never trusts the URL's
+ * status, and never shows "success" before the server confirms (STATES.md §5).
+ */
 async function verify(searchParams) {
   const txRef = param(searchParams.tx_ref) || param(searchParams.reference);
   const transactionId = param(searchParams.transaction_id);
@@ -22,43 +26,87 @@ async function verify(searchParams) {
 
   if (!txRef && !transactionId) return { state: "missing" };
   if (status === "cancelled") return { state: "cancelled", txRef };
+  if (!flutterwaveConfigured() || simulated("payment")) return { state: "unverified", txRef };
 
+  // Our own checkouts carry an SS-<product>- reference. Anything else is an older
+  // Flutterwave payment link (before this site's checkout existed).
   const product = productFromTxRef(txRef);
-  if (!product || !flutterwaveConfigured()) return { state: "unknown", txRef };
+  if (!product && !transactionId) return { state: "unknown", txRef };
 
   try {
     const tx = await fetchTransaction({ transactionId, txRef });
+    if (tx?.status === "pending") return { state: "pending", txRef: tx.tx_ref || txRef };
+    if (tx?.status === "failed" || tx?.status === "cancelled") return { state: "failed", txRef: tx.tx_ref || txRef };
+    if (!product) {
+      return tx?.status === "successful" ? { state: "legacy", tx } : { state: "unverified", txRef };
+    }
     if (!isValidPayment(tx, { txRef, product })) return { state: "unverified", txRef };
     await recordVerifiedPayment(tx, product);
     return { state: "paid", tx, product };
   } catch (err) {
     console.error("Payment verification failed:", txRef, err?.message || err);
-    return { state: "unverified", txRef };
+    return { state: err?.notFound ? "unknown" : "unverified", txRef };
   }
 }
 
+// docs/STATES.md §5 + §6: short heading, one sentence, say whether money/work is safe.
 const messages = {
   missing: {
-    title: "We couldn't find a payment to check.",
-    text: "This page confirms payments after checkout. If you've just paid and landed here without details, don't worry: check your email for a confirmation, or get in touch.",
+    title: "No payment to check here.",
+    text: "This page confirms payments after checkout. If you've just paid, check your email for a confirmation, or get in touch and we'll look it up.",
   },
   cancelled: {
     title: "Your payment was cancelled.",
     text: "No money was taken. You can try again whenever you're ready.",
+    retry: true,
+  },
+  failed: {
+    title: "Your payment didn't go through.",
+    text: "No money was taken. You can try again, or use a different card or bank.",
+    retry: true,
+  },
+  pending: {
+    title: "Your payment is still processing.",
+    text: "Bank transfers can take a little while. We'll email you as soon as it's confirmed, so there's no need to pay again.",
   },
   unknown: {
-    title: "We couldn't recognise that payment.",
-    text: "The reference doesn't match anything we sell. If you think this is a mistake, send us the reference below and we'll sort it out.",
+    title: "We couldn't find that payment.",
+    text: "If you were charged, send us the reference below and we'll sort it out quickly.",
   },
   unverified: {
-    title: "We couldn't confirm this payment yet.",
-    text: "Sometimes a payment takes a few minutes to clear. Refresh this page shortly. If you were charged and it still doesn't confirm, send us the reference below and we'll sort it out quickly.",
+    title: "We couldn't confirm this yet.",
+    text: "Sometimes a payment takes a few minutes to clear. Refresh this page shortly. If you were charged and it still doesn't confirm, send us the reference below.",
   },
 };
 
 // Plan §7.8: generic confirmation for every product.
 export default async function PaymentSuccessPage({ searchParams }) {
   const result = await verify(searchParams);
+
+  if (result.state === "legacy") {
+    const { tx } = result;
+    return (
+      <Section tone="stars" labelledBy="pay-h">
+        <Card featured className="mx-auto flex max-w-[640px] flex-col items-start gap-5">
+          <CheckCircle2 size={36} className="text-neon" aria-hidden="true" />
+          <Eyebrow className="mb-0">Payment received</Eyebrow>
+          <h1 id="pay-h" className="text-[clamp(28px,3.4vw,40px)] font-bold leading-tight tracking-[-0.02em]">
+            Thank you, your payment went through.
+          </h1>
+          <p className="text-base leading-relaxed text-body">
+            We received {formatAmount(tx.amount, tx.currency)}. We&rsquo;ll be in touch by email with your next steps. If you
+            don&rsquo;t hear from us within a day, send us the reference below.
+          </p>
+          <p className="font-mono text-xs text-muted">
+            Reference: <span className="text-ink">{tx.tx_ref}</span>
+          </p>
+          <Button href={`mailto:${siteConfig.email}?subject=${encodeURIComponent(`Payment ${tx.tx_ref}`)}`}>
+            Email {siteConfig.email}
+          </Button>
+        </Card>
+      </Section>
+    );
+  }
 
   if (result.state !== "paid") {
     const m = messages[result.state];
@@ -76,12 +124,18 @@ export default async function PaymentSuccessPage({ searchParams }) {
             </p>
           )}
           <div className="flex flex-wrap gap-3">
-            <Button href={`mailto:${siteConfig.email}?subject=${encodeURIComponent(`Payment ${result.txRef || ""}`.trim())}`}>
+            {m.retry && <Button href="/learn/automation-playbook#join">Try again</Button>}
+            <Button
+              href={`mailto:${siteConfig.email}?subject=${encodeURIComponent(`Payment ${result.txRef || ""}`.trim())}`}
+              variant={m.retry ? "outline" : "primary"}
+            >
               Email {siteConfig.email}
             </Button>
-            <Button href="/learn/automation-playbook#join" variant="outline">
-              Back to the Playbook
-            </Button>
+            {!m.retry && (
+              <Button href="/learn/automation-playbook" variant="outline">
+                Back to the Playbook
+              </Button>
+            )}
           </div>
         </Card>
       </Section>

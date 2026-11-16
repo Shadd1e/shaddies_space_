@@ -2,11 +2,13 @@ import { NextResponse } from "next/server";
 import { emailShell, sendBrevoEmail } from "@/lib/email/brevo";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { hashRequestIp, requestIp } from "@/lib/email/verification";
+import { simulated } from "@/lib/simulate";
 
 export const runtime = "nodejs";
 
 export async function POST(request) {
   try {
+    if (simulated("submit")) throw new Error("Simulated submit failure (SIMULATE_FAILURES).");
     let body;
     try { body = await request.json(); } catch { return NextResponse.json({ error: "Invalid request. Please review the form and try again." }, { status: 400 }); }
     // Quiet honeypot: bots that fill hidden fields receive a generic success response.

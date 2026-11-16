@@ -28,26 +28,37 @@ function toEmbedUrl(url) {
 /**
  * Lazy video: a styled poster with a play button; the iframe loads only on click.
  * With no URL configured it shows a neutral poster instead.
+ * Once playing, a "Trouble playing?" line offers a text summary and the direct
+ * link, in case the video service fails (docs/STATES.md §5).
  */
-export default function VideoEmbed({ url, title, caption, className }) {
+export default function VideoEmbed({ url, title, caption, summary, className }) {
   const [playing, setPlaying] = useState(false);
   const src = toEmbedUrl(url);
 
-  const frame = cx(
-    "relative aspect-video w-full overflow-hidden rounded-card border border-line bg-surface bg-stars",
-    className,
-  );
+  const base = "relative aspect-video w-full overflow-hidden rounded-card border border-line bg-surface bg-stars";
+  const frame = cx(base, className);
 
   if (playing && src) {
     return (
-      <div className={frame}>
-        <iframe
-          src={src}
-          title={title}
-          className="absolute inset-0 h-full w-full"
-          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-          allowFullScreen
-        />
+      <div className={className}>
+        <div className={base}>
+          <iframe
+            src={src}
+            title={title}
+            className="absolute inset-0 h-full w-full"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+          />
+        </div>
+        <details className="mt-3 text-sm text-muted">
+          <summary className="inline-flex min-h-[44px] cursor-pointer items-center hover:text-ink">Trouble playing the video?</summary>
+          <p className="pb-2 leading-relaxed text-soft">
+            {summary && <>{summary} </>}
+            <a href={url} target="_blank" rel="noopener noreferrer" className="font-semibold">
+              Watch it directly ↗
+            </a>
+          </p>
+        </details>
       </div>
     );
   }

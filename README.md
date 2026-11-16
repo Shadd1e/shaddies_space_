@@ -39,6 +39,8 @@ Set these in `.env.local` locally and in the hosting provider's server environme
 | `FLW_SECRET_KEY` | Server only. Flutterwave secret key |
 | `FLW_WEBHOOK_HASH` | Server only. Same value as the webhook "Secret hash" in Flutterwave |
 | `PLAYBOOK_WHATSAPP_GROUP_URL` / `BLUEPRINT_DOWNLOAD_URL` | Server only. Shown after a verified Playbook payment |
+| `MAINTENANCE_MODE` / `MAINTENANCE_UNTIL` | `true` shows the maintenance page on every route (503); optional expected time |
+| `SIMULATE_FAILURES` | Staging only: `submit,payment` forces those to fail, to test error states |
 
 Automate-X has its own variables in `apps/automatex/.env.example`.
 
@@ -64,6 +66,13 @@ Project `sgimgcpmijutzlgbbwkp` (EU Central). Main-site migrations in `supabase/m
 4. Each verified payment is saved once in `public.payments` (migration `supabase/migrations/20261116120000_payments.sql`); the first save sends the confirmation email via Brevo.
 
 Setup: apply the payments migration, set the env vars above, and in the Flutterwave dashboard set the webhook URL to `https://shaddies.space/api/payments/flutterwave/webhook` with the same secret hash.
+
+## Page states (docs/STATES.md)
+
+- 404 (`src/app/not-found.js`), error (`error.js`, `global-error.js`), maintenance (`/maintenance` via `src/middleware.js`).
+- Offline: `public/sw.js` only serves `public/offline.html` when a page can't load; it caches nothing else.
+- Payments: verifying, success, pending, failed/cancelled, unknown reference, and older Flutterwave payment links.
+- Enquiry form: inline field errors, sending, slow (>10 s), sent, stored-but-email-failed, rate limited, server error and offline (details always kept).
 
 ## Before launch (owner)
 

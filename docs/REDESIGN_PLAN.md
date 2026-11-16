@@ -285,11 +285,13 @@ Generic for every product. Reads `?reference=` (and provider), **verifies the pa
 - [ ] Lighthouse performance ≥ 90: best local runs 88–94, medians 78–85 on a loaded dev machine (CLS 0, TBT ~200 ms, 107 KB shared JS). Re-check with PageSpeed Insights after deploy.
 - [x] Mobile check at 390px: no horizontal scroll, menus stack, tap targets ≥ 44px.
 - [x] Reduced-motion check: all animation stops.
-- [ ] All main-site states in `docs/STATES.md` §1, §5 and §6, with the tests in §7.
+- [x] All main-site states in `docs/STATES.md` §1, §5 and §6, with the tests in §7 (old URLs, forced failures, offline with the server down, maintenance, form errors).
 
 ## 10. Placeholders the owner will supply
 
 Photo at the grand piano · logos 1–13 (+ names and permission) · city · WhatsApp number and Calendly link · next cohort date and seats · Learn and Playbook video URLs · KippBooking status · KippBooking "Promos and bonanzas" feature · SunPay company legal name · which Playbook extras are confirmed · Automate-X graduate discount · timeline dates (About) · client approval of testimonial wording.
+
+Still to do in the Automate-X app (its own plan): password reset ("Forgot password" in STATES §3 and §0.4 does not exist yet).
 
 Settled: payment provider (Flutterwave) · Automate-X domain (`automatex.shaddies.space`) · monorepo · dark only · Web3 pages removed · no "coming soon" cards or coding classes.
 

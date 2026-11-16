@@ -15,7 +15,10 @@ async function flw(path, init = {}) {
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok || data.status !== "success") {
-    throw new Error(`Flutterwave ${path} failed (${response.status}): ${String(data.message || "").slice(0, 200)}`);
+    const err = new Error(`Flutterwave ${path} failed (${response.status}): ${String(data.message || "").slice(0, 200)}`);
+    err.status = response.status;
+    err.notFound = response.status === 404 || /no transaction/i.test(String(data.message || ""));
+    throw err;
   }
   return data.data;
 }
