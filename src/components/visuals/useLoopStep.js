@@ -1,17 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import usePrefersReducedMotion from "@/components/motion/usePrefersReducedMotion";
 import useInViewport from "@/components/motion/useInViewport";
 
 /**
  * Drives a looping step animation: 0 → max, then back to 0, every `interval` ms.
- * - Renders `final` on the server and for prefers-reduced-motion (the finished scene).
+ * - Renders `final` (the finished scene) on the server, on first paint, and for
+ * prefers-reduced-motion. The motion check is hydration-safe.
  * - Starts from 0 the first time it scrolls into view, and pauses off-screen.
  */
 export default function useLoopStep({ max, interval, final }) {
   const ref = useRef(null);
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const active = useInViewport(ref);
   const [step, setStep] = useState(final);
   const started = useRef(false);

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import usePrefersReducedMotion from "@/components/motion/usePrefersReducedMotion";
 
 const SPEED = 45; // ms per character (plan §5.1)
 
@@ -14,7 +14,7 @@ const SPEED = 45; // ms per character (plan §5.1)
  *   <noscript> rule reveals the reserved full text.
  */
 export default function TypingHeadline({ lineA, lineB, className = "" }) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const total = lineA.length + lineB.length;
   const [count, setCount] = useState(0);
 

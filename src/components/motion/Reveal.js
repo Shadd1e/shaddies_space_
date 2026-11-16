@@ -1,13 +1,14 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import usePrefersReducedMotion from "./usePrefersReducedMotion";
 
 /**
  * Fades content up 28px as it enters the viewport, once (plan §5.3).
  * With prefers-reduced-motion the content simply appears, with no movement.
  */
 export default function Reveal({ as = "div", delay = 0, className, children, ...props }) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const Tag = motion[as] || motion.div;
 
   return (

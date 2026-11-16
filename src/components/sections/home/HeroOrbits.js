@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useReducedMotion } from "framer-motion";
+import usePrefersReducedMotion from "@/components/motion/usePrefersReducedMotion";
 
 const DRIFT = 24; // px, away from the mouse (plan §5.2)
 
@@ -26,7 +26,7 @@ const Ellipses = ({ items }) =>
 // drifting away from the mouse. Still for prefers-reduced-motion.
 export default function HeroOrbits() {
   const ref = useRef(null);
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
 
   useEffect(() => {
     const el = ref.current;

@@ -21,7 +21,7 @@ export const siteConfig = {
 
   // Checkout links are added in Phase 6 once the payment provider is confirmed.
   payments: {
-    provider: null, // [CONFIRM: "paystack" | "flutterwave"]
+    provider: "flutterwave", // owner decision, 16 Nov 2026
   },
 };
 

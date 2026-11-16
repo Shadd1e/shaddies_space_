@@ -202,7 +202,7 @@ Replaces `/n8n` and `/blueprint`. Same dark design, no cream sections.
 5. **Bonus: The Blueprint** (from old `src/app/blueprint/page.js`): 100 done-for-you tools (keep the category tabs), how and where to find clients, pricing and income playbook, proposal and outreach templates.
 6. Automate-X graduates' discount **[CONFIRM]** (codes already generated in `ax_discount_codes`).
 7. FAQ, final CTA. No fake urgency ("Easter bonus", permanent "90% off" are removed). Remove "American Automations Agency" **[CONFIRM]**.
-8. One checkout provider **[CONFIRM: Paystack or Flutterwave]**; payment returns to `/payment/success`.
+8. One checkout provider: **Flutterwave** (owner decision, 16 Nov 2026); payment returns to `/payment/success`.
 
 ### 7.6 Build with me (`/build-with-me`)
 
