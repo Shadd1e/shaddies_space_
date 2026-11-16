@@ -72,6 +72,8 @@ export const automationPlaybook = {
   // Automate-X graduates' discount. [CONFIRM] Codes exist in ax_discount_codes.
   graduateDiscount: null,
   videoUrl: null, // [PLACEHOLDER: PLAYBOOK_VIDEO_URL]
+  // Set in Phase 6 once the payment provider is confirmed. Until then, joining is by email.
+  checkoutUrl: null,
   cta: { label: "Join the next cohort", href: "/learn/automation-playbook" },
 };
 
