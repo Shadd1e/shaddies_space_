@@ -1,7 +1,7 @@
 import { DM_Sans, Inter, Plus_Jakarta_Sans, Space_Mono, Syne } from "next/font/google";
 import localFont from "next/font/local";
 import FlowBackground from "@/components/layout/FlowBackground";
-import { site } from "@/content/site";
+import { ogImages, site } from "@/content/site";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
@@ -25,6 +25,8 @@ export const metadata = {
   },
   description: site.description,
   icons: { icon: "/favicon.ico" },
+  openGraph: { type: "website", siteName: site.name, locale: "en_NG", images: ogImages() },
+  twitter: { card: "summary_large_image", site: "@shaddiesspace", images: ["/og/default.png"] },
 };
 
 export const viewport = {

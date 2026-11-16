@@ -12,11 +12,12 @@ import { siteConfig } from "@/config/site";
 import { blueprint } from "@/content/blueprint";
 import { automationPlaybook as pb, playbookFaq } from "@/content/courses";
 import { ventures } from "@/content/projects";
+import { ogImages } from "@/content/site";
 
 export const metadata = {
   title: "The Automation Playbook",
   description: pb.summary,
-  openGraph: { title: "The Automation Playbook | Shaddies.Space", description: pb.summary, url: "/learn/automation-playbook" },
+  openGraph: { title: "The Automation Playbook | Shaddies.Space", description: pb.summary, url: "/learn/automation-playbook", images: ogImages() },
 };
 
 const Check = ({ children }) => (

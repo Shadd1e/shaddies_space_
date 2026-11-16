@@ -62,14 +62,20 @@ export default function HeroOrbits() {
       aria-hidden="true"
       className="pointer-events-none absolute -right-16 top-10 w-[720px] max-w-[70%] opacity-90 transition-transform duration-[1200ms] ease-[cubic-bezier(.2,.7,.2,1)] max-md:opacity-40"
     >
-      <svg viewBox="0 0 700 700" className="h-auto w-full" fill="none" strokeWidth="1.2">
-        <g className="origin-[350px_350px] animate-orbit-a">
-          <Ellipses items={groupA} />
-        </g>
-        <g className="origin-[350px_350px] animate-orbit-b">
-          <Ellipses items={groupB} />
-        </g>
-      </svg>
+      {/* Each group is its own layer rotated as an HTML element, so the browser
+          composites the spin on the GPU instead of repainting the SVG every frame. */}
+      <div className="relative aspect-square w-full">
+        <div className="absolute inset-0 animate-orbit-a will-change-transform">
+          <svg viewBox="0 0 700 700" className="h-full w-full" fill="none" strokeWidth="1.2">
+            <Ellipses items={groupA} />
+          </svg>
+        </div>
+        <div className="absolute inset-0 animate-orbit-b will-change-transform">
+          <svg viewBox="0 0 700 700" className="h-full w-full" fill="none" strokeWidth="1.2">
+            <Ellipses items={groupB} />
+          </svg>
+        </div>
+      </div>
     </div>
   );
 }

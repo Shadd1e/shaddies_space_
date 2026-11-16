@@ -5,12 +5,13 @@ import Faq from "@/components/sections/Faq";
 import SectionHeading from "@/components/sections/SectionHeading";
 import VideoEmbed from "@/components/sections/VideoEmbed";
 import { learn } from "@/content/courses";
+import { ogImages } from "@/content/site";
 
 export const metadata = {
   title: "Learn",
   description:
     "Learn to make technology work for you: start free with Automate-X, then build real automations live in the Automation Playbook.",
-  openGraph: { title: "Learn | Shaddies.Space", url: "/learn" },
+  openGraph: { title: "Learn | Shaddies.Space", url: "/learn", images: ogImages() },
 };
 
 const Fact = ({ label, value }) => (

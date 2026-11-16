@@ -5,8 +5,8 @@ import ProductVisual from "@/components/visuals/ProductVisual";
 // Large alternating venture card (Projects page).
 export default function VentureFeature({ project, reverse = false }) {
   return (
-    <Reveal
-      as="article"
+    <Reveal>
+    <article
       className={cx(
         "flex flex-wrap items-center gap-10 rounded-3xl border border-line bg-surface p-6 transition duration-300 hover:-translate-y-1 hover:border-line-strong hover:shadow-glow motion-reduce:hover:translate-y-0",
         reverse && "flex-row-reverse",
@@ -39,6 +39,7 @@ export default function VentureFeature({ project, reverse = false }) {
           ))}
         </div>
       </div>
+    </article>
     </Reveal>
   );
 }

@@ -7,13 +7,13 @@ import TestimonialsSection from "@/components/sections/TestimonialsSection";
 import { pianoParagraph } from "@/components/sections/home/AboutTeaser";
 import { siteConfig } from "@/config/site";
 import { about } from "@/content/about";
-import { site } from "@/content/site";
+import { site, ogImages } from "@/content/site";
 
 export const metadata = {
   title: "About",
   description:
     "Shaddie: co-founder and CTO of Rachwin Technologies, lead engineer at Aether Jade Innovations. Builds systems, runs companies, and teaches what he uses.",
-  openGraph: { title: "About | Shaddies.Space", url: "/about" },
+  openGraph: { title: "About | Shaddies.Space", url: "/about", images: ogImages() },
 };
 
 // Plan §7.7

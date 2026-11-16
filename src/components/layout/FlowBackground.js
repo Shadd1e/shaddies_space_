@@ -5,12 +5,15 @@ import { useEffect, useRef } from "react";
 const POINTS = 60;
 const LINK_DISTANCE = 150;
 
-// Faint drifting constellation behind the whole site. Draws one still frame
-// for prefers-reduced-motion, and pauses while the tab is hidden.
+// Faint drifting constellation behind the whole site (desktop only: on phones
+// and tablets the CSS starfield is enough and saves battery and main-thread
+// time). Starts once the browser is idle, draws one still frame for
+// prefers-reduced-motion, and pauses while the tab is hidden.
 export default function FlowBackground() {
   const canvasRef = useRef(null);
 
   useEffect(() => {
+    if (!window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches) return;
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -82,12 +85,15 @@ export default function FlowBackground() {
       if (!raf) draw();
     };
 
-    start();
+    const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 1200));
+    const cancelIdle = window.cancelIdleCallback || clearTimeout;
+    const idleId = idle(start);
     window.addEventListener("resize", onResize);
     document.addEventListener("visibilitychange", start);
     reduceMotion.addEventListener?.("change", start);
 
     return () => {
+      cancelIdle(idleId);
       stop();
       window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", start);
@@ -95,5 +101,5 @@ export default function FlowBackground() {
     };
   }, []);
 
-  return <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none fixed inset-0 z-0" />;
+  return <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 hidden lg:block" />;
 }

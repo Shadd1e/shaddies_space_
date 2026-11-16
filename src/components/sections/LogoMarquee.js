@@ -5,7 +5,7 @@ import { logos } from "@/content/logos";
 const Logo = ({ logo, hidden }) => (
   <li
     aria-hidden={hidden || undefined}
-    className="flex h-14 w-[140px] shrink-0 items-center justify-center rounded-[10px] border border-dashed border-ink/20"
+    className={`flex h-14 w-[140px] shrink-0 items-center justify-center rounded-[10px] border border-dashed border-ink/20 ${hidden ? "motion-reduce:hidden" : ""}`}
   >
     {logo.available ? (
       <Image src={logo.src} alt={hidden ? "" : logo.name} width={120} height={40} className="max-h-10 w-auto object-contain opacity-80" />
@@ -28,7 +28,7 @@ export default function LogoMarquee() {
             {logos.map((logo) => (
               <Logo key={logo.src} logo={logo} />
             ))}
-            {/* Second copy makes the loop seamless; hidden from screen readers. */}
+            {/* Second copy makes the loop seamless; hidden from screen readers, and dropped when motion is reduced. */}
             {logos.map((logo) => (
               <Logo key={`dup-${logo.src}`} logo={logo} hidden />
             ))}

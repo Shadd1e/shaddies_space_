@@ -84,13 +84,13 @@ Product brand colours (used only inside product visuals and case-study headers):
 ### Layout
 - Container: `max-w-[1200px] mx-auto px-6`. Section padding ~96–112px top/bottom on desktop.
 - Cards: `bg-surface border border-line rounded-[20px]`, padding 28–40px.
-- Background: keep the starfield (`.ss-stars` in the mockups: two radial-gradient dot layers) and the existing `FlowBackground` if it performs well; otherwise use the CSS starfield only.
+- Background: keep the starfield (`.ss-stars` in the mockups: two radial-gradient dot layers) and the existing `FlowBackground` if it performs well; otherwise use the CSS starfield only. **Done:** `FlowBackground` runs on desktop only (≥1024px, fine pointer), starts when idle; phones and tablets use the CSS starfield.
 
 ## 5. Motion (all must respect `prefers-reduced-motion`)
 
-1. **Hero typing headline**: types "Make technology work for you." then "Learn it. Build it. Put it to work." (45ms per character, blinking blue cursor). **The subtitle and both buttons are visible immediately**, never delayed. Reserve the headline's height so nothing jumps.
+1. **Hero typing headline**: types "Make technology work for you." then "Learn it. Build it. Put it to work." (45ms per character, blinking blue cursor). **The subtitle and both buttons are visible immediately**, never delayed. Reserve the headline's height so nothing jumps. **Built as:** the full headline is drawn faintly (12% opacity) underneath and the typing writes over it, so it doesn't hold back Largest Contentful Paint.
 2. **Hero line art**: two groups of ellipses rotating very slowly in opposite directions (140s and 190s per turn) and drifting up to ~24px away from the mouse (eased transition ~1.2s).
-3. **Scroll reveal**: sections and card groups fade up 28px as they enter the viewport (use `framer-motion` `whileInView`, once).
+3. **Scroll reveal**: sections and card groups fade up 28px as they enter the viewport, once. (Built with IntersectionObserver + CSS instead of framer-motion, for performance.)
 4. **Card hover**: lift 4px, soft blue glow `0 18px 48px rgba(77,121,255,.18)`, border brightens.
 5. **Logo strip**: infinite horizontal marquee (40s loop, edges faded with a mask, pauses on hover).
 6. **Animated product visuals** (one client component each, loop forever, pause when off-screen):
@@ -230,44 +230,50 @@ Generic for every product. Reads `?reference=` (and provider), **verifies the pa
 ## 9. Phases (run one at a time)
 
 ### Phase 1: Baseline
-- [ ] `npm install`, `npm run build` passes on the current code. Commit "Baseline before redesign".
+- [x] `npm install`, `npm run build` passes on the current code. Commit "Baseline before redesign".
 
 ### Phase 2: Remove
-- [ ] Everything in §3. Remove dead imports. `npm uninstall` the unused packages.
-- [ ] Build passes. Commit.
+- [x] Everything in §3. Remove dead imports. `npm uninstall` the unused packages.
+- [x] Build passes. Commit.
 
 ### Phase 3: Split out Automate-X
-- [ ] Create a separate Next.js app (new repo or `apps/automatex` if the owner prefers a monorepo **[CONFIRM]**) for `automatex.shaddies.space` **[CONFIRM domain]**.
-- [ ] Move: `src/app/automatex/**`, `src/app/verify/**`, `src/app/sign-in/**`, `src/app/api/automatex/**`, `src/app/api/auth/**`, `src/lib/automatex/`, `src/lib/supabase/*`, `src/lib/email/*`, `middleware.js`, `scripts/*` (course bank), `requirements-course.txt`, `.github/workflows/automatex-course-import.yml`, `vercel.json` cron, `src/data/automatex-preview.json`, `AUTOMATEX_SETUP.md`, the two `ax_` migrations.
-- [ ] Same Supabase project. If one login across both domains is wanted, set the auth cookie domain to `.shaddies.space`.
-- [ ] The main site keeps only what it needs for `/api/project-inquiries` (server Supabase admin client + Brevo).
-- [ ] Add the `/automatex/*` redirect. Both apps build. Commit.
+- [x] Create a separate Next.js app for `automatex.shaddies.space`. **Decided:** monorepo folder `apps/automatex`, domain `automatex.shaddies.space`.
+- [x] Move: `src/app/automatex/**`, `src/app/verify/**`, `src/app/sign-in/**`, `src/app/api/automatex/**`, `src/app/api/auth/**`, `src/lib/automatex/`, `src/lib/supabase/*`, `src/lib/email/*`, `middleware.js`, `scripts/*` (course bank), `requirements-course.txt`, `.github/workflows/automatex-course-import.yml`, `vercel.json` cron, `src/data/automatex-preview.json`, `AUTOMATEX_SETUP.md`, the two `ax_` migrations.
+- [x] Same Supabase project. One login across both domains: set `NEXT_PUBLIC_AUTH_COOKIE_DOMAIN=.shaddies.space` in production (off by default).
+- [x] The main site keeps only what it needs for `/api/project-inquiries` (server Supabase admin client + Brevo).
+- [x] Add the `/automatex/*` redirect. Both apps build. Commit.
 
 ### Phase 4: Foundation
-- [ ] Tailwind tokens (§4), fonts via `next/font`, global CSS trimmed to base styles + starfield + keyframes.
-- [ ] `src/config/site.js`, `src/content/*` (§6).
-- [ ] UI components: Container, Section, Eyebrow, Button (primary/outline, renders `Link` or `a`), Card, Tag, Pill.
-- [ ] Layout: `app/(site)/layout.js` with Navbar (mobile menu) + Footer (Now playing). Remove the theme toggle **[CONFIRM]**.
-- [ ] Motion helpers: `Reveal` (whileInView), `useReducedMotion` checks.
-- [ ] Build passes. Commit.
+- [x] Tailwind tokens (§4), fonts via `next/font`, global CSS trimmed to base styles + starfield + keyframes.
+- [x] `src/config/site.js`, `src/content/*` (§6).
+- [x] UI components: Container, Section, Eyebrow, Button (primary/outline, renders `Link` or `a`), Card, Tag, Pill.
+- [x] Layout: `app/(site)/layout.js` with Navbar (mobile menu) + Footer (Now playing). **Decided:** dark only, theme toggle removed.
+- [x] Motion helpers: `Reveal`, reduced-motion checks. **Changed in Phase 7:** `Reveal` is a small IntersectionObserver + CSS component and framer-motion was removed (largest script on the page); `usePrefersReducedMotion` is hydration-safe.
+- [x] Build passes. Commit.
 
 ### Phase 5: Pages
-- [ ] Home (§7.1) incl. typing hero, line art, product visuals (§5.6).
-- [ ] Projects + case studies (§7.2, §7.3).
-- [ ] Learn (§7.4), Automation Playbook (§7.5).
-- [ ] Build with me (§7.6), About (§7.7).
-- [ ] Redirects (§2). Commit after each page.
+- [x] Home (§7.1) incl. typing hero, line art, product visuals (§5.6).
+- [x] Projects + case studies (§7.2, §7.3).
+- [x] Learn (§7.4), Automation Playbook (§7.5).
+- [x] Build with me (§7.6), About (§7.7).
+- [x] Redirects (§2). Commit after each page.
 
 ### Phase 6: Payments
-- [ ] One provider, server-side checkout init + webhook + verify. `/payment/success` (§7.8). Discount code validation for Automate-X graduates if confirmed.
+- [x] One provider (**Flutterwave**), server-side checkout init + webhook + verify. `/payment/success` (§7.8).
+- [ ] Discount code validation for Automate-X graduates: not built, still **[CONFIRM]**.
 
 ### Phase 7: Polish
-- [ ] Per-page `metadata` and Open Graph images; `sitemap.js`, `robots.js`.
-- [ ] Replace remote Unsplash images with local optimised images (`next/image`) or remove them.
-- [ ] Lighthouse: performance ≥ 90 and accessibility ≥ 95 on Home, Projects, Learn.
-- [ ] Mobile check at 390px: no horizontal scroll, menus stack, tap targets ≥ 44px.
-- [ ] Reduced-motion check: all animation stops.
+- [x] Per-page `metadata` and Open Graph images; `sitemap.js`, `robots.js`.
+- [x] Replace remote Unsplash images with local optimised images (`next/image`) or remove them.
+- [x] Lighthouse accessibility ≥ 95 on Home, Projects, Learn (100 on all three; Best Practices and SEO 100).
+- [ ] Lighthouse performance ≥ 90: best local runs 88–94, medians 78–85 on a loaded dev machine (CLS 0, TBT ~200 ms, 107 KB shared JS). Re-check with PageSpeed Insights after deploy.
+- [x] Mobile check at 390px: no horizontal scroll, menus stack, tap targets ≥ 44px.
+- [x] Reduced-motion check: all animation stops.
 
 ## 10. Placeholders the owner will supply
 
-Photo at the grand piano · logos 1–13 (+ names and permission) · city · WhatsApp number and Calendly link · next cohort date and seats · Learn and Playbook video URLs · payment provider · KippBooking status · SunPay company legal name · Automate-X domain · which Playbook extras are confirmed · client approval of testimonial wording.
+Photo at the grand piano · logos 1–13 (+ names and permission) · city · WhatsApp number and Calendly link · next cohort date and seats · Learn and Playbook video URLs · KippBooking status · KippBooking "Promos and bonanzas" feature · SunPay company legal name · which Playbook extras are confirmed · Automate-X graduate discount · timeline dates (About) · client approval of testimonial wording.
+
+Settled: payment provider (Flutterwave) · Automate-X domain (`automatex.shaddies.space`) · monorepo · dark only · Web3 pages removed · no "coming soon" cards or coding classes.
+
+Server-only env vars still to set: `FLW_SECRET_KEY`, `FLW_WEBHOOK_HASH`, `PLAYBOOK_WHATSAPP_GROUP_URL`, `BLUEPRINT_DOWNLOAD_URL`. Apply `supabase/migrations/20261116120000_payments.sql`.

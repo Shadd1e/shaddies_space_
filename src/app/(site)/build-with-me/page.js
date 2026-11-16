@@ -6,12 +6,13 @@ import SectionHeading from "@/components/sections/SectionHeading";
 import BuildFlow from "@/components/sections/build/BuildFlow";
 import { siteConfig, whatsappLink } from "@/config/site";
 import { ventures } from "@/content/projects";
+import { ogImages } from "@/content/site";
 
 export const metadata = {
   title: "Build with me",
   description:
     "Bring the problem. Shaddie builds the system: WhatsApp, booking and payment systems, and automations that take manual work off your team.",
-  openGraph: { title: "Build with me | Shaddies.Space", url: "/build-with-me" },
+  openGraph: { title: "Build with me | Shaddies.Space", url: "/build-with-me", images: ogImages() },
 };
 
 const steps = [

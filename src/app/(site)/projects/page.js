@@ -1,18 +1,18 @@
-import { Suspense } from "react";
 import { Container, Eyebrow } from "@/components/ui";
 import { Reveal } from "@/components/motion";
 import CtaSection from "@/components/sections/CtaSection";
 import LogoMarquee from "@/components/sections/LogoMarquee";
 import ClientCard from "@/components/sections/projects/ClientCard";
-import ProjectFilter, { ProjectsLayout } from "@/components/sections/projects/ProjectFilter";
+import ProjectFilter from "@/components/sections/projects/ProjectFilter";
 import VentureFeature from "@/components/sections/projects/VentureFeature";
 import { clientWork, ventures } from "@/content/projects";
+import { ogImages } from "@/content/site";
 
 export const metadata = {
   title: "Projects",
   description:
     "Systems Shaddie has built: ShopprHQ, KippBooking and SunPay, which he co-owns and runs, plus client work in logistics, fashion and social.",
-  openGraph: { title: "Projects | Shaddies.Space", url: "/projects" },
+  openGraph: { title: "Projects | Shaddies.Space", url: "/projects", images: ogImages() },
 };
 
 const GroupHeading = ({ id, title, sub }) => (
@@ -69,10 +69,8 @@ export default function ProjectsPage() {
 
   return (
     <>
-      {/* The prerendered fallback shows everything; the client filter takes over on load. */}
-      <Suspense fallback={<ProjectsLayout {...sections} />}>
-        <ProjectFilter {...sections} />
-      </Suspense>
+      {/* Prerendered with "All work"; the filter reads ?filter= after load. */}
+      <ProjectFilter {...sections} />
       <LogoMarquee />
       <CtaSection
         title="Your system could be next."

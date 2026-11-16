@@ -30,3 +30,9 @@ export const footerLinks = [
   { href: "/privacy", label: "Privacy" },
   ...siteConfig.socials.map((s) => ({ ...s, external: true })),
 ];
+
+// Share images in public/og/ (1200×630). Pages that set their own openGraph
+// must include images too, because Next.js replaces the whole openGraph object.
+export const ogImages = (name = "default", alt = `${site.name}: ${site.positioning}`) => [
+  { url: `/og/${name}.png`, width: 1200, height: 630, alt },
+];

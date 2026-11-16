@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 import { Container, cx } from "@/components/ui";
 
 export const FILTERS = [
@@ -54,14 +54,27 @@ export function ProjectsLayout({ intro, ventures, client, active = "all", onPick
   );
 }
 
+/**
+ * Reads ?filter= after mount and writes it back with history.replaceState.
+ * (useSearchParams would make Next.js drop the prerendered HTML and re-render
+ * the page in the browser, which delays the largest paint.)
+ */
 export default function ProjectFilter(props) {
-  const router = useRouter();
-  const pathname = usePathname();
-  const params = useSearchParams();
-  const active = valid(params.get("filter"));
+  const [active, setActive] = useState("all");
+
+  useEffect(() => {
+    const sync = () => setActive(valid(new URLSearchParams(window.location.search).get("filter")));
+    sync();
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, []);
 
   const onPick = (id) => {
-    router.replace(id === "all" ? pathname : `${pathname}?filter=${id}`, { scroll: false });
+    setActive(id);
+    const url = new URL(window.location.href);
+    if (id === "all") url.searchParams.delete("filter");
+    else url.searchParams.set("filter", id);
+    window.history.replaceState(window.history.state, "", url);
   };
 
   return <ProjectsLayout {...props} active={active} onPick={onPick} />;

@@ -6,6 +6,7 @@ import CtaSection from "@/components/sections/CtaSection";
 import ProductWordmark from "@/components/sections/projects/ProductWordmark";
 import ProductVisual from "@/components/visuals/ProductVisual";
 import { caseStudies, getProject } from "@/content/projects";
+import { ogImages } from "@/content/site";
 
 export const dynamicParams = false;
 
@@ -20,7 +21,14 @@ export function generateMetadata({ params }) {
   return {
     title,
     description: p.summary,
-    openGraph: { title: `${title} | Shaddies.Space`, description: p.summary, type: "article", url: `/projects/${p.slug}` },
+    openGraph: {
+      title: `${title} | Shaddies.Space`,
+      description: p.summary,
+      type: "article",
+      url: `/projects/${p.slug}`,
+      images: ogImages(p.slug, `${p.name} case study`),
+    },
+    twitter: { card: "summary_large_image", images: [`/og/${p.slug}.png`] },
   };
 }
 

@@ -13,7 +13,7 @@ export default function Hero() {
         <TypingHeadline
           lineA="Make technology work for you."
           lineB="Learn it. Build it. Put it to work."
-          className="max-w-[900px] text-h1 font-bold leading-[1.04]"
+          className="max-w-[900px] text-h1 font-bold leading-[1.04] [contain:layout]"
         />
         <p className="mb-10 mt-8 max-w-[560px] text-[19px] leading-relaxed text-soft">
           I build systems for businesses, and run a few of my own. Learn how I do it, or let me build yours.
