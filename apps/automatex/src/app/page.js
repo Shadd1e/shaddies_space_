@@ -4,8 +4,6 @@ import Footer from "@/components/Footer";
 import IntroPreview from "./course/IntroPreview";
 import preview from "@/data/automatex-preview.json";
 
-const portrait = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=88";
-
 export default function AutomateXLanding() {
   return <>
     <Navbar />
@@ -25,7 +23,6 @@ export default function AutomateXLanding() {
             </div>
           </div>
           <div className="automatex-portrait">
-            <img src={portrait} alt="Expressive close-up portrait in natural light" />
             <div className="automatex-portrait-label"><span className="eyebrow">YOUR FIRST CLASS</span><strong>Start with the why.<br/>Build from there.</strong></div>
           </div>
         </div>
