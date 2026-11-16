@@ -186,8 +186,9 @@ Generate statically from `projects.js` (`generateStaticParams`). Sections: back 
 Purpose: the single entrance to everything Shaddie teaches.
 1. Hero: eyebrow "Learn", h1 "Learn to make technology work for you.", short sub, **intro video** (YouTube/Vimeo embed, lazy-loaded with a poster image; URL `[LEARN_VIDEO_URL]`, show a styled placeholder until set).
 2. **Learning path** (horizontal on desktop, vertical on mobile, connected by a line): Step 1 Automate-X (Free, self-paced) → Step 2 Automation Playbook (₦15,000, live cohort, Blueprint bonus) → Step 3 "Get featured / start earning" (capstone builds shown on `/projects`). Each card: format, length, price, who it's for, button.
-3. Optional 4th card "Coding foundations: coming soon" **[CONFIRM]**.
-4. FAQ (accordion), CTA.
+3. FAQ (accordion), CTA.
+
+No "coming soon" cards or coding/Python classes anywhere on the site (owner decision, 16 Nov 2026).
 
 Remove: stock photos, the tilted caption card, the generic "how classes work" filler, duplicate buttons.
 
