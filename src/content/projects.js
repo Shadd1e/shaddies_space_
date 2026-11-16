@@ -1,0 +1,175 @@
+// Ventures and client work. Plan §6 (shape) and §7.2–§7.3 (copy).
+// Only projects with caseStudy: true get a /projects/[slug] page.
+
+export const projects = [
+  {
+    slug: "shopprhq",
+    name: "ShopprHQ",
+    kind: "venture",
+    caseStudy: true,
+    role: "Co-founder & CTO",
+    company: "Rachwin Technologies Ltd",
+    oneLiner: "WhatsApp commerce that sells, takes payment and arranges delivery on its own.",
+    summary:
+      "A multi-tenant platform that turns any business's WhatsApp number into a 24/7 shop: catalogue, cart, payment link, delivery and a live dashboard. Growing steadily across Southern Nigeria since Q3 2026.",
+    problem: [
+      "Nigerian businesses sell through WhatsApp, but every order is manual. Someone answers “what do you have?”, sends prices, checks payment screenshots and chases delivery. Owners become full-time typists, orders get lost when chats pile up, and sales stop the moment the phone goes quiet.",
+    ],
+    built: [
+      "A multi-tenant platform that turns any business's WhatsApp number into a 24/7 shop. One system serves many businesses at once, and each one gets its own catalogue, branches, orders, payments and assistant personality. The ShopprHQ team onboards each business onto WhatsApp, so owners never touch the technical setup.",
+    ],
+    steps: [
+      { title: "Customer says hi", text: "On the business's own WhatsApp number." },
+      { title: "Catalogue with prices", text: "The bot sends what's available, with prices." },
+      { title: "Builds the order", text: "Understands typos and suggests add-ons." },
+      { title: "Takes payment", text: "Sends a payment link and confirms automatically." },
+      { title: "Arranges delivery", text: "By area and fee. The owner sees it live." },
+    ],
+    features: [
+      { title: "Catalogue and stock", text: "Changes sync to WhatsApp instantly." },
+      { title: "Store assistant personality", text: "Friendly & Casual, Professional, or Warm & Enthusiastic." },
+      { title: "Order pipeline", text: "Pending payment → pending → awaiting pickup → out for delivery → fulfilled." },
+      { title: "Multi-branch", text: "Each branch gets its own number, catalogue and orders." },
+      { title: "Delivery radius and fees", text: "Set where you deliver and what it costs." },
+      { title: "Payouts and revenue", text: "Payout account and daily revenue snapshots." },
+      { title: "Bulk product import", text: "Load a whole catalogue at once." },
+      { title: "Customer records", text: "Faster repeat orders." },
+      { title: "Admin panel", text: "Review and approve merchant applications." },
+      { title: "Simple pricing", text: "No setup fee, no monthly fee, under 1% per transaction." },
+    ],
+    results:
+      "Since launching in Q3 2026, ShopprHQ has grown steadily across Southern Nigeria, with high merchant adoption and outstanding feedback from users on the product itself.",
+    stack: ["Python", "FastAPI", "Next.js", "React", "Multi-tenant architecture"],
+    platforms: "WhatsApp + web dashboard",
+    status: "Live",
+    links: [{ label: "Visit shopprhq.com", href: "https://www.shopprhq.com" }],
+    visual: "shoppr",
+    tags: ["Python", "FastAPI", "Next.js"],
+    testimonial: null,
+  },
+  {
+    slug: "kippbooking",
+    name: "KippBooking",
+    kind: "venture",
+    caseStudy: true,
+    role: "Co-founder & CTO",
+    company: "Rachwin Technologies Ltd",
+    oneLiner: "An AI booking agent that turns hotel chats into paid reservations.",
+    summary:
+      "It talks to guests on WhatsApp, Instagram and Messenger in the hotel's own voice, understands voice notes, checks real availability, holds the room, takes payment and drops every booking into one dashboard.",
+    problemHeadline: "Hotel bookings live in DMs, and DMs don't scale.",
+    problem: [
+      "Guests book through Instagram, WhatsApp and Facebook, often with voice notes, late at night, asking the same questions again and again. Replies are slow, rooms get double-booked, payments are confirmed by screenshot, and managers can't see what's coming in.",
+      "Every slow reply is a guest who books somewhere else.",
+    ],
+    builtHeadline: "A sales agent that never sleeps, and a dashboard that sees everything.",
+    built: [
+      "Kipp talks to guests on every channel in the hotel's own voice. It checks real availability, recommends the right room, holds it, takes payment and confirms the booking. Every reservation, payment and conversation lands in one dashboard, and staff can step into any chat the moment a human is needed.",
+    ],
+    stepsHeadline: "From “hi” to a paid booking.",
+    steps: [
+      { title: "Guest messages", text: "On WhatsApp, Instagram, Messenger or web chat. Text or voice note." },
+      { title: "Agent understands", text: "Dates, guests, budget and preferences, then checks live availability." },
+      { title: "Recommends and holds", text: "Suggests the right room and holds it while the guest pays." },
+      { title: "Takes payment", text: "Paystack or Flutterwave link, verified automatically." },
+      { title: "Confirms", text: "Booking confirmation PDF sent, room assigned, dashboard updated." },
+    ],
+    featuresHeadline: "Built for how Nigerian hotels actually work.",
+    features: [
+      { title: "Sells in the chat", text: "Guides guests from first question to checkout and handles objections along the way." },
+      { title: "The hotel's own voice", text: "Tone, warmth, formality, catchphrases, and phrases it must never say." },
+      { title: "Understands voice notes", text: "Transcribes them and detects the language and dialect." },
+      { title: "Human handoff", text: "Staff step into any conversation with the full context in front of them." },
+      { title: "One guest, every channel", text: "Recognises the same guest whether they write on WhatsApp or Instagram." },
+      { title: "Rooms, rates and holds", text: "Room types, rate plans, daily availability and holds that expire if unpaid." },
+      // [CONFIRM: not found in the backend code reviewed]
+      { title: "Promos and bonanzas", text: "Run offers that the agent applies right inside the conversation.", confirm: true },
+      { title: "Payments that reconcile", text: "Refunds, fee splits, and automatic checks that catch a payment with no booking." },
+      { title: "Reports and analytics", text: "Conversion funnel, best channels, repeat guests, and PDF or CSV reports." },
+      { title: "Six staff roles", text: "Owner, manager, reservations, agent, finance and property admin, with a full audit log." },
+    ],
+    stack: ["Python", "FastAPI", "PostgreSQL", "Next.js", "React Native · Expo", "OpenAI · DeepSeek", "Meta APIs", "Paystack", "Flutterwave", "Cloudinary"],
+    platforms: "Web dashboard, iOS, Android",
+    status: "[CONFIRM: Live / Pilot]",
+    links: [],
+    visual: "kipp",
+    tags: ["AI agent", "FastAPI", "React Native"],
+    testimonial: null,
+  },
+  {
+    slug: "sunpay",
+    name: "SunPay",
+    kind: "venture",
+    caseStudy: true,
+    role: "Lead engineer & shareholder",
+    // [CONFIRM: public site says "Sun Jade Nigeria Limited"; use the correct legal name]
+    company: "Aether Jade Innovations Limited",
+    oneLiner: "Everyday payments, bills and transfers in one secure app.",
+    summary:
+      "One codebase for iPhone and Android: a SunCredits wallet, transfers, bills, a tap-to-pay card, biometric login, tiered verification and a fraud check on every payment. Now in early access.",
+    problem: [
+      "Nigerians juggle bank apps, USSD codes and vendors to pay for transfers, airtime, data, electricity and cable. Every payment happens somewhere different, and fraud is a constant worry.",
+    ],
+    built: [
+      "One codebase for iPhone and Android: a wallet funded in SunCredits (₦1 = 1 credit), transfers between users, bill payments, a tap-to-pay SunPay card, biometric login and PIN, and tiered verification (NIN/BVN) that unlocks higher limits. A fraud check marks every payment Safe, Review or Blocked before money moves. Merchants can accept SunPay too.",
+    ],
+    steps: [],
+    // Do not list QR Pay (suspended) or Sun AutoWash (not live).
+    features: [
+      { title: "SunCredits wallet", text: "₦1 = 1 credit." },
+      { title: "Transfers by SunPay ID", text: "Send money to other users instantly." },
+      { title: "Bills", text: "Airtime, data, electricity and cable." },
+      { title: "SunPay card", text: "NFC card, tap to pay." },
+      { title: "Biometric login + PIN", text: "Fast and secure sign-in." },
+      { title: "Tiered verification", text: "Tier 1 / Tier 2 (NIN/BVN) unlocks higher limits." },
+      { title: "SunPay Secure", text: "Every payment screened: Safe, Review or Blocked." },
+      { title: "Refer & earn", text: "Rewards for bringing friends." },
+      { title: "Merchant side", text: "Businesses can accept SunPay." },
+    ],
+    stack: ["React Native", "Expo SDK 58", "JavaScript", "Python", "Java"],
+    platforms: "iOS, Android",
+    status: "Early access",
+    links: [{ label: "Visit SunPay", href: "https://www.sunpaynigeria.online" }],
+    visual: "sunpay",
+    tags: ["React Native", "Expo", "Fintech"],
+    testimonial: null,
+  },
+  {
+    slug: "domo-domo-delivery",
+    name: "Domo Domo Delivery",
+    kind: "client",
+    caseStudy: false,
+    category: "Logistics · Automation",
+    oneLiner: "An automated delivery tracking system that replaced manual updates.",
+    visual: null,
+    tags: ["Logistics", "Automation"],
+    testimonial: "ella-damogo",
+  },
+  {
+    slug: "house-of-rhema-clothing",
+    name: "House of Rhema Clothing",
+    kind: "client",
+    caseStudy: false,
+    category: "Fashion · Marketing automation",
+    oneLiner: "Automated social media marketing, so the brand posts and promotes without daily manual work.",
+    visual: null,
+    tags: ["Fashion", "Marketing automation"],
+    testimonial: "julianna-adedayo-temiloluwa",
+  },
+  {
+    slug: "buzz",
+    name: "Buzz",
+    kind: "client",
+    caseStudy: false,
+    category: "Social · App build",
+    oneLiner: "A social marketing app.",
+    visual: null,
+    tags: ["Social", "App build"],
+    testimonial: "jade-crane",
+  },
+];
+
+export const ventures = projects.filter((p) => p.kind === "venture");
+export const clientWork = projects.filter((p) => p.kind === "client");
+export const caseStudies = projects.filter((p) => p.caseStudy);
+export const getProject = (slug) => projects.find((p) => p.slug === slug) || null;

@@ -1,6 +1,4 @@
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 
 const photos = {
   close: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1100&q=88",
@@ -9,8 +7,7 @@ const photos = {
 
 export default function LearnPage() {
   return <>
-    <Navbar />
-    <main className="page-shell learn-page">
+    <div className="page-shell learn-page">
       <section className="learn-intro px-5 sm:px-6 pt-16 md:pt-24 pb-16">
         <div className="max-w-6xl mx-auto grid lg:grid-cols-[1fr_.9fr] gap-10 lg:gap-16 items-center">
           <div>
@@ -58,7 +55,6 @@ export default function LearnPage() {
           </div>
         </div>
       </section>
-    </main>
-    <Footer />
+    </div>
   </>;
 }

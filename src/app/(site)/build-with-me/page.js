@@ -1,6 +1,4 @@
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import ProjectPlanner from "@/components/ProjectPlanner";
 import ProjectEnquiryForm from "@/components/ProjectEnquiryForm";
 import { ArrowUpRight, CalendarDays, ClipboardList, MessageCircle, Mail, Workflow } from "lucide-react";
@@ -16,8 +14,7 @@ export default function BuildWithMePage() {
   const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
   const waHref = whatsapp ? `https://wa.me/${whatsapp.replace(/[^0-9]/g, "")}` : null;
   return <>
-    <Navbar />
-    <main className="page-shell">
+    <div className="page-shell">
       <section className="relative px-5 sm:px-6 pt-20 md:pt-28 pb-20 cyber-grid overflow-hidden">
         <div className="ambient-orb w-[440px] h-[440px] -top-32 -right-20" />
         <div className="max-w-6xl mx-auto relative z-10">
@@ -41,7 +38,6 @@ export default function BuildWithMePage() {
           {waHref ? <a href={waHref} target="_blank" rel="noreferrer" className="surface-card p-4 flex items-center gap-4 glow-hover"><MessageCircle style={{ color: "var(--neon)" }} /><span className="flex-1"><strong className="block text-sm" style={{ color: "var(--text)" }}>Chat on WhatsApp</strong><small style={{ color: "var(--muted)" }}>Start a direct conversation.</small></span><ArrowUpRight size={16} style={{ color: "var(--muted)" }} /></a> : <div className="surface-card p-4 flex items-center gap-4"><MessageCircle style={{ color: "var(--neon)" }} /><span><strong className="block text-sm" style={{ color: "var(--text)" }}>WhatsApp</strong><small style={{ color: "var(--muted)" }}>Number will appear here once configured.</small></span></div>}
           <a href="mailto:support@shaddies.space" className="surface-card p-4 flex items-center gap-4 glow-hover"><Mail style={{ color: "var(--neon)" }} /><span className="flex-1"><strong className="block text-sm" style={{ color: "var(--text)" }}>Send an email</strong><small style={{ color: "var(--muted)" }}>support@shaddies.space</small></span><ArrowUpRight size={16} style={{ color: "var(--muted)" }} /></a>
         </div></div><ProjectEnquiryForm /></div></section>
-    </main>
-    <Footer />
+    </div>
   </>;
 }
