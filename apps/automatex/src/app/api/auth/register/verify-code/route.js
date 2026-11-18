@@ -1,9 +1,8 @@
 import { NextResponse } from "next/server";
-import { createServerClient } from "@supabase/ssr";
-import { cookies } from "next/headers";
 import { emailShell, sendBrevoEmail } from "@/lib/email/brevo";
 import { normalizeEmail, validEmail, verificationHash } from "@/lib/email/verification";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { createClient } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
 
@@ -37,17 +36,8 @@ export async function POST(request) {
       return NextResponse.json({ error: "We could not create this account. If you already have an account, sign in instead." }, { status: 409 });
     }
 
-    const cookieStore = cookies();
-    const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-      {
-        cookies: {
-          getAll() { return cookieStore.getAll(); },
-          setAll(items) { items.forEach(({ name, value, options }) => cookieStore.set(name, value, options)); },
-        },
-      }
-    );
+    // Shared server client: uses the .shaddies.space cookie domain so one login works on both sites.
+    const supabase = await createClient();
     const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
     if (signInError) {
       return NextResponse.json({ error: "Your account was created, but we could not start your session. Please sign in with your new password." }, { status: 201 });
