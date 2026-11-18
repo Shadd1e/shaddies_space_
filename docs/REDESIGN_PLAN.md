@@ -291,8 +291,8 @@ Generic for every product. Reads `?reference=` (and provider), **verifies the pa
 
 Photo at the grand piano · logos 1–13 (+ names and permission) · city · WhatsApp number and Calendly link · next cohort date and seats · Learn and Playbook video URLs · KippBooking status · KippBooking "Promos and bonanzas" feature · SunPay company legal name · which Playbook extras are confirmed · Automate-X graduate discount · timeline dates (About) · client approval of testimonial wording.
 
-Still to do in the Automate-X app (its own plan): password reset ("Forgot password" in STATES §3 and §0.4 does not exist yet).
+**Done (18 Nov 2026):** password reset in the Automate-X app (sign-in → "Forgot password?" → emailed code → new password). Needs migration `supabase/migrations/20261118120000_password_reset_challenges.sql` applied, then a live test on both domains (§0.4).
 
 Settled: payment provider (Flutterwave) · Automate-X domain (`automatex.shaddies.space`) · monorepo · light and dark (follows device, toggle in navbar) · Web3 pages removed · no "coming soon" cards or coding classes.
 
-Server-only env vars still to set: `FLW_SECRET_KEY`, `FLW_WEBHOOK_HASH`, `PLAYBOOK_WHATSAPP_GROUP_URL`, `BLUEPRINT_DOWNLOAD_URL`. Apply `supabase/migrations/20261116120000_payments.sql`.
+Server-only env vars still to set: `FLW_SECRET_KEY`, `FLW_WEBHOOK_HASH`, `PLAYBOOK_WHATSAPP_GROUP_URL`, `BLUEPRINT_DOWNLOAD_URL`. Apply `supabase/migrations/20261116120000_payments.sql` and `supabase/migrations/20261118120000_password_reset_challenges.sql`.
