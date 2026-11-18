@@ -6,20 +6,20 @@ import usePrefersReducedMotion from "@/components/motion/usePrefersReducedMotion
 const DRIFT = 24; // px, away from the mouse (plan §5.2)
 
 const groupA = [
-  { rx: 300, ry: 160, rot: -25, stroke: "rgba(77,121,255,0.55)" },
-  { rx: 270, ry: 190, rot: 40, stroke: "var(--orbit-soft)" },
-  { rx: 230, ry: 120, rot: 75, stroke: "rgba(77,121,255,0.35)" },
-  { rx: 310, ry: 90, rot: 10, stroke: "var(--orbit-soft)" },
+  { rx: 300, ry: 160, rot: -25, stroke: "stroke-[rgba(77,121,255,0.55)]" },
+  { rx: 270, ry: 190, rot: 40, stroke: "stroke-[var(--orbit-soft)]" },
+  { rx: 230, ry: 120, rot: 75, stroke: "stroke-[rgba(77,121,255,0.35)]" },
+  { rx: 310, ry: 90, rot: 10, stroke: "stroke-[var(--orbit-soft)]" },
 ];
 const groupB = [
-  { rx: 200, ry: 200, rot: 0, stroke: "rgba(77,121,255,0.18)" },
-  { rx: 260, ry: 140, rot: -60, stroke: "var(--orbit-soft)" },
-  { rx: 150, ry: 280, rot: 20, stroke: "rgba(77,121,255,0.28)" },
+  { rx: 200, ry: 200, rot: 0, stroke: "stroke-[rgba(77,121,255,0.18)]" },
+  { rx: 260, ry: 140, rot: -60, stroke: "stroke-[var(--orbit-soft)]" },
+  { rx: 150, ry: 280, rot: 20, stroke: "stroke-[rgba(77,121,255,0.28)]" },
 ];
 
 const Ellipses = ({ items }) =>
   items.map((e) => (
-    <ellipse key={`${e.rx}-${e.ry}-${e.rot}`} cx="350" cy="350" rx={e.rx} ry={e.ry} transform={`rotate(${e.rot} 350 350)`} style={{ stroke: e.stroke }} />
+    <ellipse key={`${e.rx}-${e.ry}-${e.rot}`} cx="350" cy="350" rx={e.rx} ry={e.ry} transform={`rotate(${e.rot} 350 350)`} className={e.stroke} />
   ));
 
 // Two groups of ellipses turning slowly in opposite directions (140s / 190s),
