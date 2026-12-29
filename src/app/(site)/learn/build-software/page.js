@@ -69,8 +69,8 @@ export default function BuildSoftwarePage() {
       </Section>
 
       <Section id="register" bordered labelledBy="reg-h">
-        <SectionHeading id="reg-h" eyebrow="Register" title={`Reserve your seat for ${c.priceLabel}.`} intro="Fill in the form, transfer the fee to the account shown, then send your receipt on WhatsApp. Data and any paid tools are not included." />
-        <div className="max-w-[460px]"><RegistrationForm /></div>
+        <SectionHeading id="reg-h" eyebrow="Register" title={`Reserve your seat for ${c.priceLabel}.`} intro="A few quick questions, one at a time. Once you submit, you’ll receive the next steps for payment and confirmation." />
+        <div className="registration-stage max-w-[620px]"><RegistrationForm /></div>
       </Section>
 
       <Faq items={c.faq} />

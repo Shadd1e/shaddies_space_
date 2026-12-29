@@ -1,0 +1,139 @@
+--- a/src/components/sections/course/RegistrationForm.js
++++ b/src/components/sections/course/RegistrationForm.js
+@@ -102,7 +102,7 @@
+   if (state.done) {
+     const msg = `Hello, I have paid ${priceLabel} for ${course}. My name is ${form.name}. I am attaching my receipt.`;
+     return (
+-      <Card>
++      <Card className="registration-card registration-card--success">
+         <div role="status" className="flex flex-col gap-4">
+           <div className="space-y-2">
+             <p className="text-sm font-semibold uppercase tracking-[0.14em] text-neon">Registration received</p>
+@@ -138,7 +138,7 @@
+     const digits = form.phone.replace(/\D/g, "");
+     const displayPhone = digits.length === 11 && digits.startsWith("0") ? `+234${digits.slice(1)}` : form.phone;
+     return (
+-      <Card>
++      <Card className="registration-card registration-card--review">
+         <form onSubmit={submit} className="flex flex-col gap-5">
+           <div className="space-y-2">
+             <p className="text-sm font-semibold uppercase tracking-[0.14em] text-neon">Almost there · Final check</p>
+@@ -165,18 +165,18 @@
+   }
+ 
+   return (
+-    <Card>
++    <Card className="registration-card">
+       <form onSubmit={(e) => { e.preventDefault(); next(); }} className="flex w-full flex-col gap-5">
+-        <div className="space-y-3">
++        <div className="registration-progress space-y-3">
+           <div className="flex items-center justify-between gap-3 text-xs text-muted">
+             <span>STEP {step + 1} OF {steps.length}</span>
+             <span>{Math.round(progress)}% complete</span>
+           </div>
+-          <div className="h-1.5 overflow-hidden rounded-full bg-line" aria-hidden="true"><div className="h-full rounded-full bg-neon transition-all duration-300" style={{ width: `${progress}%` }} /></div>
++          <div className="registration-progress-track" aria-hidden="true"><div className="registration-progress-fill" style={{ width: `${progress}%` }} /></div>
+         </div>
+-        <div className="space-y-2">
+-          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-neon">{current.eyebrow}</p>
+-          <h3 className="text-2xl font-bold leading-tight">{current.title}</h3>
++        <div key={current.key} className="registration-step-panel space-y-2" aria-live="polite">
++          <p className="registration-step-eyebrow text-sm font-semibold uppercase tracking-[0.14em]">{current.eyebrow}</p>
++          <h3 className="registration-step-title text-2xl font-bold leading-tight">{current.title}</h3>
+           <p className="text-body">{current.hint}</p>
+         </div>
+         <div className="space-y-2">
+@@ -203,10 +203,10 @@
+         </div>
+         {state.error && <p role="alert" className={errorClass}>{state.error}</p>}
+         <div className="flex flex-col gap-2">
+-          <Button type="submit" className="min-h-[52px]">Continue</Button>
++          <Button type="submit" className="registration-continue min-h-[52px]">Continue <span aria-hidden="true">→</span></Button>
+           {step > 0 && <Button type="button" variant="outline" onClick={back}>Go back</Button>}
+         </div>
+-        <p className="text-xs text-muted">Just a few quick steps. Your details are used to manage this course registration.</p>
++        <p className="registration-reassurance text-xs text-muted"><span aria-hidden="true">✦</span> Just a few quick steps. Your details are used to manage this course registration.</p>
+       </form>
+     </Card>
+   );
+--- a/src/app/globals.css
++++ b/src/app/globals.css
+@@ -116,3 +116,67 @@
+     scroll-behavior: auto !important;
+   }
+ }
++
++
++/* Build Software course registration: lively colour, restrained motion. */
++.registration-card {
++  position: relative;
++  isolation: isolate;
++  overflow: hidden;
++  border-color: rgba(77, 121, 255, .34);
++  background:
++    radial-gradient(ellipse at 100% 0%, rgba(119, 92, 255, .16), transparent 42%),
++    radial-gradient(ellipse at 0% 100%, rgba(34, 211, 238, .10), transparent 38%),
++    rgb(var(--c-surface));
++  box-shadow: 0 22px 70px rgba(0, 0, 0, .20), 0 0 0 1px rgba(77, 121, 255, .05);
++  transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease;
++}
++.registration-card::before {
++  content: "";
++  position: absolute;
++  z-index: -1;
++  width: 190px;
++  height: 190px;
++  right: -105px;
++  top: -110px;
++  border-radius: 999px;
++  background: conic-gradient(from 90deg, rgba(34, 211, 238, .28), rgba(124, 92, 255, .30), rgba(77, 121, 255, .18), rgba(34, 211, 238, .28));
++  filter: blur(22px);
++  animation: registration-orbit 12s linear infinite;
++  pointer-events: none;
++}
++.registration-card--success { border-color: rgba(52, 211, 153, .45); }
++.registration-progress-track { height: 7px; overflow: hidden; border-radius: 999px; background: rgba(119, 139, 190, .17); }
++.registration-progress-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, rgb(var(--c-neon)), #8b5cf6 55%, #22d3ee); box-shadow: 0 0 18px rgba(77, 121, 255, .42); transition: width .55s cubic-bezier(.2,.8,.2,1); }
++.registration-step-panel { animation: registration-enter .42s cubic-bezier(.2,.75,.25,1) both; }
++.registration-step-eyebrow { color: #8b9fff; }
++.registration-step-title { text-wrap: balance; }
++.registration-continue { position: relative; overflow: hidden; background-image: linear-gradient(105deg, rgb(var(--c-neon)), #7159e8 58%, #168da9); background-size: 180% 100%; transition: background-position .35s ease, transform .2s ease, box-shadow .2s ease; box-shadow: 0 8px 24px rgba(77, 121, 255, .22); }
++.registration-continue:hover { background-position: 100% 0; transform: translateY(-1px); box-shadow: 0 12px 30px rgba(77, 121, 255, .30); }
++.registration-continue:active { transform: translateY(1px) scale(.99); }
++.registration-reassurance { display: flex; align-items: flex-start; gap: .5rem; }
++.registration-reassurance span { color: #22d3ee; }
++.registration-card input:focus, .registration-card select:focus { border-color: #8b7cff; box-shadow: 0 0 0 3px rgba(139, 124, 255, .16); }
++@keyframes registration-enter { from { opacity: 0; transform: translateY(12px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
++@keyframes registration-orbit { to { transform: rotate(360deg); } }
++@media (prefers-reduced-motion: reduce) {
++  .registration-card::before { animation: none; }
++  .registration-step-panel { animation: none; }
++  .registration-progress-fill, .registration-continue { transition: none; }
++}
++
++.registration-stage {
++  position: relative;
++  padding: clamp(8px, 2vw, 16px);
++  border-radius: 30px;
++  background: linear-gradient(135deg, rgba(77, 121, 255, .12), rgba(124, 92, 255, .08) 48%, rgba(34, 211, 238, .08));
++}
++.registration-stage::before {
++  content: "";
++  position: absolute;
++  inset: 12% 8%;
++  z-index: -1;
++  border-radius: 50%;
++  background: linear-gradient(110deg, rgba(77, 121, 255, .22), rgba(124, 92, 255, .18), rgba(34, 211, 238, .16));
++  filter: blur(42px);
++}
+--- a/src/app/(site)/learn/build-software/page.js
++++ b/src/app/(site)/learn/build-software/page.js
+@@ -70,7 +70,7 @@
+ 
+       <Section id="register" bordered labelledBy="reg-h">
+         <SectionHeading id="reg-h" eyebrow="Register" title={`Reserve your seat for ${c.priceLabel}.`} intro="A few quick questions, one at a time. Once you submit, you’ll receive the next steps for payment and confirmation." />
+-        <div className="max-w-[460px]"><RegistrationForm /></div>
++        <div className="registration-stage max-w-[620px]"><RegistrationForm /></div>
+       </Section>
+ 
+       <Faq items={c.faq} />
