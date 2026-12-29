@@ -38,7 +38,7 @@ export async function POST(request) {
     let emailDelivery = "not_configured";
     if (process.env.BREVO_API_KEY && process.env.BREVO_SENDER_EMAIL) {
       const safe = value => String(value || "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
-      const recipient = process.env.PROJECT_ENQUIRY_TO || "support@shaddies.space";
+      const recipient = process.env.PROJECT_ENQUIRY_TO || "nshadrachn@gmail.com";
       try {
         await Promise.all([
           sendBrevoEmail({

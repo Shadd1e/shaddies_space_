@@ -2,8 +2,6 @@ import { NextResponse } from "next/server";
 import { siteConfig } from "@/config/site";
 import { buildCourse } from "@/content/buildCourse";
 import { emailShell, sendBrevoEmail } from "@/lib/email/brevo";
-import { hashRequestIp, requestIp } from "@/lib/email/verification";
-import { createAdminClient } from "@/lib/supabase/admin";
 
 export const runtime = "nodejs";
 
@@ -31,39 +29,18 @@ export async function POST(request) {
       return json({ error: "Please fill in every field with a valid email and WhatsApp number." }, 400);
     }
 
-    const db = createAdminClient();
-    const ipHash = hashRequestIp(requestIp(request));
-    const since = new Date(Date.now() - 3600_000).toISOString();
-    const { count, error: countError } = await db
-      .from("course_registrations")
-      .select("id", { count: "exact", head: true })
-      .eq("ip_hash", ipHash)
-      .gte("created_at", since);
-    if (countError) throw countError;
-    if (count >= 10) return json({ error: `Too many attempts. Please try later or email ${siteConfig.email}.` }, 429);
-
-    const { error } = await db
-      .from("course_registrations")
-      .insert({ course: buildCourse.slug, name, email, whatsapp: phone, level, ip_hash: ipHash });
-    if (error) throw error;
-
-    // The registration is saved; a failed email must not lose it.
-    try {
-      const message = `Hi ${name}, your payment for ${buildCourse.name} is confirmed. Download your brochure: ${siteConfig.url}${BROCHURE}`;
-      const link = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-      await sendBrevoEmail({
-        to: process.env.COURSE_REGISTRATION_TO || siteConfig.email,
-        replyTo: email,
-        subject: `New course registration: ${name}`,
-        htmlContent: emailShell(`<h1 style="font-size:22px">New registration (payment not yet checked)</h1><p>${safe(name)}<br>${safe(email)}<br>+${phone}<br>${safe(level)}</p><p>After you see the money in your Moniepoint account, <a href="${link}">send the confirmation on WhatsApp</a>.</p>`),
-        textContent: `New registration (payment not yet checked)\n${name}\n${email}\n+${phone}\n${level}\n\nAfter the money arrives, send the confirmation: ${link}`,
-      });
-    } catch (mailError) {
-      console.error("Registration email failed:", mailError?.message);
-    }
+    const message = `Hi ${name}, your payment for ${buildCourse.name} is confirmed. Download your brochure: ${siteConfig.url}${BROCHURE}`;
+    const link = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+    await sendBrevoEmail({
+      to: process.env.COURSE_REGISTRATION_TO || "nshadrachn@gmail.com",
+      replyTo: email,
+      subject: `New course registration: ${name}`,
+      htmlContent: emailShell(`<h1 style="font-size:22px">New registration (payment not yet checked)</h1><p>${safe(name)}<br>${safe(email)}<br>+${phone}<br>${safe(level)}</p><p>After you see the money in your Moniepoint account, <a href="${link}">send the confirmation on WhatsApp</a>.</p>`),
+      textContent: `New registration (payment not yet checked)\n${name}\n${email}\n+${phone}\n${level}\n\nAfter the money arrives, send the confirmation: ${link}`,
+    });
     return json({ ok: true });
   } catch (err) {
     console.error("Registration failed:", err?.message);
-    return json({ error: `We couldn't save your registration. Please try again, or email ${siteConfig.email}.` }, 500);
+    return json({ error: `We couldn’t send your registration. Please try again, or email ${siteConfig.email}.` }, 500);
   }
 }
