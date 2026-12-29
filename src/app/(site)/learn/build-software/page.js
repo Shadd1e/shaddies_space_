@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Button, Card, Container, Eyebrow, Section } from "@/components/ui";
 import Faq from "@/components/sections/Faq";
 import SectionHeading from "@/components/sections/SectionHeading";
@@ -22,7 +23,8 @@ export default function BuildSoftwarePage() {
   return (
     <>
       <header className="bg-bg bg-stars">
-        <Container className="pb-16 pt-20 md:pt-[104px]">
+        <Container className="grid items-center gap-12 pb-16 pt-20 md:pt-[104px] lg:grid-cols-[1.2fr_1fr]">
+          <div>
           <Eyebrow className="mb-5">{c.dates} · {c.time}</Eyebrow>
           <h1 className="mb-6 max-w-[800px] text-[clamp(38px,5vw,64px)] font-bold leading-[1.05]">{c.name}</h1>
           <p className="mb-8 max-w-[620px] text-lg text-soft">{c.intro}</p>
@@ -30,6 +32,8 @@ export default function BuildSoftwarePage() {
             <Button href="#register">Register · {c.priceLabel}</Button>
             <Button href="#modules" variant="outline">See the 10 modules</Button>
           </div>
+          </div>
+          <Image src="/course/build-software-flyer.png" alt={`${c.name} flyer: ${c.dates}, ${c.priceLabel}`} width={1000} height={1500} sizes="(min-width: 1024px) 420px, 100vw" priority className="mx-auto h-auto w-full max-w-[420px] rounded-card border border-line" />
         </Container>
       </header>
 

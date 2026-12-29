@@ -1,11 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { Button, Card } from "@/components/ui";
 import { errorClass, fieldClass, labelClass } from "@/components/sections/build/fields";
 import { buildCourse } from "@/content/buildCourse";
 
-const { bank, whatsapp, levels, name: course, priceLabel } = buildCourse;
+const { bank, whatsapp, levels, name: course, priceLabel, brochure, book } = buildCourse;
 
 export default function RegistrationForm() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", level: "", website: "" });
@@ -48,7 +49,15 @@ export default function RegistrationForm() {
           </p>
           <Button variant="outline" onClick={copy}>{copied ? "Copied" : "Copy account number"}</Button>
           <Button href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(msg)}`}>Send your receipt on WhatsApp</Button>
-          <p className="text-sm text-muted">Your seat is confirmed once the payment is checked. Your brochure link will come to you on WhatsApp.</p>
+          <p className="text-sm text-muted">Your seat is confirmed once the payment is checked.</p>
+          <Button href={brochure} variant="outline" download>Download the brochure</Button>
+          <div className="mt-2 border-t border-line pt-6">
+            <h4 className="mb-4 text-lg font-bold">My book</h4>
+            <Image src={book.image} alt={`${book.title} book cover`} width={551} height={547} sizes="240px" className="mb-4 h-auto w-full max-w-[240px] rounded-card" />
+            <p className="font-semibold text-ink">{book.title}</p>
+            <p className="mb-4 text-body">{book.blurb}</p>
+            <Button href={book.href} target="_blank" rel="noopener noreferrer">Get the book on Selar</Button>
+          </div>
         </div>
       </Card>
     );

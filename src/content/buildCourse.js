@@ -11,6 +11,8 @@ export const buildCourse = {
   intro: "A live crash course on building AI-assisted solutions for brands and businesses, for both phone and desktop. No coding experience needed.",
   bank: { name: "Shadrach Nelson Neelu", number: "5279233040", bank: "Moniepoint MFB" },
   whatsapp: "2347016877385",
+  brochure: "/downloads/build-software-brochure-7k3qx9.pdf",
+  book: { title: "Nobody Is Coming to Save You", blurb: "A complete guide to turn your skill into a business.", href: "https://selar.com/q6nw278862", image: "/course/nobody-is-coming.png" },
   levels: ["Complete beginner", "I have tried some no-code or AI tools", "I can write some code", "I already build software"],
   modules: [
     m("Setup and AI prompting", "Mon 4 Jan", "Understand what software is made of and learn to give AI instructions that produce useful results.",
@@ -69,6 +71,6 @@ export const buildCourse = {
     { q: "What do I need?", a: "A laptop, a smartphone, reliable data and power, a Google account and WhatsApp. You must be 18 or older." },
     { q: "How are classes held?", a: "Lessons and text exercises are on WhatsApp. Live sessions are on Google Meet, and recordings are shared on WhatsApp." },
     { q: "How do I get a certificate?", a: "Submit at least 8 of the 10 exercises, then complete and demonstrate your final project." },
-    { q: "How is my payment confirmed?", a: "Transfer the fee and send your receipt on WhatsApp. Once it is checked, you get a confirmation and your brochure link there." },
+    { q: "How is my payment confirmed?", a: "Transfer the fee and send your receipt on WhatsApp. Once it is checked, you get a confirmation there." },
   ],
 };
