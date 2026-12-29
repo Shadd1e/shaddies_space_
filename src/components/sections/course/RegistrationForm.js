@@ -9,7 +9,7 @@ import { buildCourse } from "@/content/buildCourse";
 const { bank, whatsapp, levels, name: course, priceLabel, brochure, book } = buildCourse;
 
 export default function RegistrationForm() {
-  const [form, setForm] = useState({ name: "", email: "", phone: "", level: "", website: "" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", level: "", bot: false });
   const [state, setState] = useState({ loading: false, done: false, error: "" });
   const [copied, setCopied] = useState(false);
   const bind = (k) => ({ id: `reg-${k}`, value: form[k], required: true, className: fieldClass, onChange: (e) => setForm((f) => ({ ...f, [k]: e.target.value })) });
@@ -66,7 +66,7 @@ export default function RegistrationForm() {
   return (
     <form onSubmit={submit} className="flex w-full flex-col gap-4">
       <div aria-hidden="true" className="sr-only">
-        <input tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => setForm((f) => ({ ...f, website: e.target.value }))} />
+        <input type="checkbox" tabIndex={-1} checked={form.bot} onChange={(e) => setForm((f) => ({ ...f, bot: e.target.checked }))} />
       </div>
       <div><label htmlFor="reg-name" className={labelClass}>Full name</label><input {...bind("name")} autoComplete="name" maxLength={100} /></div>
       <div><label htmlFor="reg-email" className={labelClass}>Email address</label><input {...bind("email")} type="email" autoComplete="email" /></div>

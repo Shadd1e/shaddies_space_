@@ -20,7 +20,7 @@ export async function POST(request) {
   if (request.headers.get("sec-fetch-site") === "cross-site") return json({ error: "Forbidden." }, 403);
   try {
     const body = await request.json();
-    if (text(body.website, 10)) return json({ error: "Invalid request." }, 400);
+    if (body.bot === true) return json({ error: "Invalid request." }, 400);
     const name = text(body.name, 100);
     const email = text(body.email, 254).toLowerCase();
     const phone = toIntl(text(body.phone, 30));
