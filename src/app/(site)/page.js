@@ -1,6 +1,7 @@
 import { Section } from "@/components/ui";
 import { Reveal } from "@/components/motion";
 import CourseCards from "@/components/sections/CourseCards";
+import CourseBanner from "@/components/sections/course/CourseBanner";
 import CtaSection from "@/components/sections/CtaSection";
 import LogoMarquee from "@/components/sections/LogoMarquee";
 import ProjectCard from "@/components/sections/ProjectCard";
@@ -15,6 +16,7 @@ import { ventures } from "@/content/projects";
 export default function HomePage() {
   return (
     <>
+      <CourseBanner />
       <Hero />
       <TwoDoors />
 
